@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+# Copyright 2022 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import argparse
+from functools import reduce
+import json
+import os
+import shutil
+import subprocess
+from pathlib import Path
+from sys import stderr
+from tempfile import mkdtemp
+
+# `bazel test` incorrectly handles stdout, so printing to stderr will keep our
+# log statements in order w.r.t test/subprocess output.
+# See https://github.com/bazelbuild/bazel/issues/7388.
+def log(*kwargs):
+    print(*kwargs, file=stderr)
+
+def parse_args():
+    '''Parses arguments.'''
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        '--manifest',
+        help='Path to test manifest file to run.',
+        required=True,
+    )
+    parser.add_argument(
+        '--sandbox',
+        help='Defines the sandbox strategy.',
+        choices=['copy', 'symlink', 'disable'],
+        default='copy',
+    )
+    return parser.parse_args()
+
+
+def make_sandbox(base_dir, paths, strategy):
+    if strategy == 'disable':
+        return base_dir
+
+    # Dedupe paths (remove paths that are children of already specified directories).
+    paths = sorted([str(Path(p)) for p in paths])
+    paths = reduce(
+        lambda paths, p: paths if p.startswith(f'{paths[-1]}/') else [*paths, p],
+        paths,
+        ['/'],
+    )[1:]
+
+    sandbox_dir = Path(mkdtemp())
+    log(f'Constructing sandbox from {base_dir} to {sandbox_dir}')
+    for path in paths:
+        src = base_dir / path
+        dest = sandbox_dir / path
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if strategy == 'copy':
+            (shutil.copytree if src.is_dir() else shutil.copy2)(src, dest)
+        else:
+            dest.symlink_to(base_dir / path)
+    return sandbox_dir
+
+
+def run_test_group(test_group, root_dir, sandbox):
+    root_dir = make_sandbox(root_dir, test_group['runfiles'], sandbox)
+
+    execroot = root_dir / test_group['exec_dir']
+    log(f'Running test group {test_group["name"]} under {execroot}: {test_group["command"]}')
+    os.chdir(execroot)
+    subprocess.run(test_group['command'], check = True)
+
+    if sandbox != 'disable':
+        shutil.rmtree(root_dir)
+
+def run_test_groups(test_groups, root_dir=Path(os.getcwd()), sandbox='disable'):
+    log(f'Project outputBase: {root_dir}')
+    for i, test_group in enumerate(test_groups):
+        log(f'Testing {test_group["name"]} ({i + 1}/{len(test_groups)})...')
+        run_test_group(test_group, root_dir, sandbox)
+
+def main():
+    # Parse arguments.
+    args = parse_args()
+
+    # Run the test groups.
+    manifest = json.loads(Path(args.manifest).read_text())
+    run_test_groups(
+        manifest['test_groups'],
+        root_dir=Path(manifest['root_dir']),
+        sandbox=args.sandbox,
+    )
+
+if __name__ == '__main__':
+    main()

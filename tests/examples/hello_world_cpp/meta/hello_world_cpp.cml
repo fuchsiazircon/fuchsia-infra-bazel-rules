@@ -1,0 +1,6 @@
+{
+    program: {
+        runner: "elf",
+        binary: "bin/hello_world_cpp"
+    },
+}

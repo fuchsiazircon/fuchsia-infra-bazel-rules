@@ -1,0 +1,98 @@
+# Copyright 2022 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+"""Rule to create a cipd_upload_manifest.json file which can be used by infra to upload to CIPD.
+
+Sample usage:
+```
+fuchsia_artifact_cipd_release(
+    name = "artifact_cipd_release",
+    deps = [
+        "//src/fortune_teller:pkg",
+    ],
+)
+```
+
+"""
+
+load(":utils.bzl", "get_project_execroot")
+load(
+    ":providers.bzl",
+    "FuchsiaCIPDManifestInfo",
+)
+
+#TODO: make this provider public
+load("@rules_fuchsia//fuchsia/private:providers.bzl", "FuchsiaPackageInfo")
+
+def _fuchsia_artifact_cipd_release_impl(ctx):
+    outfiles = []
+    file_configs = []
+    for dep in ctx.attr.deps:
+        package = dep[FuchsiaPackageInfo]
+        far_file = package.far_file
+        outfiles.append(far_file)
+        file_config = '{"source": "%s/%s", "dest": "%s"}' % (
+            get_project_execroot(ctx),
+            far_file.path,
+            package.package_name,
+        )
+        file_configs.append(file_config)
+    for src, dest in ctx.attr.extra_content.items():
+        if DefaultInfo in src:
+            files_list = src[DefaultInfo].files.to_list()
+            if not dest.endswith("/") and len(files_list) > 1:
+                fail("To map multiple files in %s, the content mapping %s should end with a slash to indicate a directory." % (ctx.label.name, dest))
+
+            if dest.startswith("/"):
+                dest = dest[1:]
+
+            for f in files_list:
+                d = dest
+                if dest.endswith("/"):
+                    d = d + f.basename
+
+                outfiles.append(f)
+                file_config = '{"source": "%s/%s", "dest": "%s"}' % (
+                    get_project_execroot(ctx),
+                    f.path,
+                    d,
+                )
+                file_configs.append(file_config)
+
+    list_of_files = ",".join(file_configs)
+    manifest_content = '{"files":[' + list_of_files + "]}"
+    cipd_manifest = ctx.actions.declare_file("cipd_upload_manifest.json")
+    ctx.actions.write(
+        output = cipd_manifest,
+        content = manifest_content,
+        is_executable = False,
+    )
+    outfiles.append(cipd_manifest)
+
+    return [
+        DefaultInfo(files = depset(direct = outfiles)),
+        FuchsiaCIPDManifestInfo(
+            manifest = cipd_manifest,
+        ),
+    ]
+
+fuchsia_artifact_cipd_release = rule(
+    doc = "Create a cipd_upload_manifest.json which will be used for CIPD uploading.",
+    implementation = _fuchsia_artifact_cipd_release_impl,
+    attrs = {
+        "deps": attr.label_list(
+            mandatory = True,
+            doc = "Fuchsia package archives to upload.",
+            providers = [
+                FuchsiaPackageInfo,
+            ],
+        ),
+        "extra_content": attr.label_keyed_string_dict(
+            doc = """A map of dependencies and their destination in the CIPD package.
+                     If a destination ends with a slash, it is assumed to be a directory""",
+            mandatory = False,
+            allow_files = True,
+        ),
+    },
+)
