@@ -1,0 +1,60 @@
+# Copyright 2022 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+load(
+    "//infra:infra.bzl",
+    "fuchsia_artifact_cipd_release",
+    "fuchsia_builder_group",
+    "fuchsia_debug_symbol_cipd_release",
+    "fuchsia_test_group",
+    "fuchsia_tests",
+)
+
+fuchsia_artifact_cipd_release(
+    name = "cipd_release",
+    deps = [
+        "//tests/examples/hello_world_cpp:pkg",
+    ],
+)
+
+fuchsia_debug_symbol_cipd_release(
+    name = "debug_symbol_cipd_release",
+    deps = [
+        "//tests/examples/hello_world_cpp:pkg",
+    ],
+)
+
+fuchsia_test_group(
+    name = "host_tests",
+    deps = ["//tests/examples/hello_world_cpp:hello_world_cpp_test_native"],
+)
+
+fuchsia_test_group(
+    name = "target_tests",
+    product_bundle = "workstation_eng.qemu-x64",
+    deps = ["//tests/examples/hello_world_cpp:test_pkg"],
+)
+
+fuchsia_tests(
+    name = "tests",
+    deps = [
+        ":host_tests",
+        ":target_tests",
+    ],
+)
+
+# bazel cquery  '//tests:buildbot'  --starlark:expr="providers(target).get('//infra/private:providers.bzl%FuchsiaBuilderGroupInfo').manifest.path" --output=starlark
+fuchsia_builder_group(
+    name = "buildbot",
+    build_only = [
+        "//tests/examples/hello_world_cpp:pkg",
+    ],
+    cipd_uploads = [
+        ":cipd_release",
+        ":debug_symbol_cipd_release",
+    ],
+    test_groups = [
+        ":tests",
+    ],
+)

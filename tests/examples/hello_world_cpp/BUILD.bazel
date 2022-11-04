@@ -1,0 +1,64 @@
+# Copyright 2022 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+load(
+    "@rules_fuchsia//fuchsia:defs.bzl",
+    "fuchsia_cc_binary",
+    "fuchsia_cc_test",
+    "fuchsia_component",
+    "fuchsia_component_manifest",
+    "fuchsia_package",
+    "fuchsia_test_package",
+    "if_fuchsia"
+)
+
+fuchsia_cc_binary(
+    name = "hello_world_cpp",
+    srcs = [
+        "main2.cc",
+    ],
+)
+
+fuchsia_component_manifest(
+    name = "manifest",
+    src = "meta/hello_world_cpp.cml",
+)
+
+fuchsia_component(
+    name = "component",
+    manifest = ":manifest",
+    deps = [":hello_world_cpp"],
+)
+
+fuchsia_package(
+    name = "pkg",
+    package_name = "hello_world_cpp",
+    components = [
+        ":component",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+fuchsia_cc_test(
+    name = "hello_test",
+    size = "small",
+    srcs = ["hello_test.cc"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_google_googletest//:gtest_main",
+    ]
+        + if_fuchsia([
+          "@fuchsia_sdk//pkg/fdio",
+          "@fuchsia_sdk//pkg/syslog",
+      ]),
+)
+
+fuchsia_test_package(
+    name = "test_pkg",
+    package_name = "hello_world_cpp_tests",
+    components = [
+        ":hello_test",
+    ],
+    visibility = ["//visibility:public"],
+)
