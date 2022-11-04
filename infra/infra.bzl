@@ -1,0 +1,29 @@
+# Copyright 2022 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+""" The public infra rules and providers """
+
+load(
+    "//infra/private:fuchsia_builder_group.bzl",
+    _fuchsia_builder_group = "fuchsia_builder_group",
+)
+load(
+    "//infra/private:fuchsia_artifact_cipd_release.bzl",
+    _fuchsia_artifact_cipd_release = "fuchsia_artifact_cipd_release",
+)
+load(
+    "//infra/private:fuchsia_debug_symbol_cipd_release.bzl",
+    _fuchsia_debug_symbol_cipd_release = "fuchsia_debug_symbol_cipd_release",
+)
+load(
+    "//infra/private:fuchsia_tests.bzl",
+    _fuchsia_test_group = "fuchsia_test_group",
+    _fuchsia_tests = "fuchsia_tests",
+)
+
+fuchsia_artifact_cipd_release = _fuchsia_artifact_cipd_release
+fuchsia_builder_group = _fuchsia_builder_group
+fuchsia_debug_symbol_cipd_release = _fuchsia_debug_symbol_cipd_release
+fuchsia_test_group = _fuchsia_test_group
+fuchsia_tests = _fuchsia_tests
