@@ -27,7 +27,7 @@ fuchsia_debug_symbol_cipd_release(
 
 fuchsia_test_group(
     name = "host_tests",
-    deps = ["//tests/examples/hello_world_cpp:hello_world_cpp_test_native"],
+    deps = ["//tests/examples/hello_world_cpp:hello_test_native"],
 )
 
 fuchsia_test_group(
