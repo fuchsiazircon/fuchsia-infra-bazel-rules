@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe6b60c0_6b9f788d",
+        "filename": "infra/private/fuchsia_artifact_cipd_release.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 37097
+      },
+      "writtenOn": "2022-11-08T17:09:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13eb0d39_67cbfb77",
+      "range": {
+        "startLine": 36,
+        "startChar": 23,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "98f7456b805ab8b331403dd76f5c6d06fc3c1990",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0af490b_41489a1d",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-08T16:48:33Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 58,
+        "startChar": 30,
+        "endLine": 58,
+        "endChar": 37
+      },
+      "revId": "98f7456b805ab8b331403dd76f5c6d06fc3c1990",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f45962_5475f466",
+        "filename": "infra/private/fuchsia_artifact_cipd_release.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 37097
+      },
+      "writtenOn": "2022-11-08T17:09:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0af490b_41489a1d",
       "range": {
         "startLine": 58,
         "startChar": 30,
