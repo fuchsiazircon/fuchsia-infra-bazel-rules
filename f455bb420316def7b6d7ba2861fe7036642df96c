@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa667960_52adb933",
+        "filename": "infra/private/fuchsia_builder_group.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2022-11-08T22:33:09Z",
+      "side": 1,
+      "message": "If you do this you will run into name collisions if someone is trying to add multiple files. I know we discussed not allowing that but maybe that change should land along with this change.",
+      "range": {
+        "startLine": 19,
+        "startChar": 41,
+        "endLine": 19,
+        "endChar": 58
+      },
+      "revId": "f455bb420316def7b6d7ba2861fe7036642df96c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
