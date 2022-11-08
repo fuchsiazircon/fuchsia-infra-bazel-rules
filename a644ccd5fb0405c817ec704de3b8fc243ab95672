@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17cfa88d_76c7e204",
+        "filename": "tests/BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2022-11-08T18:00:56Z",
+      "side": 1,
+      "message": "I think you want `hello_test_native` here since it\u0027s a host test.",
+      "range": {
+        "startLine": 30,
+        "startChar": 46,
+        "endLine": 30,
+        "endChar": 56
+      },
+      "revId": "a644ccd5fb0405c817ec704de3b8fc243ab95672",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
