@@ -34,10 +34,16 @@ def _fuchsia_debug_symbol_cipd_release(ctx):
         package_info = dep[FuchsiaPackageInfo]
         build_id_dir = package_info.build_id_dir
         cipd_manifest = ctx.actions.declare_file("debug_symbols_cipd_upload_manifest.json")
-        manifest_content = '{"files": [{"source": "execroot/__main__/' + build_id_dir.path + '", "dest": "."}]}'
         ctx.actions.write(
             output = cipd_manifest,
-            content = manifest_content,
+            content = json.encode_indent({
+                "files": [
+                    {
+                        "source": "execroot/__main__/%s" % build_id_dir.path,
+                        "dest": ".",
+                    },
+                ],
+            }),
             is_executable = False,
         )
         outfiles += [cipd_manifest, build_id_dir]
