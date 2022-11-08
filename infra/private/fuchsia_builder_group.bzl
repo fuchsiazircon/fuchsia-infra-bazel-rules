@@ -16,7 +16,7 @@ def _fuchsia_builder_group_impl(ctx):
     test_manifests = [test[FuchsiaTestsManifestInfo].manifest.path for test in ctx.attr.test_groups]
     cipd_manifests = [c[FuchsiaCIPDManifestInfo].manifest.path for c in ctx.attr.cipd_uploads]
 
-    manifest = ctx.actions.declare_file(ctx.label.name + "builder_manifest.json")
+    manifest = ctx.actions.declare_file("buildbot_manifest.json")
     ctx.actions.write(manifest, json.encode({
         "test_manifests": test_manifests,
         "cipd_manifests": cipd_manifests,
