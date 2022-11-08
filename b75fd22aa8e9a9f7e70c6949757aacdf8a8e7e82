@@ -38,6 +38,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6b57780_b545c203",
+        "filename": "infra/private/fuchsia_builder_group.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 35964
+      },
+      "writtenOn": "2022-11-08T19:23:16Z",
+      "side": 1,
+      "message": "Ah, I see how this gets generated now. Since the recipe is going to expect only one of these per builder, can we omit the label and always call it \"buildbot_manifest.json\" (ignore the label name)? Otherwise the recipe has to re-derive the manifest name based on the label, which is kind of fragile.\n\ncc @olivernewman@google.com",
+      "revId": "b75fd22aa8e9a9f7e70c6949757aacdf8a8e7e82",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "287e38c5_a2d0fac3",
         "filename": "infra/private/fuchsia_debug_symbol_cipd_release.bzl",
         "patchSetId": 5
