@@ -21,6 +21,8 @@ load(
     ":providers.bzl",
     "FuchsiaCIPDManifestInfo",
 )
+load(":utils.bzl", "get_project_execroot")
+load("@bazel_skylib//lib:paths.bzl", "paths")
 
 #TODO: make this provider public
 load("@rules_fuchsia//fuchsia/private:providers.bzl", "FuchsiaPackageInfo")
@@ -34,10 +36,16 @@ def _fuchsia_debug_symbol_cipd_release(ctx):
         package_info = dep[FuchsiaPackageInfo]
         build_id_dir = package_info.build_id_dir
         cipd_manifest = ctx.actions.declare_file("debug_symbols_cipd_upload_manifest.json")
-        manifest_content = '{"files": [{"source": "execroot/__main__/' + build_id_dir.path + '", "dest": "."}]}'
         ctx.actions.write(
             output = cipd_manifest,
-            content = manifest_content,
+            content = json.encode_indent({
+                "files": [
+                    {
+                        "source": paths.join(get_project_execroot(ctx), build_id_dir.path),
+                        "dest": ".",
+                    },
+                ],
+            }),
             is_executable = False,
         )
         outfiles += [cipd_manifest, build_id_dir]

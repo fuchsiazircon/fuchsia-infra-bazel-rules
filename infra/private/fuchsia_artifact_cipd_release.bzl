@@ -21,6 +21,7 @@ load(
     ":providers.bzl",
     "FuchsiaCIPDManifestInfo",
 )
+load("@bazel_skylib//lib:paths.bzl", "paths")
 
 #TODO: make this provider public
 load("@rules_fuchsia//fuchsia/private:providers.bzl", "FuchsiaPackageInfo")
@@ -32,12 +33,13 @@ def _fuchsia_artifact_cipd_release_impl(ctx):
         package = dep[FuchsiaPackageInfo]
         far_file = package.far_file
         outfiles.append(far_file)
-        file_config = '{"source": "%s/%s", "dest": "%s"}' % (
-            get_project_execroot(ctx),
-            far_file.path,
-            package.package_name,
-        )
-        file_configs.append(file_config)
+        file_configs.append({
+            "source": paths.join(
+                get_project_execroot(ctx),
+                far_file.path,
+            ),
+            "dest": package.package_name,
+        })
     for src, dest in ctx.attr.extra_content.items():
         if DefaultInfo in src:
             files_list = src[DefaultInfo].files.to_list()
@@ -53,19 +55,15 @@ def _fuchsia_artifact_cipd_release_impl(ctx):
                     d = d + f.basename
 
                 outfiles.append(f)
-                file_config = '{"source": "%s/%s", "dest": "%s"}' % (
-                    get_project_execroot(ctx),
-                    f.path,
-                    d,
-                )
-                file_configs.append(file_config)
+                file_configs.append({
+                    "source": paths.join(get_project_execroot(ctx), f.path),
+                    "dest": "%s" % d,
+                })
 
-    list_of_files = ",".join(file_configs)
-    manifest_content = '{"files":[' + list_of_files + "]}"
     cipd_manifest = ctx.actions.declare_file("cipd_upload_manifest.json")
     ctx.actions.write(
         output = cipd_manifest,
-        content = manifest_content,
+        content = json.encode_indent({"files": file_configs}),
         is_executable = False,
     )
     outfiles.append(cipd_manifest)
