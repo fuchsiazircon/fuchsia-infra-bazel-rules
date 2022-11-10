@@ -36,6 +36,23 @@ load("@fuchsia_clang//:defs.bzl", "register_clang_toolchains")
 
 register_clang_toolchains()
 
+load("@rules_fuchsia//cipd:defs.bzl", "cipd_repository")
+
+cipd_repository(
+    name = "batchtester",
+    ensure_file = "//infra/tools:cipd_manifests/batchtester.ensure",
+    build_file_content = """\
+load("@bazel_skylib//rules:native_binary.bzl", "native_binary")
+
+native_binary(
+    name = "batchtester_bin",
+    src = "batchtester",
+    out = "batchtester",
+    visibility = ["//visibility:public"],
+)
+""",
+)
+
 # bazel skylib.
 load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
