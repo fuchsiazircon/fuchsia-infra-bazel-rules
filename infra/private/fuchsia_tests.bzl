@@ -115,8 +115,8 @@ def _coalesce_test_groups(ctx, test_groups):
             tests = [test for group in groups for test in group.tests],
         )
 
-    coalesed_test_groups = [merge_groups(groups) for groups in tests_by_dimensions.values()]
-    return coalesed_test_groups, [group.runfiles for group in coalesed_test_groups]
+    coalesced_test_groups = [merge_groups(groups) for groups in tests_by_dimensions.values()]
+    return coalesced_test_groups, [group.runfiles for group in coalesced_test_groups]
 
 def _write_test_manifests(ctx, test_groups):
     """Serializes and writes test group configurations and a high level manifest."""
@@ -142,7 +142,7 @@ def _write_test_manifests(ctx, test_groups):
             ],
             "command": [
                 ctx.executable._run_test_group_tool.path,
-                "--manifest",
+                "--config",
                 group.manifest.path,
             ],
             # TODO(https://fxbug.dev/106472): Don't hard code.
@@ -156,6 +156,7 @@ def _write_test_manifests(ctx, test_groups):
         ctx.actions.write(group.manifest, json.encode_indent(filter({
             "ffx": group.product_bundle and sdk.ffx.path,
             "product_bundle": group.product_bundle,
+            "execroot": ".",
             "tests": [{
                 "name": test.name,
                 "executable": test.executable.short_path,
@@ -259,7 +260,7 @@ _fuchsia_all_test = rule(
         ),
         "_run_test_group_tool": attr.label(
             doc = "The command used to run a test group.",
-            default = "//infra/tools:run_test_group",
+            default = "@batchtester//:batchtester_bin",
             executable = True,
             cfg = "target",
         ),

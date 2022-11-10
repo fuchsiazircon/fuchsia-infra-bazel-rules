@@ -11,11 +11,3 @@ py_binary(
     srcs = ["run_tests.py"],
     python_version = "PY3",
 )
-
-# TODO(https://fxbug.dev/102399): Replace this with shardrunner once it's
-# available.
-py_binary(
-    name = "run_test_group",
-    srcs = ["run_test_group.py"],
-    python_version = "PY3",
-)

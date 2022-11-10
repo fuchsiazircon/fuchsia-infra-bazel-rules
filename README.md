@@ -1,5 +1,5 @@
-Fuchsia Open Source Template Repository
+Fuchsia Infra Bazel Rules
 =======================================
 
-This repository is a template that we will use when creating new open source
-repositories for Fuchsia.
+This repository provides tools and Bazel rules for helping projects integrate
+with Fuchsia's CI infrastructure.
