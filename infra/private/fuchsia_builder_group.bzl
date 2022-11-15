@@ -23,7 +23,14 @@ def _fuchsia_builder_group_impl(ctx):
     }))
 
     return [
-        DefaultInfo(files = depset([manifest] + ctx.files.test_groups + ctx.files.cipd_uploads)),
+        DefaultInfo(
+            files = depset(
+                [manifest] + ctx.files.test_groups + ctx.files.cipd_uploads,
+                transitive =
+                    [test[DefaultInfo].default_runfiles.files for test in ctx.attr.test_groups] +
+                    [c[DefaultInfo].default_runfiles.files for c in ctx.attr.cipd_uploads],
+            ),
+        ),
         FuchsiaBuilderGroupInfo(manifest = manifest),
     ]
 
