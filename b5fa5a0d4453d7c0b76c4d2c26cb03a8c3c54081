@@ -16,6 +16,24 @@
       "message": "Forced submit since CQ is not yet setup.",
       "revId": "b5fa5a0d4453d7c0b76c4d2c26cb03a8c3c54081",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "735faaa4_bc3e4095",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 37097
+      },
+      "writtenOn": "2022-11-15T18:20:23Z",
+      "side": 1,
+      "message": "CQ is set up now :)",
+      "parentUuid": "81f27bdf_b6016a75",
+      "revId": "b5fa5a0d4453d7c0b76c4d2c26cb03a8c3c54081",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
