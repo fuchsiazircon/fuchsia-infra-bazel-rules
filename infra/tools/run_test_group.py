@@ -6,7 +6,9 @@
 import argparse
 import json
 import os
+import shutil
 import subprocess
+import tempfile
 import uuid
 from pathlib import Path
 from sys import stderr
@@ -35,7 +37,16 @@ def sdk_version(ffx):
     return subprocess.check_output([ffx, 'sdk', 'version']).decode('utf-8').strip()
 
 def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=None):
-    ffx = ffx and (execroot / ffx)
+    if ffx:
+        ffx = execroot / ffx
+        # TODO: disable analytics
+        subprocess.check_call([ffx, 'config', 'set', 'emu.start.timeout', '300'])
+        subprocess.check_call(
+            # Choose a random available port instead of using the default, since
+            # the default port might already be in use by another ffx repository
+            # instance.
+            [ffx, 'config', 'set', 'repository.server.listen', '[::]:0']
+        )
     emulator_name = None
     test_args = []
 
@@ -83,10 +94,10 @@ def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=N
             # Run the test.
             subprocess.check_call([test['executable'], *test_args])
     finally:
-        # Stop the running emulator if it exists.
-        if emulator_name:
-            log('Stopping emulator %s...' % emulator_name)
+        if product_bundle:
             subprocess.run([ffx, 'emu', 'stop', emulator_name])
+            subprocess.check_call([ffx, 'repository', 'server', 'stop'])
+            subprocess.run([ffx, 'daemon', 'stop'])
 
 def xdg_env_vars():
     return [
@@ -98,22 +109,27 @@ def xdg_env_vars():
         "XDG_STATE_HOME"
     ]
 
-def update_xdg_env_vars():
+def update_xdg_env_vars(tempdir):
     for env in xdg_env_vars():
-        os.environ[env] = os.environ["TMPDIR"]
+        os.environ[env] = tempdir
 
 def main():
-    update_xdg_env_vars()
     # Parse arguments.
     args = parse_args()
 
     # Run the test group.
     manifest = json.loads(Path(args.manifest).read_text())
+    tempdir = tempfile.mkdtemp()
+    os.environ['FFX_ISOLATE_DIR'] = tempdir
+    update_xdg_env_vars(tempdir)
     run_test_group(
         manifest['tests'],
         ffx=manifest.get('ffx', None),
         product_bundle=manifest.get('product_bundle', None),
     )
+    # Only clean up in case of success; if something failed, it might be useful
+    # to inspect the logs left around by ffx.
+    shutil.rmtree(tempdir)
 
 if __name__ == '__main__':
     main()
