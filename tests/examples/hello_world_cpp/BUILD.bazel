@@ -10,7 +10,7 @@ load(
     "fuchsia_component_manifest",
     "fuchsia_package",
     "fuchsia_test_package",
-    "if_fuchsia"
+    "if_fuchsia",
 )
 
 fuchsia_cc_binary(
@@ -47,11 +47,10 @@ fuchsia_cc_test(
     visibility = ["//visibility:public"],
     deps = [
         "@com_google_googletest//:gtest_main",
-    ]
-        + if_fuchsia([
-          "@fuchsia_sdk//pkg/fdio",
-          "@fuchsia_sdk//pkg/syslog",
-      ]),
+    ] + if_fuchsia([
+        "@fuchsia_sdk//pkg/fdio",
+        "@fuchsia_sdk//pkg/syslog",
+    ]),
 )
 
 fuchsia_test_package(

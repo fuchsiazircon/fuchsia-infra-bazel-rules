@@ -44,6 +44,7 @@ def _fuchsia_group_test_impl(ctx):
             tests = tests,
         ),
         DefaultInfo(
+            runfiles = collect_runfiles(ctx, ctx.attr.deps),
             executable = stub_executable(ctx),
         ),
     ]

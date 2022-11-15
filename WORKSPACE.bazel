@@ -40,7 +40,6 @@ load("@rules_fuchsia//cipd:defs.bzl", "cipd_repository")
 
 cipd_repository(
     name = "batchtester",
-    ensure_file = "//infra/tools:cipd_manifests/batchtester.ensure",
     build_file_content = """\
 load("@bazel_skylib//rules:native_binary.bzl", "native_binary")
 
@@ -51,6 +50,7 @@ native_binary(
     visibility = ["//visibility:public"],
 )
 """,
+    ensure_file = "//infra/tools:cipd_manifests/batchtester.ensure",
 )
 
 # bazel skylib.

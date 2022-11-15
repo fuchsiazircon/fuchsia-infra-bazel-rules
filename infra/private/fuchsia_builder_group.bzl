@@ -11,6 +11,10 @@ load(
     "FuchsiaCIPDManifestInfo",
     "FuchsiaTestsManifestInfo",
 )
+load(
+    ":utils.bzl",
+    "collect_runfiles",
+)
 
 def _fuchsia_builder_group_impl(ctx):
     test_manifests = [test[FuchsiaTestsManifestInfo].manifest.path for test in ctx.attr.test_groups]
@@ -23,7 +27,12 @@ def _fuchsia_builder_group_impl(ctx):
     }))
 
     return [
-        DefaultInfo(files = depset([manifest] + ctx.files.test_groups + ctx.files.cipd_uploads)),
+        DefaultInfo(
+            files = depset(
+                [manifest] + ctx.files.test_groups + ctx.files.cipd_uploads,
+            ),
+            runfiles = collect_runfiles(ctx, manifest, ctx.attr.test_groups, ctx.attr.cipd_uploads),
+        ),
         FuchsiaBuilderGroupInfo(manifest = manifest),
     ]
 
