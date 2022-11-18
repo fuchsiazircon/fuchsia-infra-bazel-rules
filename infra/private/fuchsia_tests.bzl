@@ -195,10 +195,13 @@ def _fuchsia_tests_executable(ctx, test_manifest):
 
     # Generate an executable for running the test groups.
     executable = ctx.actions.declare_file("run_%s.sh" % ctx.attr.name)
+
+    # TODO(fxbug.dev/115619): Switch back to copy-based sandbox once permissions
+    # issues are handled correctly with debug symbols.
     ctx.actions.write(
         executable,
         """#!/bin/bash
-        %s --manifest %s $@""" % (
+        %s --sandbox symlink --manifest %s $@""" % (
             WORKSPACE_OUTPUT_BASE + "/" + get_project_execroot(ctx) + "/" + ctx.executable._run_tests_tool.path,
             WORKSPACE_OUTPUT_BASE + "/" + get_project_execroot(ctx) + "/" + test_manifest.path,
         ),
