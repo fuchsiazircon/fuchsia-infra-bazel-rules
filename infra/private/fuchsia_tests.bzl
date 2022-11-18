@@ -201,7 +201,7 @@ def _fuchsia_tests_executable(ctx, test_manifest):
     ctx.actions.write(
         executable,
         """#!/bin/bash
-        %s --sandbox symlink --manifest %s $@""" % (
+        %s --sandbox disable --manifest %s $@""" % (
             WORKSPACE_OUTPUT_BASE + "/" + get_project_execroot(ctx) + "/" + ctx.executable._run_tests_tool.path,
             WORKSPACE_OUTPUT_BASE + "/" + get_project_execroot(ctx) + "/" + test_manifest.path,
         ),
