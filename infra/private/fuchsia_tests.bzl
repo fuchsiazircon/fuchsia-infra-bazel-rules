@@ -123,10 +123,11 @@ def _write_test_manifests(ctx, test_groups):
     """Serializes and writes test group configurations and a high level manifest."""
 
     # Create the global test manifest.
+    test_manifest_in = ctx.actions.declare_file("%s_in.json" % ctx.attr.name)
     test_manifest = ctx.actions.declare_file("%s.json" % ctx.attr.name)
 
     # Write the global test manifest.
-    ctx.actions.write(test_manifest, json.encode_indent(filter({
+    ctx.actions.write(test_manifest_in, json.encode_indent(filter({
         "root_dir": WORKSPACE_OUTPUT_BASE,
         "test_groups": [{
             "exec_dir": get_project_execroot(ctx),
@@ -150,6 +151,18 @@ def _write_test_manifests(ctx, test_groups):
             "timeout_secs": 3600,
         } for group in test_groups],
     })))
+
+    ctx.actions.run(
+        inputs = [test_manifest_in],
+        executable = ctx.executable._sanitize_manifest_tool,
+        arguments = [
+            "--input",
+            test_manifest_in.path,
+            "--output",
+            test_manifest.path,
+        ],
+        outputs = [test_manifest],
+    )
 
     # Write each test group's manifest.
     sdk = ctx.toolchains["@rules_fuchsia//fuchsia:toolchain"]
@@ -196,12 +209,10 @@ def _fuchsia_tests_executable(ctx, test_manifest):
     # Generate an executable for running the test groups.
     executable = ctx.actions.declare_file("run_%s.sh" % ctx.attr.name)
 
-    # TODO(fxbug.dev/115619): Switch back to copy-based sandbox once permissions
-    # issues are handled correctly with debug symbols.
     ctx.actions.write(
         executable,
         """#!/bin/bash
-        %s --sandbox disable --manifest %s $@""" % (
+        %s --manifest %s $@""" % (
             WORKSPACE_OUTPUT_BASE + "/" + get_project_execroot(ctx) + "/" + ctx.executable._run_tests_tool.path,
             WORKSPACE_OUTPUT_BASE + "/" + get_project_execroot(ctx) + "/" + test_manifest.path,
         ),
@@ -264,6 +275,12 @@ _fuchsia_all_test = rule(
         "_run_test_group_tool": attr.label(
             doc = "The command used to run a test group.",
             default = "//infra/tools:run_test_group",
+            executable = True,
+            cfg = "target",
+        ),
+        "_sanitize_manifest_tool": attr.label(
+            doc = "Test manifest post-processing.",
+            default = "//infra/tools:sanitize_manifest",
             executable = True,
             cfg = "target",
         ),
