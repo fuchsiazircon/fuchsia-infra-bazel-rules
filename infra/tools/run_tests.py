@@ -12,6 +12,7 @@ import subprocess
 from pathlib import Path
 from sys import stderr
 from tempfile import mkdtemp
+from typing import Iterable, Set, List
 
 # `bazel test` incorrectly handles stdout, so printing to stderr will keep our
 # log statements in order w.r.t test/subprocess output.
@@ -35,18 +36,31 @@ def parse_args():
     )
     return parser.parse_args()
 
+def _expand(files: Iterable[Path]) -> Set[Path]:
+    return set([
+        nested
+        for file in files
+        for nested in (
+            _expand(file.glob('*'))
+            if file.is_dir()
+            else [file]
+        )
+    ])
+
+def expand_paths(base: Path, files: Iterable[str]) -> List[Path]:
+    # Expand effective fileset for `files`.
+    return sorted([
+        expanded.relative_to(base)
+        for expanded in _expand(base / file for file in files)
+    ])
+
 
 def make_sandbox(base_dir, paths, strategy):
     if strategy == 'disable':
         return base_dir
 
     # Dedupe paths (remove paths that are children of already specified directories).
-    paths = sorted([str(Path(p)) for p in paths])
-    paths = reduce(
-        lambda paths, p: paths if p.startswith(f'{paths[-1]}/') else [*paths, p],
-        paths,
-        ['/'],
-    )[1:]
+    paths = expand_paths(base_dir, paths)
 
     sandbox_dir = Path(mkdtemp())
     log(f'Constructing sandbox from {base_dir} to {sandbox_dir}')
@@ -55,7 +69,7 @@ def make_sandbox(base_dir, paths, strategy):
         dest = sandbox_dir / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         if strategy == 'copy':
-            (shutil.copytree if src.is_dir() else shutil.copy2)(src, dest)
+            shutil.copy2(src, dest)
         else:
             dest.symlink_to(base_dir / path)
     return sandbox_dir
