@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81663316_623528b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 37097
+      },
+      "writtenOn": "2022-12-05T15:43:05Z",
+      "side": 1,
+      "message": "Will this become unnecessary if and when infra starts respecting symlinks? If so, can you add a TODO referencing crbug.com/1216363?",
+      "revId": "b99a581605097f9566a2692d619cd7346f988dee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
