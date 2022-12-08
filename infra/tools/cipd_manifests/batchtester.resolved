@@ -2,9 +2,9 @@
 # Do not modify manually. All changes will be overwritten.
 
 fuchsia/tools/batchtester/linux-amd64
-	git_revision:cf16349e27e7d549d67f145a0918552db3f6b180
-	HW0PtN8_RFZWQzSOdX_bibSs5TdHMYGRSGCF9sqGtiYC
+	git_revision:4201b7f5683d688773b80898b12ac081634e340f
+	l8O7nUhImxShG2iIScgInO5oaX9PjRkYCphQJ2VXUV4C
 
 fuchsia/tools/batchtester/mac-amd64
-	git_revision:cf16349e27e7d549d67f145a0918552db3f6b180
-	WUFe4fgHsMPnJ76L-Dg5ogvCNMBSEyuOmHl4Geh0EJMC
+	git_revision:4201b7f5683d688773b80898b12ac081634e340f
+	WMF4_J7Rmx8LsolFJ0LaR4xtLDK_o7d4wAvjIuFXBjMC
