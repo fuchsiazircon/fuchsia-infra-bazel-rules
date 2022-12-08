@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f13a2a06_47c8c9d9",
+        "filename": "scripts/emit_test_manifest.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2022-12-08T18:41:00Z",
+      "side": 1,
+      "message": "This script just runs a bazel query on the target to get the path to the manifest. Can we put that logic in the roller so we don\u0027t have to add this script to every repo?\n\nNot something that needs to block now, mainly just a future improvement.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "1b7bfeffb3f62e9c6b24e4d0f2cab895211c0e02",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
