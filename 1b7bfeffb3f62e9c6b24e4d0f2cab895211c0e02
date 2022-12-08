@@ -22,6 +22,30 @@
       },
       "revId": "1b7bfeffb3f62e9c6b24e4d0f2cab895211c0e02",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61965d27_4a14fd17",
+        "filename": "scripts/emit_test_manifest.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 37097
+      },
+      "writtenOn": "2022-12-08T18:47:43Z",
+      "side": 1,
+      "message": "Definitely. I know Anthony had plans for addressing this but he\u0027s OOO until next week, I\u0027ll sync up with him then about how we should go about getting rid of the duplicate scripts.",
+      "parentUuid": "f13a2a06_47c8c9d9",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "1b7bfeffb3f62e9c6b24e4d0f2cab895211c0e02",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
