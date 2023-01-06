@@ -9,15 +9,9 @@ import os
 import shutil
 import subprocess
 import tempfile
-import urllib.request
 import uuid
 from pathlib import Path
 from sys import stderr
-
-# This environment variable will be set when running in infra. Its value will be
-# a path to a file that contains information such as the local address of a
-# result sink socket.
-LUCI_CONTEXT_ENV_VAR = 'LUCI_CONTEXT'
 
 # `bazel test` incorrectly handles stdout, so printing to stderr will keep our
 # log statements in order w.r.t test/subprocess output.
@@ -43,26 +37,6 @@ def sdk_version(ffx):
     return subprocess.check_output([ffx, 'sdk', 'version']).decode('utf-8').strip()
 
 def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=None):
-    if luci_context_path := os.environ.get(LUCI_CONTEXT_ENV_VAR):
-        with open(luci_context_path) as f:
-            sink = json.load(f)['result_sink']
-        url = f'http://{sink["address"]}/prpc/luci.resultsink.v1.Sink/ReportTestResults'
-        def upload(test_result):
-            payload = json.dumps({'test_results': [test_result]}).encode()
-
-            req = urllib.request.Request(url)
-            req.add_header('Content-Type', 'application/json')
-            req.add_header('Accept', 'application/json')
-            req.add_header('Authorization', f'ResultSink {sink["auth_token"]}')
-            req.add_header('Content-Length', len(payload))
-
-            with urllib.request.urlopen(req, payload) as resp:
-                pass
-    else:
-        log('{LUCI_CONTEXT_ENV_VAR!r} is not defined, skipping uploading results')
-        def upload(_):
-            pass
-
     if ffx:
         ffx = execroot / ffx
         # TODO: disable analytics
@@ -118,13 +92,7 @@ def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=N
             os.chdir(execroot / test['execroot'])
 
             # Run the test.
-            proc = subprocess.run([test['executable'], *test_args])
-
-            upload({
-                'testId': test['name'],
-                'expected': not proc.returncode,
-                'status': 'FAIL' if proc.returncode else 'PASS',
-            })
+            subprocess.check_call([test['executable'], *test_args])
     finally:
         if product_bundle:
             subprocess.run([ffx, 'emu', 'stop', emulator_name])
