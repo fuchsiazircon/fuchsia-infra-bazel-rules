@@ -76,6 +76,8 @@ def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=N
     emulator_name = None
     test_args = []
 
+    failed_tests = []
+
     try:
         # Change working directory to the test group's execroot.
         os.chdir(execroot)
@@ -119,17 +121,26 @@ def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=N
 
             # Run the test.
             proc = subprocess.run([test['executable'], *test_args])
+            status = 'PASS'
+            if proc.returncode:
+                status = 'FAIL'
+                failed_tests.append(test)
+
+            log('%s: %s' % (test['name'], status))
 
             upload({
                 'testId': test['name'],
                 'expected': not proc.returncode,
-                'status': 'FAIL' if proc.returncode else 'PASS',
+                'status': status,
             })
     finally:
         if product_bundle:
             subprocess.run([ffx, 'emu', 'stop', emulator_name])
             subprocess.run([ffx, 'repository', 'server', 'stop'])
             subprocess.run([ffx, 'daemon', 'stop'])
+
+    if failed_tests:
+        raise Exception('%d test(s) failed' % len(failed_tests))
 
 def xdg_env_vars():
     return [
