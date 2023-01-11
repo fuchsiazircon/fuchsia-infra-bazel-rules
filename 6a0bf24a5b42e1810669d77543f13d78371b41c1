@@ -16,6 +16,24 @@
       "message": "@chandarren@google.com - what am I missing here? I\u0027m not sure why this is failing.",
       "revId": "6a0bf24a5b42e1810669d77543f13d78371b41c1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c7202ce_b1915183",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2023-01-11T17:00:25Z",
+      "side": 1,
+      "message": "It\u0027s strange, I\u0027m seeing this across all of our repos. It seems like our strategy of pruning MANIFEST entries that don\u0027t have siblings is flaky for whatever reason, as sometimes it includes entire directories.\n\nI\u0027ll take a further look today.",
+      "parentUuid": "7d3ad97d_140fd6b7",
+      "revId": "6a0bf24a5b42e1810669d77543f13d78371b41c1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
