@@ -7,7 +7,7 @@ import argparse
 import json
 
 from pathlib import Path
-from typing import Iterable, List, Set
+from typing import Iterable, List, Set, Dict, Any
 
 def parse_args() -> None:
     '''Parses arguments.'''
@@ -31,8 +31,7 @@ def parse_args() -> None:
     parser.add_argument(
         '--output',
         type=path_arg(None),
-        help='The output test manifest location.',
-        required=True,
+        help='The output test manifest location. If not specified, stdout will be used instead.',
     )
 
     return parser.parse_args()
@@ -64,10 +63,8 @@ def prune(files: Iterable[Path]) -> List[str]:
         if file.name != 'MANIFEST' or file.parent in dirs
     ]))
 
-def main():
-    # Parse arguments.
-    args = parse_args()
-    (lambda manifest: args.output.write_text(json.dumps({
+def sanitize_manifest(manifest: Dict[str, Any]) -> Dict[str, Any]:
+    return {
         **manifest,
         'test_groups': [
             {
@@ -77,7 +74,19 @@ def main():
                 )
             } for test_group in manifest['test_groups']
         ],
-    }, indent=4)))(json.loads(args.input.read_text()))
+    }
+
+def main():
+    # Parse arguments.
+    args = parse_args()
+    output_json = json.dumps(
+        sanitize_manifest(json.loads(args.input.read_text())),
+        indent=4,
+    )
+    if args.output:
+        args.output.write_text(output_json)
+    else:
+        print(output_json)
 
 if __name__ == '__main__':
     main()
