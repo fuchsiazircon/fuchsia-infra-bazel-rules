@@ -4,7 +4,6 @@
 # found in the LICENSE file.
 
 import argparse
-from functools import reduce
 import json
 import os
 import shutil
