@@ -9,7 +9,7 @@ load(
     "fuchsia_component",
     "fuchsia_component_manifest",
     "fuchsia_package",
-    "fuchsia_test_package",
+    "fuchsia_unittest_package",
     "if_fuchsia",
 )
 
@@ -53,10 +53,10 @@ fuchsia_cc_test(
     ]),
 )
 
-fuchsia_test_package(
+fuchsia_unittest_package(
     name = "test_pkg",
     package_name = "hello_world_cpp_tests",
-    components = [
+    unit_tests = [
         ":hello_test",
     ],
     visibility = ["//visibility:public"],
