@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84eea4f4_ebe8be49",
+        "filename": "scripts/emit_test_manifest.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2023-01-13T19:45:03Z",
+      "side": 1,
+      "message": "This should probably go in a trap so that it will get unset even if the script above fails.",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "9a56bc7ef11930ec7c0dc8f758550ee0f8d0e436",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
