@@ -22,6 +22,30 @@
       },
       "revId": "9a56bc7ef11930ec7c0dc8f758550ee0f8d0e436",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "590de833_fc4a97ee",
+        "filename": "scripts/emit_test_manifest.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2023-01-13T19:53:16Z",
+      "side": 1,
+      "message": "done, sent out fxrev.dev/788454",
+      "parentUuid": "84eea4f4_ebe8be49",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "9a56bc7ef11930ec7c0dc8f758550ee0f8d0e436",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
