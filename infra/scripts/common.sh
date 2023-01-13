@@ -6,4 +6,5 @@
 
 # This script redirects to the common.sh found in the sdk-integration submodule.
 
-source "$(cd "$(dirname "$(dirname "${BASH_SOURCE[0]}")")" >/dev/null 2>&1 && pwd)"/third_party/sdk-integration/bazel_rules_fuchsia/scripts/common.sh || exit $?
+SDK_INTEGRATION_SIBLING="$(cd "$(dirname "$(dirname "$(dirname "$(dirname "${BASH_SOURCE[0]}")")")")" >/dev/null 2>&1 && pwd)"/sdk-integration
+source "${SDK_INTEGRATION_PATH:-$SDK_INTEGRATION_SIBLING}"/bazel_rules_fuchsia/scripts/common.sh || exit $?

@@ -7,7 +7,7 @@
 # This script is used to output the global test manifest which can be consumed
 # by infra for CI/CQ.
 
-source "$(cd "$(dirname "$(dirname "$(dirname "${BASH_SOURCE[0]}")")")" >/dev/null 2>&1 && pwd)"/scripts/common.sh || exit $?
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"/common.sh || exit $?
 
 help() {
   echo

@@ -9,4 +9,10 @@
 # Please use ./infra/scripts/emit_test_manifest.sh to add CI/CQ support for your
 # own repository.
 
-SANITIZE_MANIFEST_TOOL=//infra/tools:sanitize_manifest infra/scripts/emit_test_manifest.sh //tests
+export SDK_INTEGRATION_PATH="$(cd "$(dirname "$(dirname "${BASH_SOURCE[0]}")")" >/dev/null 2>&1 && pwd)"/third_party/sdk-integration
+export SANITIZE_MANIFEST_TOOL=//infra/tools:sanitize_manifest
+
+infra/scripts/emit_test_manifest.sh //tests
+
+unset SANITIZE_MANIFEST_TOOL
+unset SDK_INTEGRATION_PATH
