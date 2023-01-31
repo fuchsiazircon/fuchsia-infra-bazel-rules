@@ -35,7 +35,7 @@ emit_test_manifest() {
     echo "Did you build that target yet?"
     exit 1
   fi
-  run_bazel_tool "${SANITIZE_MANIFEST_TOOL:-@fuchsia_infra//infra/tools:sanitize_manifest}" -- --input $(readlink -f $MANIFEST)
+  cat $MANIFEST
 }
 
 main() {

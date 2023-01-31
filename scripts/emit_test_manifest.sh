@@ -10,10 +10,8 @@
 # own repository.
 
 export SDK_INTEGRATION_PATH="$(cd "$(dirname "$(dirname "${BASH_SOURCE[0]}")")" >/dev/null 2>&1 && pwd)"/third_party/sdk-integration
-export SANITIZE_MANIFEST_TOOL=//infra/tools:sanitize_manifest
 
 function cleanup {
-    unset SANITIZE_MANIFEST_TOOL
     unset SDK_INTEGRATION_PATH
 }
 trap cleanup EXIT
