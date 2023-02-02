@@ -4,7 +4,7 @@
 
 """Project-wide testing build rules."""
 
-load("@fuchsia_sdk//:workspace_output_base.bzl", "WORKSPACE_OUTPUT_BASE")
+load("@fuchsia_infra_workspace//:workspace_info.bzl", "WORKSPACE_OUTPUT_BASE")
 
 #TODO: Make this not private
 load("@rules_fuchsia//fuchsia/private:providers.bzl", "FuchsiaRunnableInfo")
