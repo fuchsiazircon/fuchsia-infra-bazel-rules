@@ -4,13 +4,6 @@
 
 """Common utilities needed by infra rules."""
 
-load(
-    "@fuchsia_sdk//:workspace_output_base.bzl",
-    _WORKSPACE_OUTPUT_BASE = "WORKSPACE_OUTPUT_BASE",
-)
-
-WORKSPACE_OUTPUT_BASE = _WORKSPACE_OUTPUT_BASE
-
 _INVALID_LABEL_CHARACTERS = "\"!%@^_#$&'()*+,;<=>?[]{|}~/".elems()
 
 def normalized_target_name(target):
