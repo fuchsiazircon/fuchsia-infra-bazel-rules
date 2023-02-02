@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc0958ee_fdf8e3c6",
+        "filename": "infra/private/fuchsia_builder_group.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 35964
+      },
+      "writtenOn": "2023-02-02T06:11:48Z",
+      "side": 1,
+      "message": "nit: Maybe put before `ctx.files.test_groups` to preserve logical ordering?",
+      "range": {
+        "startLine": 32,
+        "startChar": 76,
+        "endLine": 32,
+        "endChar": 98
+      },
+      "revId": "5dea147620f324e9d1b185ebbc630acc7672693d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
