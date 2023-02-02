@@ -63,6 +63,7 @@ def collect_runfiles(ctx, *elements):
     for elem in flatten(elements):
         if type(elem) == "Target":
             runfiles.append(elem[DefaultInfo].default_runfiles)
+            runfiles.append(ctx.runfiles(elem[DefaultInfo].files.to_list()))
             files_to_run = elem[DefaultInfo].files_to_run
             if files_to_run.executable and files_to_run.runfiles_manifest:
                 runfiles.append(ctx.runfiles([
