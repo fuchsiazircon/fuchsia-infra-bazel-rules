@@ -23,6 +23,7 @@ load(
 )
 
 def _fuchsia_group_test_impl(ctx):
+    sdk = ctx.toolchains["@rules_fuchsia//fuchsia:toolchain"]
     if (not ctx.attr.device_type) != (not ctx.attr.product_bundle):
         fail("device_type and product_bundle must be specified together.")
     tests = []
@@ -34,17 +35,27 @@ def _fuchsia_group_test_impl(ctx):
             executable = dep[DefaultInfo].files_to_run.executable,
             execroot = get_target_execroot(ctx, dep),
         ))
+    runfiles = [ctx.attr.deps]
+    if "emu" in ctx.attr.device_type:
+        runfiles += [
+            sdk.ffx,
+            sdk.sdk_manifest,
+            sdk.fvm,
+            sdk.fvm_manifest,
+            sdk.zbi,
+            sdk.zbi_manifest,
+        ]
     return [
         FuchsiaTestGroupInfo(
             name = str(ctx.label),
-            exec_cpu = ctx.toolchains["@rules_fuchsia//fuchsia:toolchain"].exec_cpu,
+            exec_cpu = sdk.exec_cpu,
             device_type = ctx.attr.device_type or None,
             product_bundle = ctx.attr.product_bundle or None,
-            runfiles = collect_runfiles(ctx, ctx.attr.deps),
+            runfiles = collect_runfiles(ctx, runfiles),
             tests = tests,
         ),
         DefaultInfo(
-            runfiles = collect_runfiles(ctx, ctx.attr.deps),
+            runfiles = collect_runfiles(ctx, runfiles),
             executable = stub_executable(ctx),
         ),
     ]
