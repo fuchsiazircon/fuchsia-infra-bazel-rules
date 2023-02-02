@@ -35,11 +35,16 @@ def parse_args():
     )
     return parser.parse_args()
 
+def _expand_symlinks(files: Iterable[Path]) -> List[Path]:
+    return _expand_symlinks(
+        [file.readlink() for file in files if file.is_symlink()]
+    ) + list(files) if files else []
+
 def _expand(files: Iterable[Path]) -> Set[Path]:
     return set([
         nested
         for file in files
-        for nested in (
+        for nested in _expand_symlinks(
             _expand(file.glob('*'))
             if file.is_dir()
             else [file]
@@ -51,6 +56,7 @@ def expand_paths(base: Path, files: Iterable[str]) -> List[Path]:
     return sorted([
         expanded.relative_to(base)
         for expanded in _expand(base / file for file in files)
+        if expanded.is_relative_to(base)
     ])
 
 
@@ -59,6 +65,7 @@ def make_sandbox(base_dir, paths, strategy):
         return base_dir
 
     # Dedupe paths (remove paths that are children of already specified directories).
+    # Also recurse symlinks.
     paths = expand_paths(base_dir, paths)
 
     sandbox_dir = Path(mkdtemp())
@@ -68,9 +75,14 @@ def make_sandbox(base_dir, paths, strategy):
         dest = sandbox_dir / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         if strategy == 'copy':
+            if src.is_symlink():
+                src = src.readlink()
+                if src.is_relative_to(base_dir):
+                    dest.symlink_to(sandbox_dir / src.relative_to(base_dir))
+                    continue
             shutil.copy2(src, dest)
         else:
-            dest.symlink_to(base_dir / path)
+            dest.symlink_to(src)
     return sandbox_dir
 
 
