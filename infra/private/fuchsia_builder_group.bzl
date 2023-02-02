@@ -29,7 +29,7 @@ def _fuchsia_builder_group_impl(ctx):
     return [
         DefaultInfo(
             files = depset(
-                [manifest] + ctx.files.test_groups + ctx.files.cipd_uploads,
+                [manifest] + ctx.files.test_groups + ctx.files.cipd_uploads + ctx.files.build_only,
             ),
             runfiles = collect_runfiles(ctx, manifest, ctx.attr.test_groups, ctx.attr.cipd_uploads),
         ),
