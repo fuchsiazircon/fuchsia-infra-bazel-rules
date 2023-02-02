@@ -64,13 +64,16 @@ def make_sandbox(base_dir, paths, strategy):
     sandbox_dir = Path(mkdtemp())
     log(f'Constructing sandbox from {base_dir} to {sandbox_dir}')
     for path in paths:
-        src = base_dir / path
+        src = (base_dir / path).readlink()
         dest = sandbox_dir / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         if strategy == 'copy':
-            shutil.copy2(src, dest)
+            if src.is_relative_to(base_dir):
+                dest.symlink_to(sandbox_dir / src.relative_to(base_dir))
+            else:
+                shutil.copy2(src, dest)
         else:
-            dest.symlink_to(base_dir / path)
+            dest.symlink_to(src)
     return sandbox_dir
 
 
