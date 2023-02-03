@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbd47860_a4822c92",
+        "filename": "infra/private/fuchsia_tests.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 37097
+      },
+      "writtenOn": "2023-02-03T00:00:37Z",
+      "side": 1,
+      "message": "`ctx.attr.deps` looks like list, so doesn\u0027t this become a doubly nested list?",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "b2fc1b7e2db63fa7d4d87622e7b2271922e95b16",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
