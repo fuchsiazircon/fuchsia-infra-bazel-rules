@@ -22,6 +22,30 @@
       },
       "revId": "b2fc1b7e2db63fa7d4d87622e7b2271922e95b16",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f1b408_a70034e6",
+        "filename": "infra/private/fuchsia_tests.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2023-02-03T00:02:53Z",
+      "side": 1,
+      "message": "yes, collect_runfiles will flatten the list.",
+      "parentUuid": "dbd47860_a4822c92",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "b2fc1b7e2db63fa7d4d87622e7b2271922e95b16",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
