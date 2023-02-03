@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b319761_ac560ee0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 35964
+      },
+      "writtenOn": "2023-02-03T19:43:52Z",
+      "side": 1,
+      "message": "The goal here is to make the \"discover builder manifest\" cquery consistent everywhere i.e. `bazel cquery  \u0027//tests:buildbot\u0027  --starlark:expr\u003d\"providers(target).get(\u0027@fuchsia_infra//infra/private:providers.bzl%FuchsiaBuilderGroupInfo\u0027).manifest.path\" --output\u003dstarlark`\n\ninstead of `bazel cquery  \u0027//tests:buildbot\u0027  --starlark:expr\u003d\"providers(target).get(\u0027//infra/private:providers.bzl%FuchsiaBuilderGroupInfo\u0027).manifest.path\" --output\u003dstarlark`\n\nThis means I don\u0027t have to make this line parametrized depending on the import: http://cs/fuchsia-infra/fuchsia/recipes/recipes/bazel_build_test_upload.py;l\u003d202;rcl\u003dc208529893ae6374ad75bd0a3cc9ccd3cec0d473\n\nLMK if you see a problem with this. Thanks!",
+      "revId": "cff7742995db573d744e3f2a7d0c72c7cdb58bcf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
