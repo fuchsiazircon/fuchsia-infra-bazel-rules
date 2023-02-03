@@ -12,6 +12,11 @@ local_repository(
 )
 
 local_repository(
+    name = "fuchsia_infra",
+    path = ".",
+)
+
+local_repository(
     name = "com_google_googletest",
     path = "third_party/googletest",
 )
