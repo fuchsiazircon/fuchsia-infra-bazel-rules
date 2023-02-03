@@ -3,7 +3,7 @@
 # found in the LICENSE file.
 
 load(
-    "//infra:infra.bzl",
+    "@fuchsia_infra//infra:infra.bzl",
     "fuchsia_artifact_cipd_release",
     "fuchsia_builder_group",
     "fuchsia_debug_symbol_cipd_release",
@@ -44,7 +44,6 @@ fuchsia_tests(
     ],
 )
 
-# bazel cquery  '//tests:buildbot'  --starlark:expr="providers(target).get('//infra/private:providers.bzl%FuchsiaBuilderGroupInfo').manifest.path" --output=starlark
 fuchsia_builder_group(
     name = "buildbot",
     build_only = [
