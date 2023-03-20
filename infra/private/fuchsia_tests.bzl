@@ -7,7 +7,7 @@
 load("@fuchsia_infra_workspace//:workspace_info.bzl", "WORKSPACE_OUTPUT_BASE")
 
 #TODO: Make this not private
-load("@rules_fuchsia//fuchsia/private:providers.bzl", "FuchsiaRunnableInfo")
+load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaRunnableInfo")
 load(
     ":providers.bzl",
     "FuchsiaTestGroupInfo",
@@ -23,7 +23,7 @@ load(
 )
 
 def _fuchsia_group_test_impl(ctx):
-    sdk = ctx.toolchains["@rules_fuchsia//fuchsia:toolchain"]
+    sdk = ctx.toolchains["@fuchsia_sdk//fuchsia:toolchain"]
     if (not ctx.attr.device_type) != (not ctx.attr.product_bundle):
         fail("device_type and product_bundle must be specified together.")
     tests = []
@@ -65,7 +65,7 @@ def _fuchsia_group_test_impl(ctx):
 _fuchsia_group_test = rule(
     implementation = _fuchsia_group_test_impl,
     doc = """Defines a collection of tests to be run together in a shared environment.""",
-    toolchains = ["@rules_fuchsia//fuchsia:toolchain"],
+    toolchains = ["@fuchsia_sdk//fuchsia:toolchain"],
     attrs = {
         "device_type": attr.string(
             doc = "Specify a physical device to run the product bundle. Defaults to qemu if a product bundle is specified.",
@@ -165,7 +165,7 @@ def _write_test_manifests(ctx, test_groups):
     })))
 
     # Write each test group's manifest.
-    sdk = ctx.toolchains["@rules_fuchsia//fuchsia:toolchain"]
+    sdk = ctx.toolchains["@fuchsia_sdk//fuchsia:toolchain"]
     for group in test_groups:
         ctx.actions.write(group.manifest, json.encode_indent(filter({
             "ffx": group.product_bundle and sdk.ffx.path,
@@ -260,7 +260,7 @@ def _fuchsia_tests_impl(ctx):
 _fuchsia_all_test = rule(
     implementation = _fuchsia_tests_impl,
     doc = """Captures all tests in the project.""",
-    toolchains = ["@rules_fuchsia//fuchsia:toolchain"],
+    toolchains = ["@fuchsia_sdk//fuchsia:toolchain"],
     attrs = {
         "deps": attr.label_list(
             doc = "All test groups within this project.",

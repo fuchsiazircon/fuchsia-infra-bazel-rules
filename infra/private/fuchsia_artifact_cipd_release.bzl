@@ -24,7 +24,7 @@ load(
 load("@bazel_skylib//lib:paths.bzl", "paths")
 
 #TODO: make this provider public
-load("@rules_fuchsia//fuchsia/private:providers.bzl", "FuchsiaPackageInfo")
+load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaPackageInfo")
 
 def _fuchsia_artifact_cipd_release_impl(ctx):
     outfiles = []

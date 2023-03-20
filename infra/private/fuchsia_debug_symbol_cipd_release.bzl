@@ -25,7 +25,7 @@ load(":utils.bzl", "get_project_execroot")
 load("@bazel_skylib//lib:paths.bzl", "paths")
 
 #TODO: make this provider public
-load("@rules_fuchsia//fuchsia/private:providers.bzl", "FuchsiaPackageInfo")
+load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaPackageInfo")
 
 def _fuchsia_debug_symbol_cipd_release(ctx):
     if len(ctx.attr.deps) == 0:
