@@ -6,7 +6,7 @@
 set -eu
 
 SCRIPT_DIR=$(dirname "${BASH_SOURCE[0]}")
-VERSION_FILE="${SCRIPT_DIR}/cipd_digests/cipd_client_version"
+VERSION_FILE="${SCRIPT_DIR}/../cipd/private/cipd_digests/cipd_client_version"
 CIPD_BACKEND="https://chrome-infra-packages.appspot.com"
 
 PLATFORM=""
@@ -76,10 +76,8 @@ function expected_sha256() {
     fi
   done < "${VERSION_FILE}.digests"
 
-  >&2 echo -n "[31;1m"
   >&2 echo -n "Platform $1 is not supported by the CIPD client bootstrap: "
   >&2 echo -n "there's no pinned SHA256 hash for it in the *.digests file."
-  >&2 echo "[0m"
 
   return 1
 }
@@ -97,13 +95,11 @@ function calc_sha256() {
   elif hash shasum 2> /dev/null ; then
     shasum -a 256 "$1" | cut -d' ' -f1
   else
-    >&2 echo -n "[31;1m"
     >&2 echo -n "Don't know how to calculate SHA256 on your platform. "
     >&2 echo -n "Please use your package manager to install one before continuing:"
     >&2 echo
     >&2 echo "  sha256sum"
     >&2 echo -n "  shasum"
-    >&2 echo "[0m"
     return 1
   fi
 }
@@ -128,7 +124,6 @@ function download_cipd_client() {
   elif hash wget 2> /dev/null ; then
     wget "${url}" -q -t 3 -w 5 --retry-connrefused -O "${cipd_client_tmp}"
   else
-    >&2 echo -n "[31;1m"
     >&2 echo -n "Your platform is missing a supported fetch command. "
     >&2 echo "Please use your package manager to install one before continuing:"
     >&2 echo
@@ -138,7 +133,6 @@ function download_cipd_client() {
     >&2 echo "Alternately, manually download:"
     >&2 echo "  ${url}"
     >&2 echo -n "To ${CLIENT}, and then re-run this command."
-    >&2 echo "[0m"
     rm "${cipd_client_tmp}"
     exit 1
   fi
@@ -150,12 +144,10 @@ function download_cipd_client() {
   fi
 
   if [ "${actual_hash}" != "${expected_hash}" ]; then
-    >&2 echo -n "[31;1m"
     >&2 echo "SHA256 digest of the downloaded CIPD client is incorrect:"
     >&2 echo "  Expecting ${expected_hash}"
     >&2 echo "  Got       ${actual_hash}"
     >&2 echo -n "Refusing to run it. Check that *.digests file is up-to-date."
-    >&2 echo "[0m"
     rm "${cipd_client_tmp}"
     exit 1
   fi
@@ -169,9 +161,7 @@ function download_cipd_client() {
 
 function main() {
   if [ $# == 0 ] ; then
-    >&2 echo -n "[31;1m"
     >&2 echo "${BASH_SOURCE[0]} requires a path to download the client to:"
-    >&2 echo "[0m"
     exit 1
   fi
   CLIENT="${1}"

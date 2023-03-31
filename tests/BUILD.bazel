@@ -32,7 +32,7 @@ fuchsia_test_group(
 
 fuchsia_test_group(
     name = "target_tests",
-    product_bundle = "workstation_eng.qemu-x64",
+    product_bundle = "minimal.x64",
     deps = ["//tests/examples/hello_world_cpp:test_pkg"],
 )
 
