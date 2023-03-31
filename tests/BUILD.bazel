@@ -40,7 +40,9 @@ fuchsia_tests(
     name = "tests",
     deps = [
         ":host_tests",
-        ":target_tests",
+        #TODO(fxbug.dev/124748) Target tests are not working because we do not
+        # have a valid product bundle to test against
+        # ":target_tests",
     ],
 )
 
