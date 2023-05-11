@@ -39,7 +39,7 @@ def random_emulator_name():
     # Launching the emulator might fail if this string is too long.
     return str(uuid.uuid4()).replace('-', '')[:16]
 
-def sdk_version(ffx):
+def get_sdk_version(ffx):
     return subprocess.check_output([ffx, 'sdk', 'version']).decode('utf-8').strip()
 
 def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=None):
@@ -85,16 +85,34 @@ def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=N
         # Download the product bundle and launch the emulator.
         if product_bundle:
             # Fetch product bundle.
-            product_bundle = f'gs://fuchsia/development/{sdk_version(ffx)}/sdk/product_bundles.json#{product_bundle}'
-            log('Fetching %s...' % product_bundle)
+            sdk_version = get_sdk_version(ffx)
+            product_url = subprocess.check_output(
+                [
+                    ffx,
+                    'product',
+                    'lookup',
+                    product_bundle,
+                    sdk_version,
+                    "--base-url",
+                    f"gs://fuchsia/development/{sdk_version}"
+                ],
+            ).decode('utf-8').strip()
+            local_pb_path = Path(os.environ['FFX_ISOLATE_DIR']).resolve() / 'local_pb'
+            log(f'Fetching {product_url} into {local_pb_path}...')
             subprocess.check_call(
-                [ffx, 'product-bundle', 'get', product_bundle],
+                [
+                    ffx,
+                    'product',
+                    'download',
+                    product_url,
+                    local_pb_path,
+                ],
             )
 
             # Launch emulator.
             emulator_name = random_emulator_name()
             test_args = ['--target', emulator_name]
-            log('Launching emulator %s with %s...' % (emulator_name, product_bundle))
+            log(f'Launching emulator {emulator_name} with {product_bundle}...')
             subprocess.check_call(
                 [
                     ffx,
@@ -105,7 +123,33 @@ def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=N
                     '--net',
                     'user',
                     '--headless',
-                    product_bundle,
+                    local_pb_path,
+                ],
+            )
+
+            # Serve repository.
+            log(f'Serving product bundle repository...')
+            subprocess.check_call([ffx, 'repository', 'server', 'start'])
+            subprocess.check_call(
+                [
+                    ffx,
+                    '--config',
+                    'ffx-repo-add=true',
+                    'repository',
+                    'add',
+                    local_pb_path,
+                ],
+            )
+            subprocess.check_call(
+                [
+                    ffx,
+                    '--target',
+                    emulator_name,
+                    'target',
+                    'repository',
+                    'register',
+                    '-r',
+                    'devhost.fuchsia.com',
                 ],
             )
 
