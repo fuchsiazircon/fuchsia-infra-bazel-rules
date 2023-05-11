@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e1f89b3_cf08a221",
+        "filename": "infra/tools/run_test_group.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 29648
+      },
+      "writtenOn": "2023-05-11T21:32:41Z",
+      "side": 1,
+      "message": "The `ffx product` tool is no longer experimental, so these two line can be removed. They\u0027re harmless though, so it\u0027s not a big deal.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 0
+      },
+      "revId": "e388e1464c63b18dfe05867703415e8054d2d93e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37e72060_f8014812",
         "filename": "infra/tools/run_test_group.py",
         "patchSetId": 1
@@ -66,6 +89,46 @@
         "endLine": 102,
         "endChar": 26
       },
+      "revId": "e388e1464c63b18dfe05867703415e8054d2d93e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff661b87_48b4ea65",
+        "filename": "infra/tools/run_test_group.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 29648
+      },
+      "writtenOn": "2023-05-11T21:32:41Z",
+      "side": 1,
+      "message": "This might not be needed, but is harmless. It\u0027s used to overwrite an existing directory.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 30
+      },
+      "revId": "e388e1464c63b18dfe05867703415e8054d2d93e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81f5d957_021456f8",
+        "filename": "infra/tools/run_test_group.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 29648
+      },
+      "writtenOn": "2023-05-11T21:32:41Z",
+      "side": 1,
+      "message": "Consider doing `ffx repository add ...` here since the ffx product-bundle get did that work under the hood. I.e. for a 1:1 replacement call all three of \n- ffx product lookup\n- ffx product download\n- ffx repository add\n\nIf the `ffx repository add` is not needed in this case, that\u0027s fine. This is more of a tip than a critique.",
       "revId": "e388e1464c63b18dfe05867703415e8054d2d93e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
