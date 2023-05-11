@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b9bd50_986dae53",
+        "filename": "infra/tools/run_test_group.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 37097
+      },
+      "writtenOn": "2023-05-11T21:06:44Z",
+      "side": 1,
+      "message": "Tiny nit: local variables in Python generally shouldn\u0027t start with underscores.\n\nYou could rename the `sdk_version` function to `get_sdk_version` so you can rename `_sdk_version` to `sdk_version`.",
+      "range": {
+        "startLine": 88,
+        "startChar": 12,
+        "endLine": 88,
+        "endChar": 24
+      },
+      "revId": "e388e1464c63b18dfe05867703415e8054d2d93e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5619ca2_d15b3767",
+        "filename": "infra/tools/run_test_group.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 37097
+      },
+      "writtenOn": "2023-05-11T21:06:44Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 89,
+        "startChar": 12,
+        "endLine": 89,
+        "endChar": 24
+      },
+      "revId": "e388e1464c63b18dfe05867703415e8054d2d93e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e72060_f8014812",
+        "filename": "infra/tools/run_test_group.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 37097
+      },
+      "writtenOn": "2023-05-11T21:06:44Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 102,
+        "endChar": 26
+      },
+      "revId": "e388e1464c63b18dfe05867703415e8054d2d93e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
