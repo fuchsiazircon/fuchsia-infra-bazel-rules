@@ -85,16 +85,39 @@ def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=N
         # Download the product bundle and launch the emulator.
         if product_bundle:
             # Fetch product bundle.
-            product_bundle = f'gs://fuchsia/development/{sdk_version(ffx)}/sdk/product_bundles.json#{product_bundle}'
-            log('Fetching %s...' % product_bundle)
+            _sdk_version = sdk_version(ffx)
+            _product_url = subprocess.check_output(
+                [
+                    ffx,
+                    '--config',
+                    'product.experimental=true',
+                    'product',
+                    'lookup',
+                    product_bundle,
+                    _sdk_version,
+                    "--base-url",
+                    f"gs://fuchsia/development/{_sdk_version}"
+                ],
+            ).decode('utf-8').strip()
+            _local_pb_path = Path(os.environ['FFX_ISOLATE_DIR']).resolve() / 'local_pb'
+            log(f'Fetching {_product_url}')
             subprocess.check_call(
-                [ffx, 'product-bundle', 'get', product_bundle],
+                [
+                    ffx,
+                    '--config',
+                    'product.experimental=true',
+                    'product',
+                    'download',
+                    _product_url,
+                    _local_pb_path,
+                    "--force",
+                ],
             )
 
             # Launch emulator.
             emulator_name = random_emulator_name()
             test_args = ['--target', emulator_name]
-            log('Launching emulator %s with %s...' % (emulator_name, product_bundle))
+            log(f'Launching emulator {emulator_name} with {product_bundle}...')
             subprocess.check_call(
                 [
                     ffx,
@@ -105,7 +128,7 @@ def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=N
                     '--net',
                     'user',
                     '--headless',
-                    product_bundle,
+                    _local_pb_path,
                 ],
             )
 
