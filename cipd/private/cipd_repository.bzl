@@ -10,8 +10,6 @@ load("@bazel_tools//tools/build_defs/repo:utils.bzl", "maybe", "workspace_and_bu
 # Base URL for CIPD archives.
 _CIPD_URL_TEMPLATE = "https://chrome-infra-packages.appspot.com/dl/{package_path}/{os}-{arch}/+/{tag}"
 
-
-
 def workspace_path(repo_ctx, local_path):
     """Resolve a local path relative to the main workspace directory.
 
