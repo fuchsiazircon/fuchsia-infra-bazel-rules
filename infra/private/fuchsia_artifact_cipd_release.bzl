@@ -63,7 +63,7 @@ def _fuchsia_artifact_cipd_release_impl(ctx):
     cipd_manifest = ctx.actions.declare_file("cipd_upload_manifest.json")
     ctx.actions.write(
         output = cipd_manifest,
-        content = json.encode_indent({"files": file_configs}),
+        content = json.encode_indent({"pkg_name": ctx.attr.pkg_name, "files": file_configs}),
         is_executable = False,
     )
     outfiles.append(cipd_manifest)
@@ -79,6 +79,10 @@ fuchsia_artifact_cipd_release = rule(
     doc = "Create a cipd_upload_manifest.json which will be used for CIPD uploading.",
     implementation = _fuchsia_artifact_cipd_release_impl,
     attrs = {
+        "pkg_name": attr.string(
+            mandatory = True,
+            doc = "The package where the artifacts will be published to in CIPD.",
+        ),
         "deps": attr.label_list(
             mandatory = True,
             doc = "Fuchsia package archives to upload.",
