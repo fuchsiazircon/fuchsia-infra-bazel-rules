@@ -39,6 +39,7 @@ def _fuchsia_debug_symbol_cipd_release(ctx):
         ctx.actions.write(
             output = cipd_manifest,
             content = json.encode_indent({
+                "pkg_name": ctx.attr.pkg_name,
                 "files": [
                     {
                         "source": paths.join(get_project_execroot(ctx), build_id_dir.path),
@@ -59,6 +60,10 @@ fuchsia_debug_symbol_cipd_release = rule(
     doc = "Create a cipd_upload_manifest.json which will be used for CIPD uploading.",
     implementation = _fuchsia_debug_symbol_cipd_release,
     attrs = {
+        "pkg_name": attr.string(
+            mandatory = True,
+            doc = "The package where the artifacts will be published to in CIPD. Example: fuchsia/drivers/backlight/debug-symbols-x64",
+        ),
         "deps": attr.label_list(
             mandatory = True,
             doc = "Fuchsia packages which contains build_id_dir to upload.",
