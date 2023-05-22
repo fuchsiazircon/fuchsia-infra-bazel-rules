@@ -10,13 +10,13 @@ fuchsia_infra_workspace()
 load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
 cipd_tool_repository(
-    name = "cipd_tool"
+    name = "cipd_tool",
 )
 
 cipd_repository(
     name = "fuchsia_sdk",
-    ensure_file = "//manifests:bazel_sdk.ensure",
     cipd_bin = "@cipd_tool//:cipd",
+    ensure_file = "//manifests:bazel_sdk.ensure",
 )
 
 local_repository(
@@ -41,9 +41,9 @@ register_toolchains("@fuchsia_sdk//:fuchsia_toolchain_sdk")
 
 fuchsia_clang_repository(
     name = "fuchsia_clang",
-    sdk_root_label = "@fuchsia_sdk",
-    cipd_ensure_file = "//manifests:clang.ensure",
     cipd_bin = "@cipd_tool//:cipd",
+    cipd_ensure_file = "//manifests:clang.ensure",
+    sdk_root_label = "@fuchsia_sdk",
 )
 
 load("@fuchsia_clang//:defs.bzl", "register_clang_toolchains")
@@ -62,8 +62,8 @@ native_binary(
     visibility = ["//visibility:public"],
 )
 """,
-    ensure_file = "//infra/tools:cipd_manifests/batchtester.ensure",
     cipd_bin = "@cipd_tool//:cipd",
+    ensure_file = "//infra/tools:cipd_manifests/batchtester.ensure",
 )
 
 http_archive(

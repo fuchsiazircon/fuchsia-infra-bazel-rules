@@ -13,6 +13,7 @@ load(
 
 fuchsia_artifact_cipd_release(
     name = "cipd_release",
+    pkg_name = "test_cipd_package",
     deps = [
         "//tests/examples/hello_world_cpp:pkg",
     ],
@@ -20,6 +21,7 @@ fuchsia_artifact_cipd_release(
 
 fuchsia_debug_symbol_cipd_release(
     name = "debug_symbol_cipd_release",
+    pkg_name = "test_cipd_package",
     deps = [
         "//tests/examples/hello_world_cpp:pkg",
     ],
@@ -56,6 +58,7 @@ fuchsia_builder_group(
         ":debug_symbol_cipd_release",
     ],
     test_groups = [
-        ":tests",
+        # Remove host_tests as infra bot does not have gcc.
+        # ":tests",
     ],
 )
