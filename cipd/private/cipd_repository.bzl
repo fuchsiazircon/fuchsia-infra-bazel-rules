@@ -10,6 +10,16 @@ load("@bazel_tools//tools/build_defs/repo:utils.bzl", "maybe", "workspace_and_bu
 # Base URL for CIPD archives.
 _CIPD_URL_TEMPLATE = "https://chrome-infra-packages.appspot.com/dl/{package_path}/{os}-{arch}/+/{tag}"
 
+FAILURE_TEMPLATE_MSG = """
+--------- FAILED TO UPDATE cipd_repository {} ------
+This failure can result from an invalid cipd reference or the lock files could be out of date.
+To attempt to fix this problem run the following command:
+
+bazel run {} -- ensure-file-resolve -ensure-file {}
+
+------------------------------------------
+"""
+
 def workspace_path(repo_ctx, local_path):
     """Resolve a local path relative to the main workspace directory.
 
@@ -30,20 +40,20 @@ def workspace_path(repo_ctx, local_path):
     workspace_root = repo_ctx.workspace_root
     return "%s/%s" % (workspace_root, local_path)
 
-def fetch_cipd_contents(repository_ctx, cipd_bin, ensure_file, root = "."):
-    result = repository_ctx.execute(
+def fetch_cipd_contents(ctx, cipd_bin, ensure_file, root = "."):
+    result = ctx.execute(
         [
-            repository_ctx.path(cipd_bin),
+            ctx.path(cipd_bin),
             "ensure",
             "-ensure-file",
-            repository_ctx.path(ensure_file),
+            ctx.path(ensure_file),
             "-root",
             root,
             "-max-threads=0",
         ],
     )
     if result.return_code != 0:
-        fail("Unable to download cipd content for {}\n{}".format(ensure_file, result.stderr))
+        fail(FAILURE_TEMPLATE_MSG.format(ctx.name, cipd_bin, ctx.path(ensure_file)))
 
 def _https_url(package_path, os, arch, tag):
     return _CIPD_URL_TEMPLATE.format(package_path = package_path, os = os, arch = arch, tag = tag)
