@@ -22,6 +22,23 @@ load(
     "stub_executable",
 )
 
+def _build_with_asan_transition_impl(settings, attr):
+    if attr.asan_enabled == False:
+        # no-op transition
+        return {}
+
+    current_features = settings["//command_line_option:features"]
+    if not "asan" in current_features:
+        current_features.append("asan")
+
+    return {"//command_line_option:features": current_features}
+
+build_with_asan_transition = transition(
+    implementation = _build_with_asan_transition_impl,
+    inputs = ["//command_line_option:features"],
+    outputs = ["//command_line_option:features"],
+)
+
 def _fuchsia_group_test_impl(ctx):
     sdk = ctx.toolchains["@fuchsia_sdk//fuchsia:toolchain"]
     if (not ctx.attr.device_type) != (not ctx.attr.product_bundle):
@@ -77,7 +94,15 @@ _fuchsia_group_test = rule(
         ),
         "deps": attr.label_list(
             doc = "The tests to include in this test group.",
+            cfg = build_with_asan_transition,
         ),
+        "asan_enabled": attr.bool(
+            doc = "Determines if the tests in this group should run under ASAN. Defaults to False",
+            default = False,
+        ),
+        "_allowlist_function_transition": attr.label(
+            default = "@bazel_tools//tools/allowlists/function_transition_allowlist"
+        )
     },
     test = True,
 )
