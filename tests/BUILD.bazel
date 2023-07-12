@@ -32,10 +32,25 @@ fuchsia_test_group(
     deps = ["//tests/examples/hello_world_cpp:hello_test_native"],
 )
 
+# Sets the tests that will run in all of the test groups
+common_test_deps = [
+    "//tests/examples/hello_world_cpp:test_pkg",
+]
+
 fuchsia_test_group(
     name = "target_tests",
     product_bundle = "core.x64",
-    deps = ["//tests/examples/hello_world_cpp:test_pkg"],
+    deps = common_test_deps,
+)
+
+fuchsia_test_group(
+    name = "target_tests_asan",
+    product_bundle = "core.x64",
+    # Run the common tests as well as our additional asan test
+    deps = common_test_deps + [
+        "//tests/examples/hello_world_cpp:death_test_pkg"
+    ],
+    asan_enabled = True,
 )
 
 fuchsia_tests(
@@ -44,6 +59,7 @@ fuchsia_tests(
         # Remove host_tests as infra bot does not have gcc.
         # ":host_tests",
         ":target_tests",
+        ":target_tests_asan",
     ],
 )
 
