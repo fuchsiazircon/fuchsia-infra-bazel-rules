@@ -6,28 +6,33 @@ load(
     "@fuchsia_sdk//fuchsia:defs.bzl",
     "fuchsia_cc_binary",
     "fuchsia_cc_test",
-    "fuchsia_component",
     "fuchsia_component_manifest",
+    "fuchsia_component",
     "fuchsia_package",
+    "fuchsia_test_component",
+    "fuchsia_test_package",
     "fuchsia_unittest_package",
     "if_fuchsia",
 )
 
+#
+## Example of a hello world package
+#
 fuchsia_cc_binary(
     name = "hello_world_cpp",
     srcs = [
-        "main2.cc",
+        "hello_main.cc",
     ],
 )
 
 fuchsia_component_manifest(
-    name = "manifest",
+    name = "hello_world_cpp_manifest",
     src = "meta/hello_world_cpp.cml",
 )
 
 fuchsia_component(
-    name = "component",
-    manifest = ":manifest",
+    name = "hello_world_cpp_component",
+    manifest = ":hello_world_cpp_manifest",
     deps = [":hello_world_cpp"],
 )
 
@@ -35,11 +40,14 @@ fuchsia_package(
     name = "pkg",
     package_name = "hello_world_cpp",
     components = [
-        ":component",
+        ":hello_world_cpp_component",
     ],
     visibility = ["//visibility:public"],
 )
 
+#
+## Example of a hello world test
+#
 fuchsia_cc_test(
     name = "hello_test",
     size = "small",
@@ -58,6 +66,42 @@ fuchsia_unittest_package(
     package_name = "hello_world_cpp_tests",
     unit_tests = [
         ":hello_test",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+#
+## Example of a hello world test to validate ASAN
+#
+fuchsia_cc_test(
+    name = "hello_death_test",
+    size = "small",
+    srcs = ["hello_death_test.cc"],
+    deps = [
+        "@com_google_googletest//:gtest_main",
+        "@fuchsia_sdk//pkg/fdio",
+        "@fuchsia_sdk//pkg/syslog",
+    ],
+)
+
+fuchsia_component_manifest(
+    name = "hello_death_test_manifest",
+    src = "meta/hello_death_test.cml",
+)
+
+fuchsia_test_component(
+    name = "hello_death_test_component",
+    manifest = ":hello_death_test_manifest",
+    deps = [
+        ":hello_death_test",
+    ],
+)
+
+fuchsia_test_package(
+    name = "death_test_pkg",
+    package_name = "hello_cpp_death_test",
+    test_components = [
+        ":hello_death_test_component",
     ],
     visibility = ["//visibility:public"],
 )
