@@ -34,17 +34,16 @@ fuchsia_test_group(
 
 fuchsia_test_group(
     name = "target_tests",
-    product_bundle = "workstation_eng.qemu-x64",
+    product_bundle = "core.x64",
     deps = ["//tests/examples/hello_world_cpp:test_pkg"],
 )
 
 fuchsia_tests(
     name = "tests",
     deps = [
-        ":host_tests",
-        #TODO(fxbug.dev/124748) Target tests are not working because we do not
-        # have a valid product bundle to test against
-        # ":target_tests",
+        # Remove host_tests as infra bot does not have gcc.
+        # ":host_tests",
+        ":target_tests",
     ],
 )
 
@@ -58,7 +57,6 @@ fuchsia_builder_group(
         ":debug_symbol_cipd_release",
     ],
     test_groups = [
-        # Remove host_tests as infra bot does not have gcc.
-        # ":tests",
+        ":tests",
     ],
 )

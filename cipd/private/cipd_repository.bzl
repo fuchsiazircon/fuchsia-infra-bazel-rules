@@ -15,7 +15,7 @@ FAILURE_TEMPLATE_MSG = """
 This failure can result from an invalid cipd reference or the lock files could be out of date.
 To attempt to fix this problem run the following command:
 
-bazel run {} -- ensure-file-resolve -ensure-file {}
+{} ensure-file-resolve -ensure-file {}
 
 ------------------------------------------
 """
@@ -53,7 +53,7 @@ def fetch_cipd_contents(ctx, cipd_bin, ensure_file, root = "."):
         ],
     )
     if result.return_code != 0:
-        fail(FAILURE_TEMPLATE_MSG.format(ctx.name, cipd_bin, ctx.path(ensure_file)))
+        fail(FAILURE_TEMPLATE_MSG.format(ctx.name, ctx.path(cipd_bin), ctx.path(ensure_file)))
 
 def _https_url(package_path, os, arch, tag):
     return _CIPD_URL_TEMPLATE.format(package_path = package_path, os = os, arch = arch, tag = tag)
