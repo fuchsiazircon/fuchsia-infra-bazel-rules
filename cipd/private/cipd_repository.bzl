@@ -4,11 +4,13 @@
 
 """CIPD repository rule and related functions."""
 
-load(":cipd_tool.bzl", "cipd_tool_repository")
-load("@bazel_tools//tools/build_defs/repo:utils.bzl", "maybe", "workspace_and_buildfile")
+load(":utils.bzl", "workspace_path", "ensure_file_contains_bucket")
+load("@bazel_tools//tools/build_defs/repo:utils.bzl", "workspace_and_buildfile")
 
 # Base URL for CIPD archives.
 _CIPD_URL_TEMPLATE = "https://chrome-infra-packages.appspot.com/dl/{package_path}/{os}-{arch}/+/{tag}"
+
+_PACKAGE_OVERRIDES_FILE_NAME = "package_overrides.json"
 
 FAILURE_TEMPLATE_MSG = """
 --------- FAILED TO UPDATE cipd_repository {} ------
@@ -20,27 +22,10 @@ To attempt to fix this problem run the following command:
 ------------------------------------------
 """
 
-def workspace_path(repo_ctx, local_path):
-    """Resolve a local path relative to the main workspace directory.
-
-    Args:
-      repo_ctx: A repository_ctx instance.
-
-      local_path: Either a Path object, or a relative or absolute path string.
-          If absolute, the path is  returned as is. If relative, it is resolved
-          relative to the main workspace's directory.
-
-    Returns:
-      An absolute path string.
-    """
-    local_path = str(local_path)
-    if local_path.startswith("/"):
-        return local_path
-
-    workspace_root = repo_ctx.workspace_root
-    return "%s/%s" % (workspace_root, local_path)
-
 def fetch_cipd_contents(ctx, cipd_bin, ensure_file, root = "."):
+    _fetch_contents_from_cipd(ctx, cipd_bin, ensure_file, root)
+
+def _fetch_contents_from_cipd(ctx, cipd_bin, ensure_file, root):
     result = ctx.execute(
         [
             ctx.path(cipd_bin),
@@ -68,9 +53,74 @@ def fetch_cipd_contents_from_https(repository_ctx, package_path, os, arch, tag, 
 
     return result.sha256
 
-def _cipd_repository_impl(repository_ctx):
-    fetch_cipd_contents(repository_ctx, repository_ctx.attr.cipd_bin, repository_ctx.attr.ensure_file)
-    workspace_and_buildfile(repository_ctx)
+def _fetch_contents_from_cas(ctx, cipd_bin, override):
+    already_cas = ctx.which("cas")
+    print(already_cas)
+
+    tmp_dir = ctx.path(ctx.os.environ["TMPDIR"]).get_child(ctx.name + "-cas")
+    result = ctx.execute(
+        [
+            ctx.path(cipd_bin),
+            "install",
+            "infra/tools/luci/cas/${platform}",
+            "-root",
+            "{}".format(tmp_dir),
+        ],
+    )
+    if result.return_code != 0:
+        fail("faild to install cas binary: {}".format(result.stderr))
+
+
+    result = ctx.execute([
+        "{}".format(tmp_dir.get_child("cas")),
+        "download",
+        "-cas-instance",
+        override["cas_instance"],
+        "-digest",
+        override["cas_digest"],
+        "-dir",
+        "."
+    ])
+    if result.return_code != 0:
+        fail("faild to download with cas: {}".format(result.stderr))
+
+def _check_for_overrides(ctx):
+    overrides_file = ctx.path(_overrides_file(ctx))
+    if not overrides_file.exists:
+        return None
+
+    overrides = json.decode(ctx.read(overrides_file))
+    for override in overrides:
+        if ensure_file_contains_bucket(ctx, ctx.attr.ensure_file, override["name"]):
+            return override
+
+    return None
+
+def _overrides_file(ctx):
+    return workspace_path(ctx, _PACKAGE_OVERRIDES_FILE_NAME)
+
+def _write_package_overrides_symlink(ctx):
+    overrides_path = _overrides_file(ctx)
+
+    # Create a symlink to watch for changes. Note, if this file does not exist
+    # the symlink will still get created but they repository rule will not run
+    # if the file is added. Users will need to run `bazel sync --configure` to
+    # pick up the change.
+    ctx.symlink(
+        overrides_path,
+        _PACKAGE_OVERRIDES_FILE_NAME
+    )
+
+def _cipd_repository_impl(ctx):
+    _write_package_overrides_symlink(ctx)
+    override = _check_for_overrides(ctx)
+    if override:
+        # buildifier: disable=print
+        print("Found override for {} in {}. Fetching from CAS instead of CIPD".format(ctx.name, _PACKAGE_OVERRIDES_FILE_NAME))
+        _fetch_contents_from_cas(ctx, ctx.attr.cipd_bin, override)
+    else:
+        fetch_cipd_contents(ctx, ctx.attr.cipd_bin, ctx.attr.ensure_file)
+    workspace_and_buildfile(ctx)
 
 cipd_repository = repository_rule(
     implementation = _cipd_repository_impl,
@@ -81,5 +131,18 @@ cipd_repository = repository_rule(
         "workspace_file_content": attr.string(),
         "build_file": attr.label(),
         "build_file_content": attr.string(),
+        "_overrides": attr.label(allow_files = True, default = "//:{}".format(_PACKAGE_OVERRIDES_FILE_NAME)),
     },
+    configure = True,
 )
+
+
+#NOTES:
+# To get cas binary
+# make temp, cipd init
+# cipd install "infra/tools/luci/cas/\${platform}" -root {TMP}
+
+# To download cas content
+# cas download -cas-digest <cas-digest> -dir <the directory that the CIPD package is normally downloaded to>
+
+# Need to run `bazel sync --confiure` after the package overrides is tracked
