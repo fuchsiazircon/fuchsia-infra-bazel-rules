@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170427a8_7d978ae6",
+        "filename": "cipd/private/cipd_repository.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2023-07-18T16:11:23Z",
+      "side": 1,
+      "message": "@atyfto, lets discuss this format.",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 5
+      },
+      "revId": "684953b03cd3b7b800a2fa30cd30e84c98132bf3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
