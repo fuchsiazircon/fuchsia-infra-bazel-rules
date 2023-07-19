@@ -204,14 +204,3 @@ cipd_repository = repository_rule(
     # they call bazel sync --configure
     configure = True,
 )
-
-
-#NOTES:
-# To get cas binary
-# make temp, cipd init
-# cipd install "infra/tools/luci/cas/\${platform}" -root {TMP}
-
-# To download cas content
-# cas download -cas-digest <cas-digest> -dir <the directory that the CIPD package is normally downloaded to>
-
-# Need to run `bazel sync --confiure` after the package overrides is tracked
