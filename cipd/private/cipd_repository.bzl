@@ -73,7 +73,7 @@ def _get_cas_instance(ctx, cipd_bin):
 
     return ".cas/cas"
 
-def _fetch_contents_from_cas(ctx, cipd_bin, override):
+def _fetch_contents_from_cas(ctx, cipd_bin, override, root):
     cas = _get_cas_instance(ctx, cipd_bin)
 
     result = ctx.execute([
@@ -84,7 +84,7 @@ def _fetch_contents_from_cas(ctx, cipd_bin, override):
         "-digest",
         override["cas_digest"],
         "-dir",
-        "."
+        root
     ])
     if result.return_code != 0:
         fail("faild to download with cas: {}".format(result.stderr))
@@ -130,16 +130,37 @@ def _write_package_overrides_symlink(ctx):
         _PACKAGE_OVERRIDES_FILE_NAME
     )
 
+def _copy_from_install_path_into_sandbox(ctx, install_path):
+    result = ctx.execute(["cp", "-r", install_path, ctx.path(".").dirname])
+    if result.return_code != 0:
+        fail("{} - failed to copy contents from {} into sandbox", ctx.name, install_path)
+
 def _cipd_repository_impl(ctx):
+    #TODO: Time builds when this next line is here vs at the end
+    workspace_and_buildfile(ctx)
     _write_package_overrides_symlink(ctx)
+
+    if ctx.attr.install_root:
+        root = ctx.path(workspace_path(ctx, ctx.attr.install_root))
+        # The install location must have the same name as the repo name or
+        # bazel will prevent copies into the sandbox.
+        if root.dirname != ctx.name:
+            root = root.get_child(ctx.name)
+        needs_copy = True
+    else:
+        root = "."
+        needs_copy = False
+
     override = _check_for_overrides(ctx)
     if override:
         # buildifier: disable=print
         print("Found override for {} in {}. Fetching from CAS instead of CIPD".format(ctx.name, _PACKAGE_OVERRIDES_FILE_NAME))
-        _fetch_contents_from_cas(ctx, ctx.attr.cipd_bin, override)
+        _fetch_contents_from_cas(ctx, ctx.attr.cipd_bin, override, root)
     else:
-        fetch_cipd_contents(ctx, ctx.attr.cipd_bin, ctx.attr.ensure_file)
-    workspace_and_buildfile(ctx)
+        fetch_cipd_contents(ctx, ctx.attr.cipd_bin, ctx.attr.ensure_file, root=root)
+
+    if needs_copy:
+        _copy_from_install_path_into_sandbox(ctx, root)
 
 cipd_repository = repository_rule(
     implementation = _cipd_repository_impl,
@@ -192,12 +213,28 @@ cipd_repository = repository_rule(
     to start tracking the overrides file.
     """,
     attrs = {
-        "ensure_file": attr.label(allow_files = True, mandatory = True),
-        "cipd_bin": attr.label(mandatory = True),
-        "workspace_file": attr.label(),
-        "workspace_file_content": attr.string(),
-        "build_file": attr.label(),
-        "build_file_content": attr.string(),
+        "ensure_file": attr.label(
+            doc = "The path to the CIPD ensure file which contains the contents to fetch",
+            allow_files = True,
+            mandatory = True,
+        ),
+        "cipd_bin": attr.label(
+            doc = "The cipd binary that will be used to fetch the contents",
+            mandatory = True
+        ),
+        "workspace_file": attr.label(doc = "If included, will copy the file to the root of the repo"),
+        "workspace_file_content": attr.string(doc = "If included, will copy the contents to the repo's WORKSPACE file"),
+        "build_file": attr.label(doc = "If included, will copy the file to the root of the repo"),
+        "build_file_content": attr.string(doc = "If included, will copy the contents to the repo's BUILD file"),
+        "install_root": attr.string(
+            doc = """If provided, will copy the contents of the cipd repository into the specified location.
+
+            The directory name must match the repository name. If this is not the case, the repository name will be added.
+
+            Note: this is just a copy of the contents and not the contents that will be used by the build which means
+            that changes to these files will not be picked up by the build system.
+            """
+        ),
         "_overrides": attr.label(allow_files = True, default = "//:{}".format(_PACKAGE_OVERRIDES_FILE_NAME)),
     },
     # This is needed to allow users to pick up package_override.json files when

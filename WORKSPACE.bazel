@@ -17,6 +17,7 @@ cipd_repository(
     name = "fuchsia_sdk",
     cipd_bin = "@cipd_tool//:cipd",
     ensure_file = "//manifests:bazel_sdk.ensure",
+    install_root = "prebuilt/fuchsia_sdk/",
 )
 
 local_repository(
