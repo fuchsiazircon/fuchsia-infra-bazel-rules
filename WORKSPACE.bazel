@@ -9,9 +9,11 @@ fuchsia_infra_workspace()
 
 load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
+# LINT.IfChange
 cipd_tool_repository(
     name = "cipd_tool",
 )
+# LINT.ThenChange(//BUILD.bazel)
 
 cipd_repository(
     name = "fuchsia_sdk",
