@@ -37,8 +37,13 @@ load(
 rules_fuchsia_deps()
 
 register_toolchains("@fuchsia_sdk//:fuchsia_toolchain_sdk")
+load("@fuchsia_sdk//fuchsia:clang.bzl", "fuchsia_linux_sysroot_repository", "fuchsia_clang_repository")
 
-load("@fuchsia_sdk//fuchsia:clang.bzl", "fuchsia_clang_repository")
+fuchsia_linux_sysroot_repository(
+	name = "fuchsia_linux_sysroot",
+	cipd_ensure_file = "//manifests:linux_sysroot.ensure",
+	cipd_bin = "@cipd_tool//:cipd",
+)
 
 fuchsia_clang_repository(
     name = "fuchsia_clang",
@@ -47,9 +52,10 @@ fuchsia_clang_repository(
     sdk_root_label = "@fuchsia_sdk",
 )
 
-load("@fuchsia_clang//:defs.bzl", "register_clang_toolchains")
+load("@fuchsia_clang//:defs.bzl", "register_fuchsia_target_clang_toolchains", "register_host_clang_toolchains")
 
-register_clang_toolchains()
+register_fuchsia_target_clang_toolchains()
+register_host_clang_toolchains()
 
 cipd_repository(
     name = "batchtester",
