@@ -56,8 +56,7 @@ fuchsia_test_group(
 fuchsia_tests(
     name = "tests",
     deps = [
-        # Remove host_tests as infra bot does not have gcc.
-        # ":host_tests",
+        ":host_tests",
         ":target_tests",
         ":target_tests_asan",
     ],

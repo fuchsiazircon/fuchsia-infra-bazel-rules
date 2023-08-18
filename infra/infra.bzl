@@ -22,11 +22,16 @@ load(
     _fuchsia_tests = "fuchsia_tests",
 )
 load(
+    "//infra/private:host_clang_toolchain.bzl",
+    _configure_fuchsia_clang_host_toolchain = "configure_fuchsia_clang_host_toolchain",
+)
+load(
     "//infra/private:providers.bzl",
     _FuchsiaBuilderGroupInfo = "FuchsiaBuilderGroupInfo",
 )
 
 # rules
+configure_fuchsia_clang_host_toolchain = _configure_fuchsia_clang_host_toolchain
 fuchsia_artifact_cipd_release = _fuchsia_artifact_cipd_release
 fuchsia_builder_group = _fuchsia_builder_group
 fuchsia_debug_symbol_cipd_release = _fuchsia_debug_symbol_cipd_release
