@@ -1,3 +1,4 @@
 #TODO(fxbug.dev/110299) When building host tests we pick up the local gcc which can
 #cause googletest to fail since it only supports cpp 14 and up.
 build --cxxopt='-std=c++17'
+build --incompatible_enable_cc_toolchain_resolution

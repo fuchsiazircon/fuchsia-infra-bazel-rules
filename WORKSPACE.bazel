@@ -2,12 +2,27 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+workspace(name = "fuchsia_infra")
+
 load(":workspace.bzl", "fuchsia_infra_workspace")
 load("//cipd:defs.bzl", "cipd_repository", "cipd_tool_repository")
 
 fuchsia_infra_workspace()
 
 load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
+http_archive(
+    name = "bazel_skylib",
+    sha256 = "f7be3474d42aae265405a592bb7da8e171919d74c16f082a5457840f06054728",
+    urls = [
+        "https://mirror.bazel.build/github.com/bazelbuild/bazel-skylib/releases/download/1.2.1/bazel-skylib-1.2.1.tar.gz",
+        "https://github.com/bazelbuild/bazel-skylib/releases/download/1.2.1/bazel-skylib-1.2.1.tar.gz",
+    ],
+)
+
+load("@bazel_skylib//:workspace.bzl", "bazel_skylib_workspace")
+
+bazel_skylib_workspace()
 
 cipd_tool_repository(
     name = "cipd_tool",
@@ -17,11 +32,6 @@ cipd_repository(
     name = "fuchsia_sdk",
     cipd_bin = "@cipd_tool//:cipd",
     ensure_file = "//manifests:bazel_sdk.ensure",
-)
-
-local_repository(
-    name = "fuchsia_infra",
-    path = ".",
 )
 
 local_repository(
@@ -47,6 +57,10 @@ fuchsia_clang_repository(
     sdk_root_label = "@fuchsia_sdk",
 )
 
+load("//infra:host_toolchains.bzl", "configure_fuchsia_clang_host_toolchain")
+
+configure_fuchsia_clang_host_toolchain(name = "host_clang_toolchain")
+
 load("@fuchsia_clang//:defs.bzl", "register_clang_toolchains")
 
 register_clang_toolchains()
@@ -66,16 +80,3 @@ native_binary(
     cipd_bin = "@cipd_tool//:cipd",
     ensure_file = "//infra/tools:cipd_manifests/batchtester.ensure",
 )
-
-http_archive(
-    name = "bazel_skylib",
-    sha256 = "f7be3474d42aae265405a592bb7da8e171919d74c16f082a5457840f06054728",
-    urls = [
-        "https://mirror.bazel.build/github.com/bazelbuild/bazel-skylib/releases/download/1.2.1/bazel-skylib-1.2.1.tar.gz",
-        "https://github.com/bazelbuild/bazel-skylib/releases/download/1.2.1/bazel-skylib-1.2.1.tar.gz",
-    ],
-)
-
-load("@bazel_skylib//:workspace.bzl", "bazel_skylib_workspace")
-
-bazel_skylib_workspace()
