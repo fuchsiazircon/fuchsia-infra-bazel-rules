@@ -1,0 +1,7 @@
+[{
+  "name": "fuchsia/sdk/core/fuchsia-bazel-rules/linux-amd64",
+  "src": "cipd",
+  "override_with": "cas",
+	"cas_instance": "projects/chromium-swarm/instances/default_instance",
+  "cas_digest":	"e864368ab639555394bf62104a057f2ca2474c383a6a8ba62259826c5a012c3f/1101"
+}]
