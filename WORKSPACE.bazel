@@ -1,6 +1,7 @@
 # Copyright 2022 The Fuchsia Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
+workspace(name = "fuchsia_infra")
 
 load(":workspace.bzl", "fuchsia_infra_workspace")
 load("//cipd:defs.bzl", "cipd_repository", "cipd_tool_repository")
@@ -17,11 +18,6 @@ cipd_repository(
     name = "fuchsia_sdk",
     cipd_bin = "@cipd_tool//:cipd",
     ensure_file = "//manifests:bazel_sdk.ensure",
-)
-
-local_repository(
-    name = "fuchsia_infra",
-    path = ".",
 )
 
 local_repository(
