@@ -19,6 +19,8 @@ cipd_repository(
     ensure_file = "//manifests:bazel_sdk.ensure",
 )
 
+print("test")
+
 local_repository(
     name = "fuchsia_infra",
     path = ".",
