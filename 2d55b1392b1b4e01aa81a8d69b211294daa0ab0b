@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0f0d9c1_05c98836",
+        "filename": ".bazelrc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 36873
+      },
+      "writtenOn": "2023-08-24T21:27:15Z",
+      "side": 1,
+      "message": "Do we inherent this file in drivers repos?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 51
+      },
+      "revId": "2d55b1392b1b4e01aa81a8d69b211294daa0ab0b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8238de6_6c398668",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 36873
+      },
+      "writtenOn": "2023-08-24T21:27:15Z",
+      "side": 1,
+      "message": "All the others LGTM",
+      "revId": "2d55b1392b1b4e01aa81a8d69b211294daa0ab0b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
