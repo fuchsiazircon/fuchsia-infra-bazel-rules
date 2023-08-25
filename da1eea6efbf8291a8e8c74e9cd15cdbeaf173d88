@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b19a3c70_937beaf2",
+        "filename": "config/fuchsia_platform_mappings",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 36873
+      },
+      "writtenOn": "2023-08-25T22:06:43Z",
+      "side": 1,
+      "message": "Just curious, after we can completely use platform we can remove this config file, right?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "da1eea6efbf8291a8e8c74e9cd15cdbeaf173d88",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
