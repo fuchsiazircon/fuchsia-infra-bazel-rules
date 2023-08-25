@@ -19,6 +19,9 @@ def configure_fuchsia_clang_host_toolchain(name):
     This macro will create a host toolchain based off of a `fuchsia_clang`
     repository. The `fuchsia_clang` repository must be instantiated in your
     WORKSPACE for this to work correctly.
+
+    Note: This only works for linux machines. For mac machines we will fall
+    back to the local c++ toolchain.
     ```
     load("@fuchsia_sdk//fuchsia:clang.bzl", "fuchsia_clang_repository")
     fuchsia_clang_repository(
@@ -110,14 +113,19 @@ def _generate_fuchsia_clang_host_toolchain_impl(ctx):
     ])
     ctx.file("WORKSPACE.bazel", content = "")
 
-    ctx.template(
-        "BUILD.bazel",
-        paths["@fuchsia_infra//infra/private/templates:clang_host_toolchain.BUILD.bazel"],
-        {
-            "{cpu}": get_cpu_value(ctx),
-            "{name}": ctx.name,
-        },
-    )
+    if ctx.os.name == "linux":
+        ctx.template(
+            "BUILD.bazel",
+            paths["@fuchsia_infra//infra/private/templates:clang_host_toolchain.BUILD.bazel"],
+            {
+                "{cpu}": get_cpu_value(ctx),
+                "{name}": ctx.name,
+            },
+        )
+    else:
+        # We only support toolchains on linux. For other OSs we leave the build
+        # file empty so no toolchains are registered.
+        ctx.file("BUILD.bazel", content = "")
 
 _generate_fuchsia_clang_host_toolchain = repository_rule(
     implementation = _generate_fuchsia_clang_host_toolchain_impl,
