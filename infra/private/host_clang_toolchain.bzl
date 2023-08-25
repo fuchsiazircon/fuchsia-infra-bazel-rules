@@ -110,14 +110,19 @@ def _generate_fuchsia_clang_host_toolchain_impl(ctx):
     ])
     ctx.file("WORKSPACE.bazel", content = "")
 
-    ctx.template(
-        "BUILD.bazel",
-        paths["@fuchsia_infra//infra/private/templates:clang_host_toolchain.BUILD.bazel"],
-        {
-            "{cpu}": get_cpu_value(ctx),
-            "{name}": ctx.name,
-        },
-    )
+    if ctx.os.name == "linux":
+        ctx.template(
+            "BUILD.bazel",
+            paths["@fuchsia_infra//infra/private/templates:clang_host_toolchain.BUILD.bazel"],
+            {
+                "{cpu}": get_cpu_value(ctx),
+                "{name}": ctx.name,
+            },
+        )
+    else:
+        # We only support toolchains on linux. For other OSs we leave the build
+        # file empty so no toolchains are registered.
+        ctx.file("BUILD.bazel", content = "")
 
 _generate_fuchsia_clang_host_toolchain = repository_rule(
     implementation = _generate_fuchsia_clang_host_toolchain_impl,
