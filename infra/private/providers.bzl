@@ -16,6 +16,13 @@ FuchsiaCIPDManifestInfo = provider(
     },
 )
 
+FuchsiaCIPDReleaseInfo = provider(
+    doc = "A provider which provides all manifests related to cipd releasing.",
+    fields = {
+        "manifests": "The cipd manifests",
+    },
+)
+
 FuchsiaBuilderGroupInfo = provider(
     "A provider which provides the path to the manifest from the fuchsia_build_group rule",
     fields = {

@@ -101,8 +101,8 @@ _fuchsia_group_test = rule(
             default = False,
         ),
         "_allowlist_function_transition": attr.label(
-            default = "@bazel_tools//tools/allowlists/function_transition_allowlist"
-        )
+            default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
+        ),
     },
     test = True,
 )

@@ -4,7 +4,7 @@
 
 """CIPD repository rule and related functions."""
 
-load(":utils.bzl", "workspace_path", "ensure_file_contains_bucket")
+load(":utils.bzl", "ensure_file_contains_bucket", "workspace_path")
 load("@bazel_tools//tools/build_defs/repo:utils.bzl", "workspace_and_buildfile")
 
 # Base URL for CIPD archives.
@@ -65,7 +65,7 @@ def _get_cas_instance(ctx, cipd_bin):
             "install",
             "infra/tools/luci/cas/${platform}",
             "-root",
-            ".cas"
+            ".cas",
         ],
     )
     if result.return_code != 0:
@@ -84,7 +84,7 @@ def _fetch_contents_from_cas(ctx, cipd_bin, override):
         "-digest",
         override["cas_digest"],
         "-dir",
-        "."
+        ".",
     ])
     if result.return_code != 0:
         fail("faild to download with cas: {}".format(result.stderr))
@@ -103,7 +103,7 @@ def _check_for_overrides(ctx):
             if ensure_file_contains_bucket(ctx, ctx.attr.ensure_file, name):
                 return {
                     "cas_instance": _DEFAULT_CAS_INSTANCE,
-                    "cas_digest": overrides[name]
+                    "cas_digest": overrides[name],
                 }
                 return None
     elif type(overrides) == "list":
@@ -127,7 +127,7 @@ def _write_package_overrides_symlink(ctx):
     # pick up the change.
     ctx.symlink(
         overrides_path,
-        _PACKAGE_OVERRIDES_FILE_NAME
+        _PACKAGE_OVERRIDES_FILE_NAME,
     )
 
 def _cipd_repository_impl(ctx):

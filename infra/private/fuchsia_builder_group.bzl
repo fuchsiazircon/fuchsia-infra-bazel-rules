@@ -9,6 +9,7 @@ load(
     ":providers.bzl",
     "FuchsiaBuilderGroupInfo",
     "FuchsiaCIPDManifestInfo",
+    "FuchsiaCIPDReleaseInfo",
     "FuchsiaTestsManifestInfo",
 )
 load(
@@ -18,7 +19,12 @@ load(
 
 def _fuchsia_builder_group_impl(ctx):
     test_manifests = [test[FuchsiaTestsManifestInfo].manifest.path for test in ctx.attr.test_groups]
-    cipd_manifests = [c[FuchsiaCIPDManifestInfo].manifest.path for c in ctx.attr.cipd_uploads]
+    cipd_manifests = []
+    for c in ctx.attr.cipd_uploads:
+        if FuchsiaCIPDManifestInfo in c:
+            cipd_manifests.append(c[FuchsiaCIPDManifestInfo].manifest.path)
+        elif FuchsiaCIPDReleaseInfo in c:
+            cipd_manifests += c[FuchsiaCIPDReleaseInfo].manifests
 
     manifest = ctx.actions.declare_file(ctx.label.name + "builder_manifest.json")
     ctx.actions.write(manifest, json.encode({
@@ -47,7 +53,7 @@ _fuchsia_builder_group = rule(
             providers = [[FuchsiaTestsManifestInfo]],
         ),
         "cipd_uploads": attr.label_list(
-            providers = [[FuchsiaCIPDManifestInfo]],
+            providers = [[FuchsiaCIPDManifestInfo], [FuchsiaCIPDReleaseInfo]],
         ),
     },
 )
