@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "907e040a_d04f20a2",
+        "filename": "infra/private/fuchsia_cipd_releases.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2023-09-05T21:47:32Z",
+      "side": 1,
+      "message": "nit: Should this be `FuchsiaCIPDReleasesInfo` instead. That will match the rule name. Additionally, the Manifests part seems unnecessary since that is a field on the provider.",
+      "range": {
+        "startLine": 87,
+        "startChar": 16,
+        "endLine": 87,
+        "endChar": 30
+      },
+      "revId": "bc701f866ce0b5b05448cee1c06d2622e3e8aa2f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
