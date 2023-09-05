@@ -17,6 +17,10 @@ load(
     _fuchsia_debug_symbol_cipd_release = "fuchsia_debug_symbol_cipd_release",
 )
 load(
+    "//infra/private:fuchsia_cipd_releases.bzl",
+    _fuchsia_cipd_releases = "fuchsia_cipd_releases",
+)
+load(
     "//infra/private:fuchsia_tests.bzl",
     _fuchsia_test_group = "fuchsia_test_group",
     _fuchsia_tests = "fuchsia_tests",
@@ -30,6 +34,7 @@ load(
 fuchsia_artifact_cipd_release = _fuchsia_artifact_cipd_release
 fuchsia_builder_group = _fuchsia_builder_group
 fuchsia_debug_symbol_cipd_release = _fuchsia_debug_symbol_cipd_release
+fuchsia_cipd_releases = _fuchsia_cipd_releases
 fuchsia_test_group = _fuchsia_test_group
 fuchsia_tests = _fuchsia_tests
 

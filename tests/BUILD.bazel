@@ -45,12 +45,12 @@ fuchsia_test_group(
 
 fuchsia_test_group(
     name = "target_tests_asan",
+    asan_enabled = True,
     product_bundle = "core.x64",
     # Run the common tests as well as our additional asan test
     deps = common_test_deps + [
-        "//tests/examples/hello_world_cpp:death_test_pkg"
+        "//tests/examples/hello_world_cpp:death_test_pkg",
     ],
-    asan_enabled = True,
 )
 
 fuchsia_tests(
