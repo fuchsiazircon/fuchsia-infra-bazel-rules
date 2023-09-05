@@ -22,6 +22,30 @@
       },
       "revId": "bc701f866ce0b5b05448cee1c06d2622e3e8aa2f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddf38219_d6a30285",
+        "filename": "infra/private/fuchsia_cipd_releases.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 36873
+      },
+      "writtenOn": "2023-09-05T22:13:53Z",
+      "side": 1,
+      "message": "Sure. Changed.",
+      "parentUuid": "907e040a_d04f20a2",
+      "range": {
+        "startLine": 87,
+        "startChar": 16,
+        "endLine": 87,
+        "endChar": 30
+      },
+      "revId": "bc701f866ce0b5b05448cee1c06d2622e3e8aa2f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
