@@ -1,0 +1,29 @@
+# Copyright 2023 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+load(
+    "@fuchsia_infra//infra:infra.bzl",
+    "fuchsia_artifact_cipd_release",
+    "fuchsia_builder_group",
+    "fuchsia_debug_symbol_cipd_release",
+    "fuchsia_test_group",
+    "fuchsia_tests",
+)
+
+common_test_deps = [
+    "//third_party/iwlwifi/test:iwlwifi_test_pkg",
+]
+
+fuchsia_test_group(
+    name = "target_tests",
+    product_bundle = "core.x64",
+    deps = common_test_deps,
+)
+
+fuchsia_test_group(
+    name = "target_tests_asan",
+    asan_enabled = True,
+    product_bundle = "core.x64",
+    deps = common_test_deps,
+)
