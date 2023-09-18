@@ -1,0 +1,28 @@
+#!/bin/bash
+# Copyright 2023 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+#
+# A simple wrapper around the bazel run :shac command
+
+
+main() {
+    local root_dir
+    root_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+    "${root_dir}/tools/bazel" run \
+      --run_under="cd $PWD && " \
+      --ui_event_filters=-info,-stderr \
+      --noshow_progress \
+      "@fuchsia_infra//shac/checks:setup"
+
+    exec "${root_dir}/tools/bazel" run \
+      --run_under="cd $PWD && " \
+      --ui_event_filters=-info,-stderr \
+      --noshow_progress \
+      "@shac//:shac_bin" -- "$@"
+}
+
+
+main "$@"
+

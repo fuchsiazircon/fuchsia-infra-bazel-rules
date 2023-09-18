@@ -22,6 +22,10 @@ main() {
   find_bootstrap_dir
   "${BOOTSTRAP_DIR}/bootstrap_bazel.sh" "$@"
   echo "Download complete."
+
+  echo "Setting up shac"
+  #"${BOOTSTRAP_DIR}/bootstrap_shac.sh" "$@"
+  echo "Setup complete."
 }
 
 main "$@"
