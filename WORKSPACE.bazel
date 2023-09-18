@@ -83,3 +83,7 @@ native_binary(
     cipd_bin = "@cipd_tool//:cipd",
     ensure_file = "//infra/tools:cipd_manifests/batchtester.ensure",
 )
+
+load("//shac:shac.bzl", "shac_deps")
+
+shac_deps()
