@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cac020cc_8c2765ac",
+        "filename": "shac/checks/cpp/clang_format.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 37097
+      },
+      "writtenOn": "2023-09-21T19:19:59Z",
+      "side": 1,
+      "message": "Drive-by comment :)\n\nI find nested functions subjectively kind of ugly, and I\u0027d prefer not to establish a precedent for writing checks this way.\n\nCould you do this instead?\n\n```\ndef _clang_format(ctx):\n    ...\n    \nclang_format \u003d shac.check(_clang_format, formatter \u003d True)\n```",
+      "revId": "178db2e1b98103596c77099a0a9fbacbe1dd5ce3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
