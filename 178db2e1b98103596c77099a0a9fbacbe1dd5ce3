@@ -16,6 +16,24 @@
       "message": "Drive-by comment :)\n\nI find nested functions subjectively kind of ugly, and I\u0027d prefer not to establish a precedent for writing checks this way.\n\nCould you do this instead?\n\n```\ndef _clang_format(ctx):\n    ...\n    \nclang_format \u003d shac.check(_clang_format, formatter \u003d True)\n```",
       "revId": "178db2e1b98103596c77099a0a9fbacbe1dd5ce3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cab9deda_ced77b5f",
+        "filename": "shac/checks/cpp/clang_format.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 36718
+      },
+      "writtenOn": "2023-09-21T19:26:44Z",
+      "side": 1,
+      "message": "Thanks for looking!\n\nI found this was a good way for me to pass an \"entrypoints\" variable to the check definition -- a workaround until the \"with_args\" functionality lands. I pass the path to the tool in a parameter to the outer function, and it\u0027s used in shac.star like this: http://shortn/_6l34RBcy8D.\n\nI intend to remove the nested functions once with_args exists, but I agree this doesn\u0027t look great. Is there a better way for me to do what I\u0027m trying to do?",
+      "parentUuid": "cac020cc_8c2765ac",
+      "revId": "178db2e1b98103596c77099a0a9fbacbe1dd5ce3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
