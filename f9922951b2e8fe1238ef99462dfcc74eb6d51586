@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82c3eb88_6cbcc33b",
+        "filename": "shac/checks/cpp/clang_format.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 37097
+      },
+      "writtenOn": "2023-09-22T16:28:42Z",
+      "side": 1,
+      "message": "Also note that `endswith()` accepts a tuple that gets `or`ed together:\n\n  `f.endswith((\".cc\", \".h\"))`",
+      "parentUuid": "4ecd6f97_210c113b",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 52
+      },
+      "revId": "f9922951b2e8fe1238ef99462dfcc74eb6d51586",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47d75461_6494f636",
         "filename": "shac/examples/test.bazel",
         "patchSetId": 11
