@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47d75461_6494f636",
+        "filename": "shac/examples/test.bazel",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2023-09-22T16:23:58Z",
+      "side": 1,
+      "message": "Lets remove the examples here and write a proper test later.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "f9922951b2e8fe1238ef99462dfcc74eb6d51586",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e368dd8_7a302f5c",
         "filename": "shac/scripts/shac",
         "patchSetId": 11
