@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf76035_b58dafb3",
+        "filename": "manifests/black.ensure",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 36718
+      },
+      "writtenOn": "2023-09-22T17:38:05Z",
+      "side": 1,
+      "message": "I don\u0027t see a mac-arm64 flavor on the web UI: http://shortn/_LQJybxYtN2.\n\nPerhaps the cipd uploader for black should retrieve the source code and compile the different versions? (instead of just retrieving the prebuilt executables)",
+      "parentUuid": "30205027_02b1e0ea",
+      "range": {
+        "startLine": 2,
+        "startChar": 30,
+        "endLine": 2,
+        "endChar": 39
+      },
+      "revId": "178db2e1b98103596c77099a0a9fbacbe1dd5ce3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cac020cc_8c2765ac",
@@ -73,6 +97,24 @@
       "side": 1,
       "message": "Ah, I see. In that case this may be the best way to do it for now, but I\u0027ll try to get `with_args()` working ASAP. It won\u0027t be too hard and I already had a WIP CL started, I\u0027ll see if I can land it today.",
       "parentUuid": "cab9deda_ced77b5f",
+      "revId": "178db2e1b98103596c77099a0a9fbacbe1dd5ce3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcc93849_12148455",
+        "filename": "shac/checks/cpp/clang_format.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 36718
+      },
+      "writtenOn": "2023-09-22T17:38:05Z",
+      "side": 1,
+      "message": "This CL is mostly just moving some existing checks from one repo to another.\nI\u0027m hoping to land this CL today, so I can present it to users of this repo on Monday.\n\nIf that\u0027s OK with you, I will land this CL as is for now, and will plan to update these checks with the `with_args()` functionality early next week (or whenever it is available. Please lmk if you need any assistance or reviews to land those changes).",
+      "parentUuid": "7cb8e592_5106b490",
       "revId": "178db2e1b98103596c77099a0a9fbacbe1dd5ce3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
