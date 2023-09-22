@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ecd6f97_210c113b",
+        "filename": "shac/checks/cpp/clang_format.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2023-09-22T16:22:43Z",
+      "side": 1,
+      "message": "I wonder if it makes sense to include .cpp and .c here even though we are not likely to use those file names. Alternatively, if we don\u0027t want to allow that naming convention should we fail and tell people to use these extensions?",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 52
+      },
+      "revId": "f9922951b2e8fe1238ef99462dfcc74eb6d51586",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e368dd8_7a302f5c",
+        "filename": "shac/scripts/shac",
+        "patchSetId": 11
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2023-09-22T16:22:43Z",
+      "side": 1,
+      "message": "Can you add `set -e` at the top here?",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 1
+      },
+      "revId": "f9922951b2e8fe1238ef99462dfcc74eb6d51586",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c2935ae_6bc58a78",
+        "filename": "shac/shac.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2023-09-22T16:22:43Z",
+      "side": 1,
+      "message": "Can you wrap these in a `maybe`? https://cs.opensource.google/fuchsia/fuchsia/+/main:build/bazel_sdk/bazel_rules_fuchsia/fuchsia/workspace/rules_fuchsia_deps.bzl;l\u003d36 is an example of where we do this elsewhere.\n\nIf you don\u0027t do this then Bazel will fail if a user defines their own repo named shac. This will be solved by bzlmod in the future but right now it is a needed precaution.\n\nSame with the cipd_repository rule below.",
+      "revId": "f9922951b2e8fe1238ef99462dfcc74eb6d51586",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

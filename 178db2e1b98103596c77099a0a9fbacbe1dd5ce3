@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30205027_02b1e0ea",
+        "filename": "manifests/black.ensure",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2023-09-22T16:22:43Z",
+      "side": 1,
+      "message": "Do we have a mac-arm64 for this?",
+      "range": {
+        "startLine": 2,
+        "startChar": 30,
+        "endLine": 2,
+        "endChar": 39
+      },
+      "revId": "178db2e1b98103596c77099a0a9fbacbe1dd5ce3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cac020cc_8c2765ac",
         "filename": "shac/checks/cpp/clang_format.star",
         "patchSetId": 10
