@@ -117,6 +117,24 @@
       "parentUuid": "7cb8e592_5106b490",
       "revId": "178db2e1b98103596c77099a0a9fbacbe1dd5ce3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b4db661_fc1a1336",
+        "filename": "shac/checks/cpp/clang_format.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 37097
+      },
+      "writtenOn": "2023-09-23T00:14:16Z",
+      "side": 1,
+      "message": "`with_args` just landed :)",
+      "parentUuid": "bcc93849_12148455",
+      "revId": "178db2e1b98103596c77099a0a9fbacbe1dd5ce3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
