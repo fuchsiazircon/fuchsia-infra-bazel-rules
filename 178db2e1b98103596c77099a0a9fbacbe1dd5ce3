@@ -135,6 +135,24 @@
       "parentUuid": "bcc93849_12148455",
       "revId": "178db2e1b98103596c77099a0a9fbacbe1dd5ce3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7655155a_5381fadc",
+        "filename": "shac/checks/cpp/clang_format.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 36718
+      },
+      "writtenOn": "2023-09-24T21:01:47Z",
+      "side": 1,
+      "message": "Awesome, thanks!",
+      "parentUuid": "2b4db661_fc1a1336",
+      "revId": "178db2e1b98103596c77099a0a9fbacbe1dd5ce3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
