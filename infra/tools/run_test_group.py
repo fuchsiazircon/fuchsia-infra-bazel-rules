@@ -42,7 +42,7 @@ def random_emulator_name():
 def get_sdk_version(ffx):
     return subprocess.check_output([ffx, 'sdk', 'version']).decode('utf-8').strip()
 
-def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=None):
+def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=None, device_type='qemu'):
     if luci_context_path := os.environ.get(LUCI_CONTEXT_ENV_VAR):
         with open(luci_context_path) as f:
             sink = json.load(f)['result_sink']
@@ -73,7 +73,8 @@ def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=N
             # instance.
             [ffx, 'config', 'set', 'repository.server.listen', '[::]:0']
         )
-    emulator_name = None
+    is_emu = 'emu' in device_type
+    ffx_target = None
     test_args = []
 
     failed_tests = []
@@ -109,49 +110,50 @@ def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=N
                 ],
             )
 
-            # Launch emulator.
-            emulator_name = random_emulator_name()
-            test_args = ['--target', emulator_name]
-            log(f'Launching emulator {emulator_name} with {product_bundle}...')
-            subprocess.check_call(
-                [
-                    ffx,
-                    'emu',
-                    'start',
-                    '--name',
-                    emulator_name,
-                    '--net',
-                    'user',
-                    '--headless',
-                    local_pb_path,
-                ],
-            )
-
-            # Serve repository.
-            log(f'Serving product bundle repository...')
-            subprocess.check_call([ffx, 'repository', 'server', 'start'])
-            subprocess.check_call(
-                [
-                    ffx,
-                    '--config',
-                    'ffx-repo-add=true',
-                    'repository',
-                    'add',
-                    local_pb_path,
-                ],
-            )
-            subprocess.check_call(
-                [
-                    ffx,
-                    '--target',
-                    emulator_name,
-                    'target',
-                    'repository',
-                    'register',
-                    '-r',
-                    'devhost.fuchsia.com',
-                ],
-            )
+            # Launch emulator, or flash device.
+            if is_emu:
+                ffx_target = random_emulator_name()
+                test_args = ['--target', ffx_target]
+                log(f'Launching emulator {ffx_target} with {product_bundle}...')
+                subprocess.check_call(
+                    [
+                        ffx,
+                        'emu',
+                        'start',
+                        '--name',
+                        ffx_target,
+                        '--net',
+                        'user',
+                        '--headless',
+                        local_pb_path,
+                    ],
+                )
+            else:
+                botanist_config = json.loads(Path('/etc/botanist/config.json').read_text())
+                ffx_target = botanist_config[0]['fastboot_sernum']
+                log(f'Flashing {ffx_target} with {product_bundle}...')
+                subprocess.check_call([ffx, 'target', 'default', 'set', ffx_target])
+                subprocess.check_call(
+                    [
+                        ffx,
+                        '--config',
+                        'fastboot.inline_target=true',
+                        'target',
+                        'flash',
+                        '--product-bundle',
+                        local_pb_path,
+                    ],
+                )
+                subprocess.run(
+                    [
+                        ffx,
+                        'target',
+                        'show',
+                    ],
+                    stderr=subprocess.PIPE,
+                    stdout=subprocess.PIPE,
+                )
+                log(json.loads(Path('/etc/botanist/config.json').read_text()))
 
             # Start the ffx repository server.
             log('Starting ffx repository server...')
@@ -179,7 +181,8 @@ def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=N
             })
     finally:
         if product_bundle:
-            subprocess.run([ffx, 'emu', 'stop', emulator_name])
+            if is_emu:
+                subprocess.run([ffx, 'emu', 'stop', ffx_target])
             subprocess.run([ffx, 'repository', 'server', 'stop'])
             subprocess.run([ffx, 'daemon', 'stop'])
 
@@ -213,6 +216,7 @@ def main():
         manifest['tests'],
         ffx=manifest.get('ffx', None),
         product_bundle=manifest.get('product_bundle', None),
+        device_type=manifest.get('device_type', 'qemu'),
     )
     # Only clean up in case of success; if something failed, it might be useful
     # to inspect the logs left around by ffx.
