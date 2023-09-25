@@ -4,6 +4,7 @@
 
 load(
     "@fuchsia_infra//infra:infra.bzl",
+    "FUCHSIA_TEST_DEVICE",
     "fuchsia_artifact_cipd_release",
     "fuchsia_builder_group",
     "fuchsia_debug_symbol_cipd_release",
@@ -29,6 +30,7 @@ fuchsia_debug_symbol_cipd_release(
 
 fuchsia_test_group(
     name = "host_tests",
+    device_type = FUCHSIA_TEST_DEVICE.HOST,
     deps = ["//tests/examples/hello_world_cpp:hello_test_native"],
 )
 
@@ -39,6 +41,7 @@ common_test_deps = [
 
 fuchsia_test_group(
     name = "target_tests",
+    device_type = FUCHSIA_TEST_DEVICE.QEMU,
     product_bundle = "core.x64",
     deps = common_test_deps,
 )
@@ -46,6 +49,7 @@ fuchsia_test_group(
 fuchsia_test_group(
     name = "target_tests_asan",
     asan_enabled = True,
+    device_type = FUCHSIA_TEST_DEVICE.QEMU,
     product_bundle = "core.x64",
     # Run the common tests as well as our additional asan test
     deps = common_test_deps + [
