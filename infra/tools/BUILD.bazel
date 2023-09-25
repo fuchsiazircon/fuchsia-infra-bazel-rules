@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 load("@rules_python//python:defs.bzl", "py_binary")
+load("@fuchsia_infra_pip//:requirements.bzl", "requirement")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -18,4 +19,5 @@ py_binary(
     name = "run_test_group",
     srcs = ["run_test_group.py"],
     python_version = "PY3",
+    deps = [requirement("sshkey-tools")],
 )
