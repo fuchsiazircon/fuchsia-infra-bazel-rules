@@ -42,7 +42,7 @@ def random_emulator_name():
 def get_sdk_version(ffx):
     return subprocess.check_output([ffx, 'sdk', 'version']).decode('utf-8').strip()
 
-def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=None):
+def run_test_group(tests, *, device_type, tempdir, execroot=Path(os.getcwd()), cipd=None, ffx=None, product_bundle=None):
     if luci_context_path := os.environ.get(LUCI_CONTEXT_ENV_VAR):
         with open(luci_context_path) as f:
             sink = json.load(f)['result_sink']
@@ -73,7 +73,10 @@ def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=N
             # instance.
             [ffx, 'config', 'set', 'repository.server.listen', '[::]:0']
         )
-    emulator_name = None
+    is_host = device_type == 'host'
+    is_emu = 'emu' in device_type
+    is_hardware = not is_host and not is_emu
+    ffx_target = None
     test_args = []
 
     failed_tests = []
@@ -97,7 +100,7 @@ def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=N
                     f"gs://fuchsia/development/{sdk_version}"
                 ],
             ).decode('utf-8').strip()
-            local_pb_path = Path(os.environ['FFX_ISOLATE_DIR']).resolve() / 'local_pb'
+            local_pb_path = tempdir.resolve() / 'local_pb'
             log(f'Fetching {product_url} into {local_pb_path}...')
             subprocess.check_call(
                 [
@@ -109,27 +112,69 @@ def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=N
                 ],
             )
 
-            # Launch emulator.
-            emulator_name = random_emulator_name()
-            test_args = ['--target', emulator_name]
-            log(f'Launching emulator {emulator_name} with {product_bundle}...')
-            subprocess.check_call(
-                [
-                    ffx,
-                    'emu',
-                    'start',
-                    '--name',
-                    emulator_name,
-                    '--net',
-                    'user',
-                    '--headless',
-                    local_pb_path,
-                ],
-            )
+            # Launch emulator, or flash device.
+            if is_emu:
+                ffx_target = random_emulator_name()
+                test_args = ['--target', ffx_target]
+                log(f'Launching emulator {ffx_target} with {product_bundle}...')
+                subprocess.check_call(
+                    [
+                        ffx,
+                        'emu',
+                        'start',
+                        '--name',
+                        ffx_target,
+                        '--net',
+                        'user',
+                        '--headless',
+                        local_pb_path,
+                    ],
+                )
+            elif is_hardware:
+                # Fetch openssh and add to PATH since ffx needs it to communicate with the hardware device.
+                openssh_root = tempdir / 'openssh'
+                log(f'Installing openssh into {openssh_root}...')
+                subprocess.check_call([execroot / cipd, 'install', '-root', openssh_root, 'fuchsia/third_party/openssh-portable/linux-amd64'])
+                os.environ['PATH'] += f':{openssh_root}/bin'
 
-            # Serve repository.
-            log(f'Serving product bundle repository...')
+                # Parse botanist config.
+                botanist_config = json.loads(Path('/etc/botanist/config.json').read_text())
+                device = botanist_config[0]
+                ffx_target = device['network']['nodename']
+                target_serialnum = device['fastboot_sernum']
+                target_ip_addr = device['network']['ipv4']
+
+                # Configure default device.
+                subprocess.check_call([ffx, 'target', 'default', 'set', ffx_target])
+
+                # Flash device.
+                log(f'Flashing {target_serialnum} with {product_bundle}...')
+                subprocess.check_call(
+                    [
+                        ffx,
+                        '--config',
+                        'fastboot.inline_target=true',
+                        '--target',
+                        target_serialnum,
+                        'target',
+                        'flash',
+                        '--product-bundle',
+                        local_pb_path,
+                    ],
+                )
+
+                # Attempt to reach the device.
+                log(f'Attempting to reach {ffx_target} via {target_ip_addr}...')
+                subprocess.run([ffx, 'target', 'add', target_ip_addr, '--nowait'])
+                subprocess.run([ffx, 'target', 'wait'])
+
+            # Start the ffx repository server.
+            log('Starting ffx repository server...')
             subprocess.check_call([ffx, 'repository', 'server', 'start'])
+
+            # FIXME: For some reason ffx is unable to register any more
+            # repositories after all repositories are removed (in infra
+            # context)... So keep this around for now.
             subprocess.check_call(
                 [
                     ffx,
@@ -144,7 +189,7 @@ def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=N
                 [
                     ffx,
                     '--target',
-                    emulator_name,
+                    ffx_target,
                     'target',
                     'repository',
                     'register',
@@ -152,10 +197,6 @@ def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=N
                     'devhost.fuchsia.com',
                 ],
             )
-
-            # Start the ffx repository server.
-            log('Starting ffx repository server...')
-            subprocess.check_call([ffx, 'repository', 'server', 'start'])
 
         for test in tests:
             log('Testing %s...' % test['name'])
@@ -179,7 +220,18 @@ def run_test_group(tests, execroot=Path(os.getcwd()), ffx=None, product_bundle=N
             })
     finally:
         if product_bundle:
-            subprocess.run([ffx, 'emu', 'stop', emulator_name])
+            # Dump target log files.
+            log(f'Dumping target logs for {ffx_target}:')
+            subprocess.run([ffx, 'log', 'dump'])
+
+            # Dump host log files.
+            for log_file in (Path(os.environ['FFX_ISOLATE_DIR']) / 'cache' / 'logs').glob('**/*'):
+                if log_file.is_file():
+                    print(f'Dumping host ffx log {log_file}:')
+                    print(log_file.read_text())
+
+            if is_emu:
+                subprocess.run([ffx, 'emu', 'stop', ffx_target])
             subprocess.run([ffx, 'repository', 'server', 'stop'])
             subprocess.run([ffx, 'daemon', 'stop'])
 
@@ -207,10 +259,14 @@ def main():
     # Run the test group.
     manifest = json.loads(Path(args.manifest).read_text())
     tempdir = tempfile.mkdtemp()
+    log(f'Enabling ffx isolation: {tempdir}')
     os.environ['FFX_ISOLATE_DIR'] = tempdir
     update_xdg_env_vars(tempdir)
     run_test_group(
         manifest['tests'],
+        device_type=manifest['device_type'],
+        tempdir=Path(tempdir),
+        cipd=manifest.get('cipd', None),
         ffx=manifest.get('ffx', None),
         product_bundle=manifest.get('product_bundle', None),
     )
