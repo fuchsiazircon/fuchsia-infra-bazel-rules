@@ -52,12 +52,14 @@ def _fuchsia_group_test_impl(ctx):
             executable = dep[DefaultInfo].files_to_run.executable,
             execroot = get_target_execroot(ctx, dep),
         ))
-    runfiles = [ctx.attr.deps]
+    runfiles = [
+        sdk.ffx,
+        sdk.sdk_manifest,
+        ctx.attr.deps,
+    ]
     if "emu" in ctx.attr.device_type:
         runfiles += [
-            sdk.ffx,
             sdk.aemu_runfiles,
-            sdk.sdk_manifest,
             sdk.fvm,
             sdk.fvm_manifest,
             sdk.zbi,
@@ -195,6 +197,7 @@ def _write_test_manifests(ctx, test_groups):
         ctx.actions.write(group.manifest, json.encode_indent(filter({
             "ffx": group.product_bundle and sdk.ffx.path,
             "product_bundle": group.product_bundle,
+            "device_type": group.device_type,
             "tests": [{
                 "name": test.name,
                 "executable": test.executable.short_path,
@@ -208,6 +211,11 @@ def _write_test_manifests(ctx, test_groups):
     return test_manifest
 
 def _scheduling_dimensions(group):
+    if True:
+        return {
+            "kvm": "1",
+            "device_type": "Vim3",
+        }
     dims = {
         "cpu": group.exec_cpu,
     }
