@@ -18,4 +18,7 @@ def register_checks():
     shac.register_check(clang_tidy.with_args(tool = vendor_dir + "clang_tidy"))
     shac.register_check(buildifier.with_args(tool = vendor_dir + "buildifier"))
     shac.register_check(black.with_args(tool = vendor_dir + "black"))
-    shac.register_check(json_formatter.with_args(tool = tools_dir + "json-fmt.py"))
+
+    # TODO: json-fmt.py needs python.
+    # Setup a python CIPD dependency, or find a different json formatting tool.
+    #shac.register_check(json_formatter.with_args(tool = tools_dir + "json-fmt.py"))
