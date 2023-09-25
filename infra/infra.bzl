@@ -22,6 +22,7 @@ load(
 )
 load(
     "//infra/private:fuchsia_tests.bzl",
+    _TEST_DEVICE = "TEST_DEVICE",
     _fuchsia_test_group = "fuchsia_test_group",
     _fuchsia_tests = "fuchsia_tests",
 )
@@ -40,3 +41,6 @@ fuchsia_tests = _fuchsia_tests
 
 # providers
 FuchsiaBuilderGroupInfo = _FuchsiaBuilderGroupInfo
+
+# structs
+TEST_DEVICE = _TEST_DEVICE
