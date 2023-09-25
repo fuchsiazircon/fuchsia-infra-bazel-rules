@@ -107,7 +107,7 @@ _fuchsia_group_test = rule(
     test = True,
 )
 
-def fuchsia_test_group(*, name, device_type = None, product_bundle = None, **kwargs):
+def fuchsia_test_group(*, name, device_type = None, product_bundle = None, tags = [], **kwargs):
     # If a product bundle is specified, default the target device to qemu.
     if product_bundle and not device_type:
         device_type = "qemu"
@@ -115,6 +115,7 @@ def fuchsia_test_group(*, name, device_type = None, product_bundle = None, **kwa
         name = name,
         device_type = device_type,
         product_bundle = product_bundle,
+        tags = tags + ["manual"],
         **kwargs
     )
 
@@ -310,6 +311,13 @@ _fuchsia_all_test = rule(
 def fuchsia_tests(*, tags = [], **kwargs):
     """See _fuchsia_all_test for argument descriptions."""
 
-    # TODO(fxbug.dev/98996): Use ffx isolation. ffx test run currently needs to
-    # access ~/.local/share/Fuchsia/ffx/ or else it crashes.
-    _fuchsia_all_test(tags = tags + ["no-sandbox", "no-cache"], **kwargs)
+    _fuchsia_all_test(tags = tags + [
+        # TODO(fxbug.dev/98996): Use ffx isolation. ffx test run currently needs
+        # to access ~/.local/share/Fuchsia/ffx/ or else it crashes.
+        "no-sandbox",
+        "no-cache",
+
+        # Mark test as manual so that `bazel test //...` doesn't run tests
+        # multiple times.
+        "manual",
+    ], **kwargs)
