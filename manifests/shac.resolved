@@ -2,17 +2,17 @@
 # Do not modify manually. All changes will be overwritten.
 
 fuchsia/shac/linux-amd64
-	git_revision:4a0e9dd4bd68ca7f805e0759952f48430367c5cf
-	5NILBtyhKp0Cl2Mlg1EuNfrl1yfBoHEoPHDcK0j9YBcC
+	git_revision:c1476aedb83e88a9c472afe71077cd761b67729e
+	8idpFqUPoVJ56FJmybit1mLIhjxgBE0Js2HWTmE7h_YC
 
 fuchsia/shac/linux-arm64
-	git_revision:4a0e9dd4bd68ca7f805e0759952f48430367c5cf
-	ryb2b4o-HwudsnKgRvfu4DLpuwc1u9JNQ9ad1UKg-4UC
+	git_revision:c1476aedb83e88a9c472afe71077cd761b67729e
+	ROx2dWW6m4OQiI14BFSJbtyOJKW8ToC9hCjfW4gVOYoC
 
 fuchsia/shac/mac-amd64
-	git_revision:4a0e9dd4bd68ca7f805e0759952f48430367c5cf
-	QcNBqkjWBJboIkbQW0GwZjzJ87mJ2pGBvO4fZwebBqkC
+	git_revision:c1476aedb83e88a9c472afe71077cd761b67729e
+	xwwPxCZOsEAuyKoy9HUnlgBtrfzSR0fCzBL_eudNdjsC
 
 fuchsia/shac/mac-arm64
-	git_revision:4a0e9dd4bd68ca7f805e0759952f48430367c5cf
-	a1J4q-wkkd0Vpgh29_3p057coU2irCMnqdQU79t-lY4C
+	git_revision:c1476aedb83e88a9c472afe71077cd761b67729e
+	EWmbEeOeYRbOP8p7NiHvJu6_ea3ewNiFDQeMB022sQgC
