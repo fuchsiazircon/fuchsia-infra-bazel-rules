@@ -73,6 +73,11 @@ function main() {
     cp "${SHAC_DIR}/bootstrap/shac.star" ..
   fi
 
+  if [[ ! -f ../shac.textproto ]]; then
+    log "Creating shac.textproto file"
+    cp "${SHAC_DIR}/bootstrap/shac.textproto" ..
+  fi
+
   log "Success: created shac tool: ${WORKSPACE_ROOT}/tools/shac"
 }
 
