@@ -6,6 +6,8 @@ load("@rules_python//python:defs.bzl", "py_binary")
 
 package(default_visibility = ["//visibility:public"])
 
+exports_files(["ftxrunner"])
+
 py_binary(
     name = "run_tests",
     srcs = ["run_tests.py"],
