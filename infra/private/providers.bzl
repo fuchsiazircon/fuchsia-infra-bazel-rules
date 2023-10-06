@@ -41,5 +41,6 @@ FuchsiaTestGroupInfo = provider(
         "device_type": "The target fuchsia device's hardware.",
         "tests": "A list of test properties, including execution details and cpu.",
         "manifest": "Optionally specify a manifest file associated with this test group.",
+        "manifest2": "Local prototype.",
     },
 )

@@ -52,12 +52,15 @@ def _fuchsia_group_test_impl(ctx):
             executable = dep[DefaultInfo].files_to_run.executable,
             execroot = get_target_execroot(ctx, dep),
         ))
-    runfiles = [ctx.attr.deps]
+    runfiles = [
+        sdk.ffx,
+        sdk.sdk_manifest,
+        ctx.attr.deps,
+        ctx.files.collect_extra_runfiles,
+    ]
     if "emu" in ctx.attr.device_type:
         runfiles += [
-            sdk.ffx,
             sdk.aemu_runfiles,
-            sdk.sdk_manifest,
             sdk.fvm,
             sdk.fvm_manifest,
             sdk.zbi,
@@ -100,6 +103,9 @@ _fuchsia_group_test = rule(
             doc = "Determines if the tests in this group should run under ASAN. Defaults to False",
             default = False,
         ),
+        "collect_extra_runfiles": attr.label_list(
+            allow_files = True,
+        ),
         "_allowlist_function_transition": attr.label(
             default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
         ),
@@ -140,6 +146,14 @@ def _coalesce_test_groups(ctx, test_groups):
                 groups[0].product_bundle or "host",
             ),
         )
+        manifest2 = ctx.actions.declare_file(
+            "run_%s_%s_%s_%s.sh" % (
+                ctx.attr.name,
+                groups[0].exec_cpu,
+                groups[0].device_type or "host",
+                groups[0].product_bundle or "host",
+            ),
+        )
         return FuchsiaTestGroupInfo(
             name = ",".join([group.name for group in groups]),
             exec_cpu = groups[0].exec_cpu,
@@ -148,10 +162,13 @@ def _coalesce_test_groups(ctx, test_groups):
             runfiles = collect_runfiles(
                 ctx,
                 [group.runfiles for group in groups],
-                ctx.attr._run_test_group_tool,
+                ctx.executable._luci_auth_tool,
+                ctx.executable._run_test_group_tool,
                 manifest,
+                manifest2,
             ),
             manifest = manifest,
+            manifest2 = manifest2,
             tests = [test for group in groups for test in group.tests],
         )
 
@@ -181,9 +198,18 @@ def _write_test_manifests(ctx, test_groups):
                 for file in group.runfiles.files.to_list()
             ],
             "command": [
+                ctx.executable._luci_auth_tool.path,
+                "context",
+                "-scopes",
+                "https://www.googleapis.com/auth/cloud-platform%20https://www.googleapis.com/auth/userinfo.email",
+                "--",
                 ctx.executable._run_test_group_tool.path,
-                "--manifest",
-                group.manifest.path,
+                "run",
+                "-input=" + group.manifest.path,
+                "--",
+                group.manifest2.path,
+                # "--manifest",
+                # group.manifest.path,
             ],
             # TODO(https://fxbug.dev/106472): Don't hard code.
             "timeout_secs": 3600,
@@ -194,21 +220,42 @@ def _write_test_manifests(ctx, test_groups):
     sdk = ctx.toolchains["@fuchsia_sdk//fuchsia:toolchain"]
     for group in test_groups:
         ctx.actions.write(group.manifest, json.encode_indent(filter({
-            "ffx": group.product_bundle and sdk.ffx.path,
-            "product_bundle": group.product_bundle,
-            "tests": [{
-                "name": test.name,
-                "executable": test.executable.short_path,
-                "execroot": test.execroot,
-                # TODO(https://fxbug.dev/106472): Don't hard code.
-                "timeout_secs": 600,
-            } for test in group.tests],
+            "transfer_url": "gs://fuchsia-public-artifacts-release/builds/8767978310682048609/transfer.json",
+            "package_archives": [],
+            "build_ids": [],
+            "ffx_path": sdk.ffx.path,
+            "cipd": {
+                "openssh-portable": "fuchsia/third_party/openssh-portable/linux-amd64:latest",
+            },
+            # "ffx": group.product_bundle and sdk.ffx.path,
+            # "product_bundle": group.product_bundle,
+            # "device_type": group.device_type,
+            # "tests": [{
+            #     "name": test.name,
+            #     "executable": test.executable.short_path,
+            #     "execroot": test.execroot,
+            #     # TODO(https://fxbug.dev/106472): Don't hard code.
+            #     "timeout_secs": 600,
+            # } for test in group.tests],
         })))
+
+        ctx.actions.write(group.manifest2, """#!/usr/bin/env bash
+pwd
+""" + "\n".join([
+            "echo '%s' && echo 'cd %s && %s'\n$(cd %s && %s)" % (test.name, test.execroot, test.executable.short_path, test.execroot, test.executable.short_path)
+            for test in group.tests
+        ]), is_executable = True)
 
     # Return all manifests.
     return test_manifest
 
 def _scheduling_dimensions(group):
+    if True:
+        return {
+            "kvm": "1",
+            "device_type": "Vim3",
+            "fastboot_enabled": "1",
+        }
     dims = {
         "cpu": group.exec_cpu,
     }
@@ -300,7 +347,14 @@ _fuchsia_all_test = rule(
         ),
         "_run_test_group_tool": attr.label(
             doc = "The command used to run a test group.",
-            default = "//infra/tools:run_test_group",
+            default = "//infra/tools:ftxrunner",
+            allow_single_file = True,
+            executable = True,
+            cfg = "target",
+        ),
+        "_luci_auth_tool": attr.label(
+            default = "//infra/tools:luci-auth",
+            allow_single_file = True,
             executable = True,
             cfg = "target",
         ),
