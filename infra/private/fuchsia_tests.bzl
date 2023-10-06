@@ -52,12 +52,15 @@ def _fuchsia_group_test_impl(ctx):
             executable = dep[DefaultInfo].files_to_run.executable,
             execroot = get_target_execroot(ctx, dep),
         ))
-    runfiles = [ctx.attr.deps]
+    runfiles = [
+        sdk.ffx,
+        sdk.sdk_manifest,
+        ctx.attr.deps,
+        ctx.files.collect_extra_runfiles,
+    ]
     if "emu" in ctx.attr.device_type:
         runfiles += [
-            sdk.ffx,
             sdk.aemu_runfiles,
-            sdk.sdk_manifest,
             sdk.fvm,
             sdk.fvm_manifest,
             sdk.zbi,
@@ -99,6 +102,9 @@ _fuchsia_group_test = rule(
         "asan_enabled": attr.bool(
             doc = "Determines if the tests in this group should run under ASAN. Defaults to False",
             default = False,
+        ),
+        "collect_extra_runfiles": attr.label_list(
+            allow_files = True,
         ),
         "_allowlist_function_transition": attr.label(
             default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
@@ -148,7 +154,7 @@ def _coalesce_test_groups(ctx, test_groups):
             runfiles = collect_runfiles(
                 ctx,
                 [group.runfiles for group in groups],
-                ctx.attr._run_test_group_tool,
+                ctx.executable._run_test_group_tool,
                 manifest,
             ),
             manifest = manifest,
@@ -182,8 +188,10 @@ def _write_test_manifests(ctx, test_groups):
             ],
             "command": [
                 ctx.executable._run_test_group_tool.path,
-                "--manifest",
-                group.manifest.path,
+                "run",
+                "-input=" + group.manifest.path,
+                # "--manifest",
+                # group.manifest.path,
             ],
             # TODO(https://fxbug.dev/106472): Don't hard code.
             "timeout_secs": 3600,
@@ -194,21 +202,33 @@ def _write_test_manifests(ctx, test_groups):
     sdk = ctx.toolchains["@fuchsia_sdk//fuchsia:toolchain"]
     for group in test_groups:
         ctx.actions.write(group.manifest, json.encode_indent(filter({
-            "ffx": group.product_bundle and sdk.ffx.path,
-            "product_bundle": group.product_bundle,
-            "tests": [{
-                "name": test.name,
-                "executable": test.executable.short_path,
-                "execroot": test.execroot,
-                # TODO(https://fxbug.dev/106472): Don't hard code.
-                "timeout_secs": 600,
-            } for test in group.tests],
+            "transfer_url": "gs://fuchsia-public-artifacts-release/builds/8767978310682048609/transfer.json",
+            "package_archives": [],
+            "build_ids": [],
+            "ffx_path": sdk.ffx.path,
+            "cipd": {},
+            # "ffx": group.product_bundle and sdk.ffx.path,
+            # "product_bundle": group.product_bundle,
+            # "device_type": group.device_type,
+            # "tests": [{
+            #     "name": test.name,
+            #     "executable": test.executable.short_path,
+            #     "execroot": test.execroot,
+            #     # TODO(https://fxbug.dev/106472): Don't hard code.
+            #     "timeout_secs": 600,
+            # } for test in group.tests],
         })))
 
     # Return all manifests.
     return test_manifest
 
 def _scheduling_dimensions(group):
+    if True:
+        return {
+            "kvm": "1",
+            "device_type": "Vim3",
+            "fastboot_enabled": "1",
+        }
     dims = {
         "cpu": group.exec_cpu,
     }
@@ -300,7 +320,8 @@ _fuchsia_all_test = rule(
         ),
         "_run_test_group_tool": attr.label(
             doc = "The command used to run a test group.",
-            default = "//infra/tools:run_test_group",
+            default = "//infra/tools:ftxrunner",
+            allow_single_file = True,
             executable = True,
             cfg = "target",
         ),
