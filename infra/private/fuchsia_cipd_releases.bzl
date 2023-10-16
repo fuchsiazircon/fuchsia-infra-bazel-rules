@@ -5,16 +5,14 @@
 """Define a set of targets we want to release to CIPD.
 """
 
+load("@bazel_skylib//lib:paths.bzl", "paths")
 load(":fuchsia_artifact_cipd_release.bzl", "fuchsia_artifact_cipd_release")
 load(":fuchsia_debug_symbol_cipd_release.bzl", "fuchsia_debug_symbol_cipd_release")
-load("@bazel_skylib//lib:paths.bzl", "paths")
-
-#TODO: make this provider public
-load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaPackageInfo")
 load(
     ":providers.bzl",
     "FuchsiaCIPDManifestInfo",
     "FuchsiaCIPDReleaseInfo",
+    "FuchsiaPackageInfo"
 )
 
 def fuchsia_cipd_releases(
@@ -23,9 +21,7 @@ def fuchsia_cipd_releases(
         cipd_pkg_name_base,
         extra_content,
         asan_pkg = None):
-    cpu = "x64"
-    # When we can propagate cpu info in FuchsiaPackageInfo, use this line instead
-    # cpu = pkg[FuchsiaPackageInfo].cpu
+    cpu = pkg[FuchsiaPackageInfo].fuchsia_cpu
 
     fuchsia_artifact_cipd_release(
         name = name + "_artifact",
