@@ -22,6 +22,30 @@
       },
       "revId": "83f12e96f8a95b1d6ef90ac9a74a70bdfc2dac5a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e654c681_feb2df7c",
+        "filename": "infra/private/fuchsia_artifact_cipd_release.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 36873
+      },
+      "writtenOn": "2023-10-17T17:10:55Z",
+      "side": 1,
+      "message": "The reason we do a replace instead of appending is some of the cases architecture live in the middle (e.g. rtc/arm64-asan). And now changed to use \"{cpu}\"",
+      "parentUuid": "59095bd4_19197b90",
+      "range": {
+        "startLine": 72,
+        "startChar": 68,
+        "endLine": 72,
+        "endChar": 87
+      },
+      "revId": "83f12e96f8a95b1d6ef90ac9a74a70bdfc2dac5a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
