@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59095bd4_19197b90",
+        "filename": "infra/private/fuchsia_artifact_cipd_release.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2023-10-17T17:05:27Z",
+      "side": 1,
+      "message": "I think this should just append the cpu instead of doing a replace. If you do do a replace can you replace \"{cpu}\" instead of \"cpu\" incase \"cpu\" is in the driver name?",
+      "range": {
+        "startLine": 72,
+        "startChar": 68,
+        "endLine": 72,
+        "endChar": 87
+      },
+      "revId": "83f12e96f8a95b1d6ef90ac9a74a70bdfc2dac5a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
