@@ -2,13 +2,13 @@
 # Do not modify manually. All changes will be overwritten.
 
 fuchsia/third_party/black/linux-amd64
-	version:2@23.9.1.1
-	Xwt-uz6sJFLQ6Vozed0t5g7E2QZXWaEcpWGKKH0nmqIC
+	version:2@23.10.0.1
+	4qoXh0ci2TZuemXlmI-ijJrDxhf1M2sppgQQy5oysKEC
 
 fuchsia/third_party/black/mac-amd64
-	version:2@23.9.1.1
-	wRXCfZfThbNR8imdad0OhFxK7QDT7MFkGFkg-zr3XgIC
+	version:2@23.10.0.1
+	IinJy-G7d3b9KBue69RPFo58EzRH0_t0yl-OzlkGzpEC
 
 fuchsia/third_party/black/windows-amd64
-	version:2@23.9.1.1
-	AyZckOxDThfuw4UgalIVrx0-mvTauLd6_qV2gVqAFdcC
+	version:2@23.10.0.1
+	xU3AAocNXQTmKzAzEvwkWP0m6WA8xBun7cF8AfXqT3kC
