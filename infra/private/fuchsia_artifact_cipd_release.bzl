@@ -16,19 +16,21 @@ fuchsia_artifact_cipd_release(
 
 """
 
-load(":utils.bzl", "get_project_execroot")
-load(
-    ":providers.bzl",
-    "FuchsiaCIPDManifestInfo",
-)
 load("@bazel_skylib//lib:paths.bzl", "paths")
 
 #TODO: make this provider public
 load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaPackageInfo")
+load(
+    ":providers.bzl",
+    "FuchsiaCIPDManifestInfo",
+)
+load(":utils.bzl", "get_project_execroot")
 
 def _fuchsia_artifact_cipd_release_impl(ctx):
     outfiles = []
     file_configs = []
+
+    cpu = "x64"
     for dep in ctx.attr.deps:
         package = dep[FuchsiaPackageInfo]
         far_file = package.far_file
@@ -40,6 +42,8 @@ def _fuchsia_artifact_cipd_release_impl(ctx):
             ),
             "dest": package.package_name,
         })
+        cpu = package.fuchsia_cpu
+
     for src, dest in ctx.attr.extra_content.items():
         if DefaultInfo in src:
             files_list = src[DefaultInfo].files.to_list()
@@ -63,7 +67,7 @@ def _fuchsia_artifact_cipd_release_impl(ctx):
     cipd_manifest = ctx.actions.declare_file("cipd_upload_manifest.json")
     ctx.actions.write(
         output = cipd_manifest,
-        content = json.encode_indent({"pkg_name": ctx.attr.pkg_name, "files": file_configs}),
+        content = json.encode_indent({"pkg_name": ctx.attr.pkg_name.replace("cpu", cpu), "files": file_configs}),
         is_executable = False,
     )
     outfiles.append(cipd_manifest)
