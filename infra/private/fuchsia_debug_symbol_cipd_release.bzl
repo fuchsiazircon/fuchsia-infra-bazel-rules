@@ -17,15 +17,15 @@ fuchsia_debug_symbol_cipd_release(
 
 """
 
+load("@bazel_skylib//lib:paths.bzl", "paths")
+
+#TODO: make this provider public
+load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaPackageInfo")
 load(
     ":providers.bzl",
     "FuchsiaCIPDManifestInfo",
 )
 load(":utils.bzl", "get_project_execroot")
-load("@bazel_skylib//lib:paths.bzl", "paths")
-
-#TODO: make this provider public
-load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaPackageInfo")
 
 def _fuchsia_debug_symbol_cipd_release(ctx):
     if len(ctx.attr.deps) == 0:
@@ -34,12 +34,13 @@ def _fuchsia_debug_symbol_cipd_release(ctx):
     outfiles = []
     for dep in ctx.attr.deps:
         package_info = dep[FuchsiaPackageInfo]
+        cpu = package_info.fuchsia_cpu
         build_id_dir = package_info.build_id_dir
         cipd_manifest = ctx.actions.declare_file("debug_symbols_cipd_upload_manifest.json")
         ctx.actions.write(
             output = cipd_manifest,
             content = json.encode_indent({
-                "pkg_name": ctx.attr.pkg_name,
+                "pkg_name": ctx.attr.pkg_name.replace("cpu", cpu),
                 "files": [
                     {
                         "source": paths.join(get_project_execroot(ctx), build_id_dir.path),
