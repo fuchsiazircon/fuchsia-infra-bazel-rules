@@ -7,8 +7,6 @@
 
 load("@bazel_skylib//lib:paths.bzl", "paths")
 
-#TODO: make this provider public
-load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaPackageInfo")
 load(":fuchsia_artifact_cipd_release.bzl", "fuchsia_artifact_cipd_release")
 load(":fuchsia_debug_symbol_cipd_release.bzl", "fuchsia_debug_symbol_cipd_release")
 load(
@@ -23,11 +21,10 @@ def fuchsia_cipd_releases(
         cipd_pkg_name_base,
         extra_content,
         asan_pkg = None):
-    cpu = pkg[FuchsiaPackageInfo].fuchsia_cpu
 
     fuchsia_artifact_cipd_release(
         name = name + "_artifact",
-        pkg_name = paths.join(cipd_pkg_name_base, cpu),
+        pkg_name = paths.join(cipd_pkg_name_base, "cpu"),
         deps = [
             pkg,
         ],
@@ -36,7 +33,7 @@ def fuchsia_cipd_releases(
 
     fuchsia_debug_symbol_cipd_release(
         name = name + "_debug_symbol",
-        pkg_name = paths.join(cipd_pkg_name_base, "debug-symbols-" + cpu),
+        pkg_name = paths.join(cipd_pkg_name_base, "debug-symbols-" + "cpu"),
         deps = [
             pkg,
         ],
@@ -45,7 +42,7 @@ def fuchsia_cipd_releases(
     if asan_pkg:
         fuchsia_artifact_cipd_release(
             name = name + "_artifact-asan",
-            pkg_name = paths.join(cipd_pkg_name_base, cpu + "-asan"),
+            pkg_name = paths.join(cipd_pkg_name_base, "cpu" + "-asan"),
             deps = [
                 asan_pkg,
             ],
@@ -54,7 +51,7 @@ def fuchsia_cipd_releases(
 
         fuchsia_debug_symbol_cipd_release(
             name = name + "_debug_symbol-asan",
-            pkg_name = paths.join(cipd_pkg_name_base, "debug-symbols-" + cpu + "-asan"),
+            pkg_name = paths.join(cipd_pkg_name_base, "debug-symbols-" + "cpu" + "-asan"),
             deps = [
                 asan_pkg,
             ],
