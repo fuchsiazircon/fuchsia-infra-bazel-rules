@@ -2,17 +2,17 @@
 # Do not modify manually. All changes will be overwritten.
 
 infra/3pp/tools/bazel_bootstrap/linux-amd64
-	version:2@6.2.1.1
-	VbQlSNV4oprDprJH8OG_t8hYnB-f_4KT9i1hknAvsFkC
+	version:2@6.4.0.1
+	fQP1jxzfmWxNPULw7XrfYSVnnHzMM2e0ccCkWyE1Dl4C
 
 infra/3pp/tools/bazel_bootstrap/linux-arm64
-	version:2@6.2.1.1
-	DTA9BGLeLYl_RFwMryIEXvrn1O74p4Mju_gVmzfiULMC
+	version:2@6.4.0.1
+	civc10gIwIe_K2oebF5gBRCHZqrut_9EPZerGkQj_OYC
 
 infra/3pp/tools/bazel_bootstrap/mac-amd64
-	version:2@6.2.1.1
-	191KMQhSqYvKWHKmiqvqtcBkVsbbLTAa9lsyMytTOToC
+	version:2@6.4.0.1
+	IwdLmrvonGRSOasTUTpQrETLBrMPkSsaq5D0GKS94t8C
 
 infra/3pp/tools/bazel_bootstrap/mac-arm64
-	version:2@6.2.1.1
-	6r5D89ivM_zVIHQ3v2wX6IaV-1bvX0xf7EiIOJ0KbeIC
+	version:2@6.4.0.1
+	m3fkHKpVWyTMAVCu62PmgKMa4c6YZhdgrGpv9DJKviUC
