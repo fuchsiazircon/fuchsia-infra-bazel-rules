@@ -3,7 +3,7 @@
 # found in the LICENSE file.
 
 # Fuchsia flag aliases
-build --flag_alias=override_fuchsia_api_level=@fuchsia_sdk//fuchsia:override_fuchsia_api_level
+build --flag_alias=override_fuchsia_api_level=@fuchsia_sdk//fuchsia:fuchsia_api_level
 build --flag_alias=default_fuchsia_api_level=@fuchsia_sdk//fuchsia:repository_default_fuchsia_api_level
 
 # Use platforms instead of crosstool_top
