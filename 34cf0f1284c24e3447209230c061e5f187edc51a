@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bc634d4_4ea5b92c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 79
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2023-12-05T21:02:57Z",
+      "side": 1,
+      "message": "This will require an atomic change + roll to specify `fuchsia_test_group.device_type` in the iwlwifi and pcf8563 repositories.\n\nSee https://fxrev.dev/c/drivers/rtc/nxp/pcf8563/+/928657/50?checksPatchset\u003d50\u0026tab\u003dchecks for a demo of vim3 CQ execution.",
+      "revId": "34cf0f1284c24e3447209230c061e5f187edc51a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
