@@ -1,0 +1,54 @@
+# Copyright 2023 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+package(default_visibility = ["//visibility:public"])
+
+load(
+    "@fuchsia_infra//infra:infra.bzl",
+    "fuchsia_builder_group",
+    "fuchsia_test_group",
+    "fuchsia_tests",
+)
+
+sh_library(
+    name = "test_lib",
+    data = [
+        "setup.sh",
+        "//manifests:bazel_sdk.resolved",
+        "@bazel_tools//tools/bash/runfiles",
+        "@fuchsia_sdk//:meta/manifest.json",
+        "@fuchsia_sdk//tools:x64/ffx",
+    ],
+)
+
+sh_test(
+    name = "sdk_version_test",
+    srcs = ["tests/sdk_version.sh"],
+    data = [
+        ":setup.sh",
+        "@bazel_tools//tools/bash/runfiles",
+        "@fuchsia_sdk//tools:x64/ffx",
+    ],
+    tags = [
+        "no-sandbox",
+    ],
+    deps = [
+        ":test_lib",
+        "@bazel_tools//tools/bash/runfiles",
+    ],
+)
+
+fuchsia_test_group(
+    name = "host_tests",
+    deps = [
+        ":sdk_version_test",
+    ],
+)
+
+fuchsia_tests(
+    name = "tests",
+    deps = [
+        ":host_tests",
+    ],
+)
