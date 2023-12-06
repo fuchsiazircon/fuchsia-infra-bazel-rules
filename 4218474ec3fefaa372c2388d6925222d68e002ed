@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e12f128_b882a953",
+        "filename": "infra/tools/run_test_group.py",
+        "patchSetId": 91
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2023-12-06T21:16:54Z",
+      "side": 1,
+      "message": "I don\u0027t think you want to set the default target here since you are passing this in on all subsequent calls. I think we should remove this and fail if we don\u0027t actually specify the target in any of our ffx calls.",
+      "range": {
+        "startLine": 148,
+        "startChar": 16,
+        "endLine": 148,
+        "endChar": 84
+      },
+      "revId": "4218474ec3fefaa372c2388d6925222d68e002ed",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4fd7737_e83927bf",
+        "filename": "infra/tools/run_test_group.py",
+        "patchSetId": 91
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2023-12-06T21:16:54Z",
+      "side": 1,
+      "message": "add `--target ffx_target` here?",
+      "range": {
+        "startLine": 169,
+        "startChar": 35,
+        "endLine": 169,
+        "endChar": 36
+      },
+      "revId": "4218474ec3fefaa372c2388d6925222d68e002ed",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e040a9d6_f1bd5667",
+        "filename": "infra/tools/run_test_group.py",
+        "patchSetId": 91
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2023-12-06T21:16:54Z",
+      "side": 1,
+      "message": "add `--target ffx_target`",
+      "range": {
+        "startLine": 225,
+        "startChar": 31,
+        "endLine": 225,
+        "endChar": 33
+      },
+      "revId": "4218474ec3fefaa372c2388d6925222d68e002ed",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcc0ad49_5790ea6c",
+        "filename": "tests/BUILD.bazel",
+        "patchSetId": 91
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2023-12-06T21:16:54Z",
+      "side": 1,
+      "message": "This reads a little strange to me. Would it make more sense to call this `FUCHSIA_TEST_TARGET`?",
+      "range": {
+        "startLine": 33,
+        "startChar": 18,
+        "endLine": 33,
+        "endChar": 42
+      },
+      "revId": "4218474ec3fefaa372c2388d6925222d68e002ed",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
