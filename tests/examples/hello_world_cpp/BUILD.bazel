@@ -9,6 +9,7 @@ load(
     "fuchsia_component",
     "fuchsia_component_manifest",
     "fuchsia_package",
+    "fuchsia_platforms",
     "fuchsia_test_component",
     "fuchsia_test_package",
     "fuchsia_unittest_package",
@@ -64,6 +65,7 @@ fuchsia_cc_test(
 fuchsia_unittest_package(
     name = "test_pkg",
     package_name = "hello_world_cpp_tests",
+    platform = fuchsia_platforms.x64,
     unit_tests = [
         ":hello_test",
     ],
@@ -100,6 +102,7 @@ fuchsia_test_component(
 fuchsia_test_package(
     name = "death_test_pkg",
     package_name = "hello_cpp_death_test",
+    platform = fuchsia_platforms.x64,
     test_components = [
         ":hello_death_test_component",
     ],
