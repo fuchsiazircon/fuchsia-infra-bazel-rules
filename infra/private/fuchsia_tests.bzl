@@ -7,7 +7,7 @@
 load("@fuchsia_infra_workspace//:workspace_info.bzl", "WORKSPACE_OUTPUT_BASE")
 
 #TODO: Make this not private
-load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaRunnableInfo")
+load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaPackageInfo", "FuchsiaRunnableInfo")
 load(
     ":providers.bzl",
     "FuchsiaTestGroupInfo",
@@ -22,16 +22,48 @@ load(
     "stub_executable",
 )
 
+FUCHSIA_TEST_TARGET = struct(
+    HOST = "host",
+    QEMU = "qemu",
+    VIM3 = "Vim3",
+)
+
+_FUCHSIA_CPUS = struct(
+    x64 = "x86_64",
+    arm64 = "arm64",
+)
+
+_FUCHSIA_CPU_FOR_TEST_TARGET = {
+    FUCHSIA_TEST_TARGET.VIM3: _FUCHSIA_CPUS.arm64,
+}
+
+def _is_valid_test_type(device_type):
+    return device_type in [getattr(FUCHSIA_TEST_TARGET, k) for k in dir(FUCHSIA_TEST_TARGET)]
+
+def _is_host_test(device_type):
+    return device_type == FUCHSIA_TEST_TARGET.HOST
+
+def _is_target_test(device_type):
+    return not _is_host_test(device_type)
+
+def _is_emulator_test(device_type):
+    return device_type == FUCHSIA_TEST_TARGET.QEMU
+
+def _is_hardware_test(device_type):
+    return not _is_host_test(device_type) and not _is_emulator_test(device_type)
+
 def _build_with_asan_transition_impl(settings, attr):
-    if attr.asan_enabled == False:
-        # no-op transition
+    current_features = settings["//command_line_option:features"]
+
+    # Don't add asan.
+    if not attr.asan_enabled:
         return {}
 
-    current_features = settings["//command_line_option:features"]
-    if not "asan" in current_features:
-        current_features.append("asan")
+    # Don't add asan twice.
+    if "asan" in current_features:
+        return {}
 
-    return {"//command_line_option:features": current_features}
+    return {"//command_line_option:features": current_features + ["asan"]}
 
 build_with_asan_transition = transition(
     implementation = _build_with_asan_transition_impl,
@@ -39,25 +71,62 @@ build_with_asan_transition = transition(
     outputs = ["//command_line_option:features"],
 )
 
+def _validate_direct_dependency(ctx, dep):
+    sdk = ctx.toolchains["@fuchsia_sdk//fuchsia:toolchain"]
+    device_type = ctx.attr.device_type
+
+    if FuchsiaRunnableInfo in dep:
+        # We cannot run `fuchsia_package`, only `fuchsia_test_package`.
+        if not dep[FuchsiaRunnableInfo].is_test:
+            fail("%s is not a test" % dep)
+
+        # `fuchsia_test_package` cannot be run against host.
+        if _is_host_test(device_type):
+            fail("%s is incompatible with `FUCHSIA_TEST_TARGET.HOST`" % dep)
+
+    # `fuchsia_test_package` must be built against the correct cpu architecture.
+    if FuchsiaPackageInfo in dep:
+        if _is_emulator_test(device_type):
+            expected_cpu = getattr(_FUCHSIA_CPUS, sdk.exec_cpu)
+        else:
+            expected_cpu = _FUCHSIA_CPU_FOR_TEST_TARGET.get(device_type, None)
+        actual_cpu = dep[FuchsiaPackageInfo].fuchsia_cpu
+        if expected_cpu and expected_cpu != actual_cpu:
+            fail("%s (cpu %s) is incompatible with `FUCHSIA_TEST_TARGET.%s` (cpu %s)" % (
+                dep,
+                actual_cpu,
+                device_type.upper(),
+                expected_cpu,
+            ))
+
 def _fuchsia_group_test_impl(ctx):
     sdk = ctx.toolchains["@fuchsia_sdk//fuchsia:toolchain"]
-    if (not ctx.attr.device_type) != (not ctx.attr.product_bundle):
-        fail("device_type and product_bundle must be specified together.")
     tests = []
     for dep in ctx.attr.deps:
-        if FuchsiaRunnableInfo in dep and not dep[FuchsiaRunnableInfo].is_test:
-            fail("%s is not a test" % dep)
+        _validate_direct_dependency(ctx, dep)
         tests.append(struct(
             name = str(dep.label),
             executable = dep[DefaultInfo].files_to_run.executable,
             execroot = get_target_execroot(ctx, dep),
         ))
     runfiles = [ctx.attr.deps]
-    if "emu" in ctx.attr.device_type:
+
+    # Common runfiles for testing on fuchsia.
+    if _is_target_test(ctx.attr.device_type):
         runfiles += [
             sdk.ffx,
-            sdk.aemu_runfiles,
             sdk.sdk_manifest,
+
+            # Needed for ffx log.
+            sdk.symbolizer,
+            sdk.symbolizer_manifest,
+            sdk.symbol_index_config,
+        ]
+
+    # Needed to launch an emulator.
+    if _is_emulator_test(ctx.attr.device_type):
+        runfiles += [
+            sdk.aemu_runfiles,
             sdk.fvm,
             sdk.fvm_manifest,
             sdk.zbi,
@@ -68,7 +137,7 @@ def _fuchsia_group_test_impl(ctx):
         FuchsiaTestGroupInfo(
             name = str(ctx.label),
             exec_cpu = sdk.exec_cpu,
-            device_type = ctx.attr.device_type or None,
+            device_type = ctx.attr.device_type,
             product_bundle = ctx.attr.product_bundle or None,
             runfiles = runfiles,
             tests = tests,
@@ -85,7 +154,7 @@ _fuchsia_group_test = rule(
     toolchains = ["@fuchsia_sdk//fuchsia:toolchain"],
     attrs = {
         "device_type": attr.string(
-            doc = "Specify a physical device to run the product bundle. Defaults to qemu if a product bundle is specified.",
+            doc = "Specify a `FUCHSIA_TEST_TARGET` to run the tests on.",
         ),
         # TODO(https://fxbug.dev/106473): Product bundles should already be
         # fetched after checkout.
@@ -108,9 +177,16 @@ _fuchsia_group_test = rule(
 )
 
 def fuchsia_test_group(*, name, device_type = None, product_bundle = None, tags = [], **kwargs):
-    # If a product bundle is specified, default the target device to qemu.
-    if product_bundle and not device_type:
-        device_type = "qemu"
+    # TODO(chandarren): Rename `device_type` to `test_target` and make it mandatory.
+    if not device_type:
+        device_type = FUCHSIA_TEST_TARGET.QEMU if product_bundle else FUCHSIA_TEST_TARGET.HOST
+    if not _is_valid_test_type(device_type):
+        fail("Invalid device type. Please use devices from the `FUCHSIA_TEST_TARGET` struct.")
+    if _is_host_test(device_type) and product_bundle:
+        fail("`product_bundle` is incompatible for host tests.")
+    elif _is_target_test(device_type) and not product_bundle:
+        fail("`product_bundle` must be specified for target-side tests.")
+
     _fuchsia_group_test(
         name = name,
         device_type = device_type,
@@ -136,7 +212,7 @@ def _coalesce_test_groups(ctx, test_groups):
             "%s_%s_%s_%s.json" % (
                 ctx.attr.name,
                 groups[0].exec_cpu,
-                groups[0].device_type or "host",
+                groups[0].device_type,
                 groups[0].product_bundle or "host",
             ),
         )
@@ -196,6 +272,7 @@ def _write_test_manifests(ctx, test_groups):
         ctx.actions.write(group.manifest, json.encode_indent(filter({
             "ffx": group.product_bundle and sdk.ffx.path,
             "product_bundle": group.product_bundle,
+            "device_type": group.device_type,
             "tests": [{
                 "name": test.name,
                 "executable": test.executable.short_path,
@@ -209,25 +286,25 @@ def _write_test_manifests(ctx, test_groups):
     return test_manifest
 
 def _scheduling_dimensions(group):
-    dims = {
-        "cpu": group.exec_cpu,
-    }
-
-    # TODO(fxbug.dev/106189): Support running tests on Mac, not just Linux.
-    if not group.device_type:
-        dims.update({
+    if _is_host_test(group.device_type):
+        # TODO(fxbug.dev/106189): Support running tests on Mac, not just Linux.
+        return {
             "os": "Linux",
-        })
-    elif "emu" in group.device_type:
-        dims.update({
+            "cpu": group.exec_cpu,
+        }
+    elif _is_emulator_test(group.device_type):
+        return {
             "kvm": "1",
             "os": "Linux",
-        })
-    else:
-        dims.update({
+            "cpu": group.exec_cpu,
+        }
+    elif _is_hardware_test(group.device_type):
+        return {
             "device_type": group.device_type,
-        })
-    return dims
+            "fastboot_enabled": "1",
+        }
+    else:
+        fail("Unrecognized device type %s" % group.device_type)
 
 def _fuchsia_tests_executable(ctx, test_manifest):
     """Generates an executable capable of running the test manifest."""
