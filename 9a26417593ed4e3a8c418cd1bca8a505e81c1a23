@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10179f42_ba99fe3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 92
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2023-12-09T00:09:45Z",
+      "side": 1,
+      "message": "I\u0027ve separated away the flashing support in `run_test_group.py` into a separate CL for now, since http://go/shared-infra-test-orchestration implementation looks on-track and we can use this as a forcing function to drive implementation.",
+      "revId": "9a26417593ed4e3a8c418cd1bca8a505e81c1a23",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
