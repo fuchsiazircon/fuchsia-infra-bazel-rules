@@ -21,10 +21,16 @@ load(
     _fuchsia_cipd_releases = "fuchsia_cipd_releases",
 )
 load(
-    "//infra/private:fuchsia_tests.bzl",
-    _FUCHSIA_TEST_TARGET = "FUCHSIA_TEST_TARGET",
+    "//infra/private/testing:fuchsia_test_group.bzl",
     _fuchsia_test_group = "fuchsia_test_group",
-    _fuchsia_tests = "fuchsia_tests",
+)
+load(
+    "//infra/private/testing:fuchsia_host_test_group.bzl",
+    _fuchsia_host_test_group = "fuchsia_host_test_group",
+)
+load(
+    "//infra/private/testing:fuchsia_test_target.bzl",
+    _FUCHSIA_TEST_TARGET = "FUCHSIA_TEST_TARGET",
 )
 load(
     "//infra/private:providers.bzl",
@@ -37,7 +43,7 @@ fuchsia_builder_group = _fuchsia_builder_group
 fuchsia_debug_symbol_cipd_release = _fuchsia_debug_symbol_cipd_release
 fuchsia_cipd_releases = _fuchsia_cipd_releases
 fuchsia_test_group = _fuchsia_test_group
-fuchsia_tests = _fuchsia_tests
+fuchsia_host_test_group = _fuchsia_host_test_group
 
 # providers
 FuchsiaBuilderGroupInfo = _FuchsiaBuilderGroupInfo
