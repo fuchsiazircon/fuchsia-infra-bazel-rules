@@ -42,7 +42,7 @@ def random_emulator_name():
 def get_sdk_version(ffx):
     return subprocess.check_output([ffx, 'sdk', 'version']).decode('utf-8').strip()
 
-def run_test_group(tests, *, device_type, tempdir, execroot=Path(os.getcwd()), ffx=None, product_bundle=None):
+def run_test_group(tests, *, test_target, tempdir, execroot=Path(os.getcwd()), ffx=None, product_bundle=None):
     if luci_context_path := os.environ.get(LUCI_CONTEXT_ENV_VAR):
         with open(luci_context_path) as f:
             sink = json.load(f)['result_sink']
@@ -73,8 +73,8 @@ def run_test_group(tests, *, device_type, tempdir, execroot=Path(os.getcwd()), f
             # instance.
             [ffx, 'config', 'set', 'repository.server.listen', '[::]:0']
         )
-    is_host = device_type == 'host'
-    is_emu = 'emu' in device_type
+    is_host = test_target == 'host'
+    is_emu = 'emu' in test_target
     is_hardware = not is_host and not is_emu
     ffx_target = None
     test_args = []
@@ -229,7 +229,7 @@ def main():
     update_xdg_env_vars(tempdir)
     run_test_group(
         manifest['tests'],
-        device_type=manifest['device_type'],
+        test_target=manifest['test_target'],
         tempdir=Path(tempdir),
         ffx=manifest.get('ffx', None),
         product_bundle=manifest.get('product_bundle', None),
