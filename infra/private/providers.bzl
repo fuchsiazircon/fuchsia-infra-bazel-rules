@@ -38,7 +38,7 @@ FuchsiaTestGroupInfo = provider(
         "fuchsia_cpu": "The fuchsia device cpu to run tests (i.e. target cpu).",
         "product_bundle": "The target fuchsia device's product bundle.",
         "runfiles": "The total runfiles required by this test group.",
-        "device_type": "The target fuchsia device's hardware.",
+        "test_target": "The TestTarget for the test group.",
         "tests": "A list of test properties, including execution details and cpu.",
         "manifest": "Optionally specify a manifest file associated with this test group.",
     },
