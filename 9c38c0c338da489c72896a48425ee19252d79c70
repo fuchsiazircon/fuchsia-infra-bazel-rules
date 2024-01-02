@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7daa4572_0721cfe0",
+        "filename": "infra/private/testing/common.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-01-02T18:31:02Z",
+      "side": 1,
+      "message": "Can we document this a bit.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "9c38c0c338da489c72896a48425ee19252d79c70",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdeaa905_7edceb6c",
+        "filename": "infra/private/testing/fuchsia_test_group.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-01-02T18:31:02Z",
+      "side": 1,
+      "message": "nit: we will probably want to make it so you can still build with asan in the host test groups so this might need to move. We can always do that later when the need arises though.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 26
+      },
+      "revId": "9c38c0c338da489c72896a48425ee19252d79c70",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
