@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b6ce092_c53ac97e",
+        "filename": "infra/private/testing/flags.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-01-25T11:35:23Z",
+      "side": 1,
+      "message": "@felizardo@google.com Heads up:\n\nWe still cannot schedule against vim3s yet so this feature flag makes fuchsia_builder_group ignore vim3 test_groups.\n\nThis means that we haven\u0027t figured out a good way for `orchestrate-e2e` to test against hardware right now, but you should be able to play around with the other test environments for now.",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "81f006ff92a1670caf4e860837271a89cd75f3e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
