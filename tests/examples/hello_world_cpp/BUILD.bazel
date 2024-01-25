@@ -62,12 +62,29 @@ fuchsia_cc_test(
     ]),
 )
 
+# TODO(chandarren): Remove after auto-generated component label collision is
+# fixed with fuchsia_unittest_package.
+alias(
+    name = "hello_test2",
+    actual = "hello_test",
+)
+
 fuchsia_unittest_package(
-    name = "test_pkg",
+    name = "test_pkg.x86_64",
     package_name = "hello_world_cpp_tests",
     platform = fuchsia_platforms.x64,
     unit_tests = [
         ":hello_test",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+fuchsia_unittest_package(
+    name = "test_pkg.arm64",
+    package_name = "hello_world_cpp_tests",
+    platform = fuchsia_platforms.arm64,
+    unit_tests = [
+        ":hello_test2",
     ],
     visibility = ["//visibility:public"],
 )

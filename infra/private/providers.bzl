@@ -40,6 +40,8 @@ FuchsiaTestGroupInfo = provider(
         "runfiles": "The total runfiles required by this test group.",
         "test_target": "The TestTarget for the test group.",
         "tests": "A list of test properties, including execution details and cpu.",
-        "manifest": "Optionally specify a manifest file associated with this test group.",
+        "experiments": "A list of experiments to enable for this test group.",
+        "orchestrate_manifest": "The orchestration manifest file associated with this test group.",
+        "subrunner_manifest": "The orchestration subrunner manifest file associated with this test group.",
     },
 )
