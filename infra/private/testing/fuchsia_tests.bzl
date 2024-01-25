@@ -7,6 +7,7 @@
 load("//infra/private:utils.bzl", "collect_runfiles")
 load("//infra/private:providers.bzl", "FuchsiaTestGroupInfo")
 load(":common.bzl", "generate_FuchsiaTestGroupInfo", "write_test_manifests")
+load(":fuchsia_test_target.bzl", "FUCHSIA_TEST_TARGET")
 
 def merge_test_groups(ctx, test_group_targets):
     # Collect all test groups providers.
@@ -29,7 +30,7 @@ def _coalesce_test_groups(ctx, test_groups):
 
     for group in test_groups:
         # The primary key to combine test groups.
-        dimensions = (group.exec_cpu, group.test_target.key, group.product_bundle)
+        dimensions = tuple([group.exec_cpu, group.test_target.key, group.product_bundle] + group.experiments)
         if dimensions not in tests_by_dimensions:
             tests_by_dimensions[dimensions] = []
         tests_by_dimensions[dimensions].append(group)
@@ -41,9 +42,11 @@ def _coalesce_test_groups(ctx, test_groups):
             exec_cpu = groups[0].exec_cpu,
             test_target = groups[0].test_target,
             product_bundle = groups[0].product_bundle,
+            experiments = groups[0].experiments,
             runfiles = [group.runfiles for group in groups],
             tests = [test for group in groups for test in group.tests],
         )
         for groups in tests_by_dimensions.values()
+        if not ("no-schedule-vim3" in groups[0].experiments and groups[0].test_target.test_target == FUCHSIA_TEST_TARGET.VIM3)
     ]
     return coalesed_test_groups, [group.runfiles for group in coalesed_test_groups]
