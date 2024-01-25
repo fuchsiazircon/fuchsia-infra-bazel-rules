@@ -28,21 +28,31 @@ fuchsia_debug_symbol_cipd_release(
     ],
 )
 
+# Sets the tests that will run in all host-side the test groups.
+host_tests = [
+    "//tests/examples/hello_world_cpp:hello_test_native",
+]
+
+# Sets the tests that will run in all target-side the test groups.
+x86_64_target_tests = [
+    "//tests/examples/hello_world_cpp:test_pkg.x86_64",
+]
+
+# Sets the tests that will run in all target-side the test groups.
+arm64_target_tests = [
+    "//tests/examples/hello_world_cpp:test_pkg.arm64",
+]
+
 fuchsia_host_test_group(
     name = "tests_host",
-    deps = ["//tests/examples/hello_world_cpp:hello_test_native"],
+    deps = host_tests,
 )
-
-# Sets the tests that will run in all of the test groups
-qemu_common_tests = [
-    "//tests/examples/hello_world_cpp:test_pkg",
-]
 
 fuchsia_test_group(
     name = "tests_qemu",
     product_bundle = "core.x64",
     test_target = FUCHSIA_TEST_TARGET.QEMU,
-    deps = qemu_common_tests,
+    deps = x86_64_target_tests,
 )
 
 fuchsia_test_group(
@@ -51,7 +61,7 @@ fuchsia_test_group(
     product_bundle = "core.x64",
     test_target = FUCHSIA_TEST_TARGET.QEMU,
     # Run the common tests as well as our additional asan test
-    deps = qemu_common_tests + [
+    deps = x86_64_target_tests + [
         "//tests/examples/hello_world_cpp:death_test_pkg",
     ],
 )
@@ -60,13 +70,12 @@ fuchsia_test_group(
     name = "tests_vim3",
     product_bundle = "core.vim3",
     test_target = FUCHSIA_TEST_TARGET.VIM3,
-    deps = [],
+    deps = arm64_target_tests,
 )
 
 fuchsia_builder_group(
     name = "buildbot",
     build_only = [
-        "//infra/tools:orchestrate",
         "//tests/examples/hello_world_cpp:pkg",
     ],
     cipd_uploads = [
@@ -77,8 +86,6 @@ fuchsia_builder_group(
         ":tests_host",
         ":tests_qemu",
         ":tests_qemu_asan",
-
-        # TODO(b/315215669): Enable once we can flash on vim3s.
-        # ":tests_vim3",
+        ":tests_vim3",
     ],
 )

@@ -12,6 +12,12 @@ alias(
 )
 
 py_binary(
+    name = "resolve_orchestrate_manifest",
+    srcs = ["resolve_orchestrate_manifest.py"],
+    python_version = "PY3",
+)
+
+py_binary(
     name = "run_tests",
     srcs = ["run_tests.py"],
     python_version = "PY3",
