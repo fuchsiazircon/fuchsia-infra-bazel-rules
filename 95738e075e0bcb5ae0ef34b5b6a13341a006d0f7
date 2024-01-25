@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b69e4e4_9eb6b664",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-01-25T02:45:55Z",
+      "side": 1,
+      "message": "http://fxr/980053 depends on this CL. But if we establish copybara before http://fxr/980053 is ready to land, we don\u0027t need this CL.",
+      "revId": "95738e075e0bcb5ae0ef34b5b6a13341a006d0f7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
