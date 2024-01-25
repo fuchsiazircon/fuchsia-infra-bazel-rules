@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68e9da94_c73521e4",
+        "filename": ".bazelrc",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-01-25T21:16:38Z",
+      "side": 1,
+      "message": "This is only needed if you are using Bazel 7 which we have not updated to yet.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "f499858daaece720d561d9a417b300fa0625893c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc5830b_d8fb9067",
+        "filename": "infra/workspace/deps.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-01-25T21:16:38Z",
+      "side": 1,
+      "message": "I would rather put this in a method that clearly calls out that it is needing go so people can opt out if they want. Can you change this method to `fuchsia_infra_go_deps` instead and possibly allow users to pass in a version of their own.",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 22
+      },
+      "revId": "f499858daaece720d561d9a417b300fa0625893c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0879e19b_b036f4d5",
         "filename": "third_party/golibs/vendor/github.com/google/subcommands/subcommands.go",
         "patchSetId": 4
@@ -14,6 +60,30 @@
       "writtenOn": "2024-01-25T18:56:25Z",
       "side": 1,
       "message": "Uh, I think this is not the right way of adding a third party dependency ? Shouldnt you use a mirror liek https://fuchsia.googlesource.com/third_party/github.com/google/googletest/ and a submodule? We have processes in places (like OSRB check) to create this mirror.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 47
+      },
+      "revId": "f499858daaece720d561d9a417b300fa0625893c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9e714c8_97707a27",
+        "filename": "third_party/golibs/vendor/github.com/google/subcommands/subcommands.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-01-25T21:16:38Z",
+      "side": 1,
+      "message": "This is already mirrored into fuchsia.git so we shouldn\u0027t need to go through an OSRB review. Darrren should be able to just pull in https://fuchsia.googlesource.com/third_party/google/subcommands/ as a git submodule.",
+      "parentUuid": "0879e19b_b036f4d5",
       "range": {
         "startLine": 2,
         "startChar": 0,
