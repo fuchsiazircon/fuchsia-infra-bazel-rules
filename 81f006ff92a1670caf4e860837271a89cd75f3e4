@@ -22,6 +22,30 @@
       },
       "revId": "81f006ff92a1670caf4e860837271a89cd75f3e4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "584eef15_b236a4b5",
+        "filename": "infra/private/testing/flags.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-01-25T23:59:57Z",
+      "side": 1,
+      "message": "resolve",
+      "parentUuid": "1b6ce092_c53ac97e",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "81f006ff92a1670caf4e860837271a89cd75f3e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
