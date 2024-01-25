@@ -12,5 +12,5 @@ load("//infra/tools/orchestrate:flags.bzl", ORCHESTRATE_EXPERIMENTS = "ENABLED_E
 # to rollback experiments on individual test group targets.
 ENABLED_EXPERIMENTS = [
     # TODO(b/315215669): Remove once we can flash on vim3s.
-    "no-schedule-vim3",
+    # "no-schedule-vim3",
 ] + ORCHESTRATE_EXPERIMENTS
