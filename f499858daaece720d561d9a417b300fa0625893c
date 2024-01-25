@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0879e19b_b036f4d5",
+        "filename": "third_party/golibs/vendor/github.com/google/subcommands/subcommands.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 61364
+      },
+      "writtenOn": "2024-01-25T18:56:25Z",
+      "side": 1,
+      "message": "Uh, I think this is not the right way of adding a third party dependency ? Shouldnt you use a mirror liek https://fuchsia.googlesource.com/third_party/github.com/google/googletest/ and a submodule? We have processes in places (like OSRB check) to create this mirror.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 47
+      },
+      "revId": "f499858daaece720d561d9a417b300fa0625893c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
