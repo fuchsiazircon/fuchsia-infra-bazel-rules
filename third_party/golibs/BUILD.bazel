@@ -1,0 +1,20 @@
+# Copyright 2024 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# TODO(https://fxbug.dev/114144): Look into generating this file with
+# [bazel-gazelle](https://github.com/bazelbuild/bazel-gazelle).
+
+# NOTE: This file is manually maintained on a best-effort basic, the content of
+# this file can go out of sync.
+
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "github.com/google/subcommands",
+    srcs = [
+        "vendor/github.com/google/subcommands/subcommands.go",
+    ],
+    importpath = "github.com/google/subcommands",
+    visibility = ["//visibility:public"],
+)
