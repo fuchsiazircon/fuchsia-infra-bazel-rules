@@ -8,6 +8,7 @@
 load("@fuchsia_infra_workspace//:workspace_info.bzl", "WORKSPACE_OUTPUT_BASE")
 load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaPackageInfo", "FuchsiaRunnableInfo")
 load("//infra/private:utils.bzl", "collect_runfiles", "get_project_execroot", "get_target_execroot")
+load("//infra/tools/orchestrate:flags.bzl", "ENABLED_EXPERIMENTS")
 load(":common.bzl", "BUILDDEF", "generate_FuchsiaTestGroupInfo", "write_test_manifests")
 load(":fuchsia_test_target.bzl", "TestTarget")
 
@@ -100,6 +101,9 @@ def _fuchsia_test_group_impl(ctx):
     test_target = TestTarget(ctx, ctx.attr.test_target)
     _validate_direct_dependencies(test_target, ctx.attr.deps)
 
+    # Account for experiments.
+    experiments = ctx.attr.experiments + ENABLED_EXPERIMENTS
+
     # Generate FuchsiaTestGroupInfo.
     test_group = generate_FuchsiaTestGroupInfo(
         ctx = ctx,
@@ -107,6 +111,7 @@ def _fuchsia_test_group_impl(ctx):
         exec_cpu = sdk.exec_cpu,
         test_target = test_target,
         product_bundle = ctx.attr.product_bundle or None,
+        experiments = experiments,
         runfiles = [
             ctx.attr.deps,
             _runfiles_for_test_target(sdk, test_target),
@@ -132,7 +137,12 @@ def _fuchsia_test_group_impl(ctx):
         test_group,
         DefaultInfo(
             executable = executable,
-            files = depset([test_manifest, test_group.manifest, executable]),
+            files = depset([
+                test_manifest,
+                test_group.orchestrate_manifest,
+                test_group.subrunner_manifest,
+                executable,
+            ]),
             runfiles = executable_runfiles.merge(test_group.runfiles),
         ),
     ]
@@ -230,6 +240,9 @@ fuchsia_test_group_test = rule(
         ),
         "asan_enabled": attr.bool(
             doc = "Determines if the tests in this group should run under ASAN.",
+        ),
+        "experiments": attr.string_list(
+            doc = "Configure experiments to enable for this test group.",
         ),
         "_allowlist_function_transition": attr.label(
             default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
