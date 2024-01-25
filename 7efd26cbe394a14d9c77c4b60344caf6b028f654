@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a7f90c1_ec589dba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-01-25T02:47:38Z",
+      "side": 1,
+      "message": "@chaselatta@google.com Do you think this is the right way of handling the rules_go workspace dependency?",
+      "revId": "7efd26cbe394a14d9c77c4b60344caf6b028f654",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
