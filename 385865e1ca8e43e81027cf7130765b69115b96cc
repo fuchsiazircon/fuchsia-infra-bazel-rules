@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a59f3be_9487eca2",
+        "filename": "infra/tools/run_test_group.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 61364
+      },
+      "writtenOn": "2024-01-25T22:50:51Z",
+      "side": 1,
+      "message": "This method is really long and hard to read, with a lot of context to keep in your head. Can you break it down into smaller, more descriptive methods?\n\nExample: fetch_product_bundle() start_emulator() repository_setup(), etc?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 19
+      },
+      "revId": "385865e1ca8e43e81027cf7130765b69115b96cc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6249787_4e3f4c30",
+        "filename": "infra/tools/run_test_group.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 61364
+      },
+      "writtenOn": "2024-01-25T22:50:51Z",
+      "side": 1,
+      "message": "all caps means constant in python, which isnt the case here since you are changing: go/pystyle#guidelines-derived-from-guidos-recommendations\n\nEXPERIMENTS is more akin to a global variable here. Can you avoid it by passing it around the functions being called?",
+      "range": {
+        "startLine": 265,
+        "startChar": 4,
+        "endLine": 265,
+        "endChar": 15
+      },
+      "revId": "385865e1ca8e43e81027cf7130765b69115b96cc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
