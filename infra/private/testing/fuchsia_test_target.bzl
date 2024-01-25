@@ -31,6 +31,15 @@ _FUCHSIA_CPU_FOR_TEST_TARGET = {
 
 # Instantiates a TestTarget.
 def TestTarget(ctx, test_target):
+    """Creates a new TestTarget struct.
+
+    Args:
+        ctx: A rule ctx, needed to determine fuchsia_cpu for emulators.
+        test_target: A member of FUCHSIA_TEST_TARGET. Valid members are in
+            `VALID_FUCHSIA_TEST_TARGETS`.
+    Returns:
+        A new TestTarget struct.
+    """
     if not test_target in VALID_FUCHSIA_TEST_TARGETS:
         fail("Invalid device type. Valid options: " + ", ".join([
             "FUCHSIA_TEST_TARGET." + TEST_TARGET
@@ -49,10 +58,11 @@ def TestTarget(ctx, test_target):
     device_type = _TEST_TARGET_TO_SWARMING_DEVICE_TYPE.get(test_target, None)
 
     # cpu is None if not applicable, or "unknown" if we aren't able to get `sdk.exec_cpu`.
-    fuchsia_cpu = getattr(_FUCHSIA_CPUS, exec_cpu, exec_cpu) if is_emulator else _FUCHSIA_CPU_FOR_TEST_TARGET.get(device_type, None)
+    fuchsia_cpu = getattr(_FUCHSIA_CPUS, exec_cpu, exec_cpu) if is_emulator else _FUCHSIA_CPU_FOR_TEST_TARGET.get(test_target, "unknown")
     return struct(
         key = key,
         name = name,
+        test_target = test_target,
         is_host = is_host,
         is_fuchsia = is_fuchsia,
         is_emulator = is_emulator,
