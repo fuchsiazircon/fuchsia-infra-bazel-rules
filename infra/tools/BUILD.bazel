@@ -6,6 +6,11 @@ load("@rules_python//python:defs.bzl", "py_binary")
 
 package(default_visibility = ["//visibility:public"])
 
+alias(
+    name = "orchestrate",
+    actual = "//infra/tools/orchestrate/cmd:orchestrate",
+)
+
 py_binary(
     name = "run_tests",
     srcs = ["run_tests.py"],
