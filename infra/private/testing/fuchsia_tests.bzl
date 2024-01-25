@@ -29,7 +29,7 @@ def _coalesce_test_groups(ctx, test_groups):
 
     for group in test_groups:
         # The primary key to combine test groups.
-        dimensions = (group.exec_cpu, group.test_target.key, group.product_bundle)
+        dimensions = tuple([group.exec_cpu, group.test_target.key, group.product_bundle] + group.experiments)
         if dimensions not in tests_by_dimensions:
             tests_by_dimensions[dimensions] = []
         tests_by_dimensions[dimensions].append(group)
@@ -41,6 +41,7 @@ def _coalesce_test_groups(ctx, test_groups):
             exec_cpu = groups[0].exec_cpu,
             test_target = groups[0].test_target,
             product_bundle = groups[0].product_bundle,
+            experiments = groups[0].experiments,
             runfiles = [group.runfiles for group in groups],
             tests = [test for group in groups for test in group.tests],
         )
