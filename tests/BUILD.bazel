@@ -66,6 +66,7 @@ fuchsia_test_group(
 fuchsia_builder_group(
     name = "buildbot",
     build_only = [
+        "//infra/tools:orchestrate",
         "//tests/examples/hello_world_cpp:pkg",
     ],
     cipd_uploads = [
