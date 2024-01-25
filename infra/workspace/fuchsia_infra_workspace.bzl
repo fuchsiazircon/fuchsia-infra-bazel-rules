@@ -4,6 +4,8 @@
 
 """Defines a WORKSPACE rule, which is a prerequisite for using @fuchsia_infra rules."""
 
+load("@bazel_tools//tools/build_defs/repo:utils.bzl", "maybe")
+
 def _fuchsia_infra_workspace_impl(ctx):
     ctx.file("BUILD.bazel", "")
 
@@ -29,4 +31,10 @@ def fuchsia_infra_workspace(**kwargs):
     _fuchsia_infra_workspace(
         name = "fuchsia_infra_workspace",
         **kwargs
+    )
+
+    maybe(
+        repo_rule = native.local_repository,
+        name = "io_bazel_rules_go",
+        path = "third_party/rules_go",
     )
