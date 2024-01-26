@@ -3,7 +3,7 @@
 # found in the LICENSE file.
 
 load(":workspace.bzl", "fuchsia_infra_workspace")
-load("//cipd:defs.bzl", "cipd_repository", "cipd_tool_repository")
+load("//cipd:defs.bzl", "cipd_repository")
 
 fuchsia_infra_workspace()
 
@@ -25,10 +25,6 @@ http_archive(
 load("@bazel_skylib//:workspace.bzl", "bazel_skylib_workspace")
 
 bazel_skylib_workspace()
-
-cipd_tool_repository(
-    name = "cipd_tool",
-)
 
 cipd_repository(
     name = "fuchsia_sdk",

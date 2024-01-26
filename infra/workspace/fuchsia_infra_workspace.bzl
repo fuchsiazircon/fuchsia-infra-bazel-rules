@@ -5,6 +5,7 @@
 """Defines a WORKSPACE rule, which is a prerequisite for using @fuchsia_infra rules."""
 
 load("@bazel_tools//tools/build_defs/repo:utils.bzl", "maybe")
+load("//cipd:defs.bzl", "cipd_repository", "cipd_tool_repository")
 
 def _fuchsia_infra_workspace_impl(ctx):
     ctx.file("BUILD.bazel", "")
@@ -37,4 +38,21 @@ def fuchsia_infra_workspace(**kwargs):
         repo_rule = native.local_repository,
         name = "io_bazel_rules_go",
         path = "third_party/rules_go",
+    )
+
+    maybe(
+        repo_rule = cipd_tool_repository,
+        name = "cipd_tool",
+    )
+
+    maybe(
+        repo_rule = cipd_repository,
+        name = "luci_auth",
+        cipd_bin = "@cipd_tool//:cipd",
+        ensure_file = "//manifests:luci-auth.ensure",
+        build_file_content = """\
+exports_files(
+    glob(["**"]),
+)
+""",
     )

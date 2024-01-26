@@ -29,6 +29,13 @@ BUILDDEF = struct(
             executable = True,
             cfg = "target",
         ),
+        "_luci_auth_tool": attr.label(
+            doc = "A label to the luci-auth tool which is needed for `orchestrate`.",
+            default = "//infra/tools:luci-auth",
+            allow_single_file = True,
+            executable = True,
+            cfg = "target",
+        ),
         "_orchestrate_tool": attr.label(
             doc = "A label to the orchestrate tool, which sets up the test group's testing environment.",
             default = "//infra/tools:orchestrate",
@@ -84,6 +91,7 @@ def generate_FuchsiaTestGroupInfo(*, ctx, exec_cpu, test_target, product_bundle,
             ctx,
             orchestrate_manifest,
             subrunner_manifest,
+            ctx.executable._luci_auth_tool,
             ctx.attr._orchestrate_tool,
             ctx.attr._run_test_group_tool,
             *runfiles
@@ -114,6 +122,11 @@ def write_test_manifests(ctx, *test_groups):
                 for file in group.runfiles.files.to_list()
             ],
             "command": ([
+                ctx.executable._luci_auth_tool.path,
+                "context",
+                "-scopes",
+                "https://www.googleapis.com/auth/cloud-platform%20https://www.googleapis.com/auth/userinfo.email",
+                "--",
                 ctx.executable._orchestrate_tool.path,
                 "run",
                 "-input=" + group.orchestrate_manifest.path,
