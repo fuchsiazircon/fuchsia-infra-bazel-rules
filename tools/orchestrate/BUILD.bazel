@@ -2,10 +2,25 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-package(default_visibility = ["//visibility:public"])
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
 
-# Redirect target label since orchestrate is copied from fuchsia.git.
-alias(
+package(default_visibility = ["//tools/orchestrate:__subpackages__"])
+
+go_library(
     name = "orchestrate",
-    actual = "//infra/tools/orchestrate",
+    srcs = [
+        "config.go",
+    ],
+    importpath = "go.fuchsia.dev/fuchsia/tools/orchestrate",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "orchestrate_test",
+    srcs = [
+        "config_test.go",
+    ],
+    embed = [
+        ":orchestrate",
+    ],
 )
