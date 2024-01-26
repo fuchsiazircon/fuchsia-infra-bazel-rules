@@ -8,7 +8,7 @@ package(default_visibility = ["//visibility:public"])
 
 alias(
     name = "orchestrate",
-    actual = "//infra/tools/orchestrate/cmd:orchestrate",
+    actual = "//tools/orchestrate/cmd:orchestrate",
 )
 
 py_binary(
