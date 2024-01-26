@@ -4,7 +4,7 @@
 
 """Contains feature-flags which allow us to validate experimental changes atomically."""
 
-load("//infra/tools/orchestrate:flags.bzl", ORCHESTRATE_EXPERIMENTS = "ENABLED_EXPERIMENTS")
+load("//tools/orchestrate:flags.bzl", ORCHESTRATE_EXPERIMENTS = "ENABLED_EXPERIMENTS")
 
 # Enabled test group experiments/features.
 #
