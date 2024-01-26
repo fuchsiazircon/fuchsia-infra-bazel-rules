@@ -2,12 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-def _black(ctx, tool = ""):
-    res = ctx.os.exec(["test", "-e", tool], raise_on_failure = False).wait()
-    if res.retcode != 0:
-        fail("Unable to find tool [" + tool + "].\n" +
-             "Please run ./tools/shac to setup all shac check tools.")
-
+def _black(ctx, tool = "black"):
     base_cmd = [ctx.scm.root + "/" + tool, "--quiet"]
 
     py_files = [
