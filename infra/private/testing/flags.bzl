@@ -10,4 +10,4 @@ load("//infra/tools/orchestrate:flags.bzl", ORCHESTRATE_EXPERIMENTS = "ENABLED_E
 #
 # These experiments are configured as "negative experiments" to make it easier
 # to rollback experiments on individual test group targets.
-ENABLED_EXPERIMENTS = ORCHESTRATE_EXPERIMENTS
+ENABLED_EXPERIMENTS = ORCHESTRATE_EXPERIMENTS + ["-no-schedule-hardware"]
