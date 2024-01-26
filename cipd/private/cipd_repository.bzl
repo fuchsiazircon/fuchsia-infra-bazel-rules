@@ -105,7 +105,6 @@ def _check_for_overrides(ctx):
                     "cas_instance": _DEFAULT_CAS_INSTANCE,
                     "cas_digest": overrides[name],
                 }
-                return None
     elif type(overrides) == "list":
         for override in overrides:
             if ensure_file_contains_bucket(ctx, ctx.attr.ensure_file, override["name"]):
