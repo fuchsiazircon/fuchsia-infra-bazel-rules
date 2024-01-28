@@ -46,6 +46,6 @@ def _coalesce_test_groups(ctx, test_groups):
             tests = [test for group in groups for test in group.tests],
         )
         for groups in tests_by_dimensions.values()
-        if not ("no-schedule-hardware" in groups[0].experiments and groups[0].test_target.is_hardware)
+        if "schedule" in groups[0].experiments
     ]
     return coalesed_test_groups, [group.runfiles for group in coalesed_test_groups]

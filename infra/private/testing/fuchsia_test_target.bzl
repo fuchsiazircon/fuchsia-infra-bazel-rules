@@ -57,6 +57,15 @@ def TestTarget(ctx, test_target):
     is_hardware = is_fuchsia and not is_emulator
     device_type = _TEST_TARGET_TO_SWARMING_DEVICE_TYPE.get(test_target, None)
 
+    applicable_experiment_suffixes = [None]
+    if is_fuchsia:
+        applicable_experiment_suffixes.append("FUCHSIA")
+    if is_emulator:
+        applicable_experiment_suffixes.append("EMU")
+    if is_hardware:
+        applicable_experiment_suffixes.append("HW")
+    applicable_experiment_suffixes.append(test_target)
+
     # cpu is None if not applicable, or "unknown" if we aren't able to get `sdk.exec_cpu`.
     fuchsia_cpu = getattr(_FUCHSIA_CPUS, exec_cpu, exec_cpu) if is_emulator else _FUCHSIA_CPU_FOR_TEST_TARGET.get(test_target, "unknown")
     return struct(
@@ -69,4 +78,5 @@ def TestTarget(ctx, test_target):
         is_hardware = is_hardware,
         device_type = device_type,
         fuchsia_cpu = fuchsia_cpu,
+        applicable_experiment_suffixes = applicable_experiment_suffixes,
     )
