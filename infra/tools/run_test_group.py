@@ -239,12 +239,12 @@ def run_test_group(
         # Download the product bundle and launch the emulator.
         if product_bundle:
             if (
-                "subrunner-emulator-provisioning" in EXPERIMENTS
+                "subrunner-provisioning" in EXPERIMENTS
                 or "subrunner-repository-setup" in EXPERIMENTS
             ):
                 local_pb_path = fetch_product_bundle(ffx, product_bundle)
 
-            if is_emu and "subrunner-emulator-provisioning" in EXPERIMENTS:
+            if is_emu and "subrunner-provisioning" in EXPERIMENTS:
                 ffx_target = start_emulator(ffx, product_bundle, local_pb_path)
                 test_args.extend(["--target", ffx_target])
             elif is_hardware:
