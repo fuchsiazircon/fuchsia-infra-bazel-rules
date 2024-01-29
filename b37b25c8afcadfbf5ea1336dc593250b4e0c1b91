@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7393a56c_2514513c",
+        "filename": "infra/workspace/fuchsia_infra_workspace.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-01-29T18:04:37Z",
+      "side": 1,
+      "message": "Can you document this?",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 31,
+        "endChar": 43
+      },
+      "revId": "b37b25c8afcadfbf5ea1336dc593250b4e0c1b91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
