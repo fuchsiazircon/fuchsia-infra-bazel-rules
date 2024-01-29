@@ -4,8 +4,8 @@
 
 load(
     "//infra/workspace:deps.bzl",
-    _fuchsia_infra_go_deps = "fuchsia_infra_go_deps",
+    _fuchsia_infra_deps = "fuchsia_infra_deps",
 )
 
 # This rule should only be called after fuchsia_infra_workspace.
-fuchsia_infra_go_deps = _fuchsia_infra_go_deps
+fuchsia_infra_deps = _fuchsia_infra_deps
