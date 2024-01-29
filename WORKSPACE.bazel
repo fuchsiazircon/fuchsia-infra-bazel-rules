@@ -5,7 +5,7 @@
 load(":workspace.bzl", "fuchsia_infra_workspace")
 load("//cipd:defs.bzl", "cipd_repository")
 
-fuchsia_infra_workspace()
+fuchsia_infra_workspace(infra_repo_root = ".")
 
 load(":deps.bzl", "fuchsia_infra_go_deps")
 

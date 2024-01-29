@@ -28,7 +28,7 @@ This is required to use the build rules in @fuchsia_infra.
     implementation = _fuchsia_infra_workspace_impl,
 )
 
-def fuchsia_infra_workspace(**kwargs):
+def fuchsia_infra_workspace(infra_repo_root = "third_party/fuchsia-infra-bazel-rules", **kwargs):
     _fuchsia_infra_workspace(
         name = "fuchsia_infra_workspace",
         **kwargs
@@ -37,7 +37,7 @@ def fuchsia_infra_workspace(**kwargs):
     maybe(
         repo_rule = native.local_repository,
         name = "io_bazel_rules_go",
-        path = "third_party/rules_go",
+        path = "%s/third_party/rules_go" % infra_repo_root,
     )
 
     maybe(
