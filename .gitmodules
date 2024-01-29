@@ -8,3 +8,12 @@
 [submodule "third_party/golibs/vendor/github.com/google/subcommands"]
 	path = third_party/golibs/vendor/github.com/google/subcommands
 	url = https://fuchsia.googlesource.com/third_party/google/subcommands
+[submodule "third_party/rules_proto"]
+	path = third_party/rules_proto
+	url = https://fuchsia.googlesource.com/third_party/github.com/bazelbuild/rules_proto
+[submodule "third_party/protobuf"]
+	path = third_party/protobuf
+	url = https://fuchsia.googlesource.com/third_party/protobuf
+[submodule "third_party/rules_cc"]
+	path = third_party/rules_cc
+	url = https://fuchsia.googlesource.com/third_party/github.com/bazelbuild/rules_cc

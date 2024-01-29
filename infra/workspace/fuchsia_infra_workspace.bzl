@@ -36,8 +36,26 @@ def fuchsia_infra_workspace(infra_repo_root = "third_party/fuchsia-infra-bazel-r
 
     maybe(
         repo_rule = native.local_repository,
+        name = "com_google_protobuf",
+        path = "%s/third_party/protobuf" % infra_repo_root,
+    )
+
+    maybe(
+        repo_rule = native.local_repository,
         name = "io_bazel_rules_go",
         path = "%s/third_party/rules_go" % infra_repo_root,
+    )
+
+    maybe(
+        repo_rule = native.local_repository,
+        name = "rules_cc",
+        path = "%s/third_party/rules_cc" % infra_repo_root,
+    )
+
+    maybe(
+        repo_rule = native.local_repository,
+        name = "rules_proto",
+        path = "%s/third_party/rules_proto" % infra_repo_root,
     )
 
     maybe(
