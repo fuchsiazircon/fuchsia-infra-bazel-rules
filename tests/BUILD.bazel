@@ -2,6 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+# TODO(b/322751398): Add WORKSPACE.bazel to this directory.
+
 load(
     "@fuchsia_infra//infra:infra.bzl",
     "FUCHSIA_TEST_TARGET",
