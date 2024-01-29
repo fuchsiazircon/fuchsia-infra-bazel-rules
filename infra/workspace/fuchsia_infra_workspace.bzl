@@ -41,6 +41,18 @@ def fuchsia_infra_workspace(infra_repo_root = "third_party/fuchsia-infra-bazel-r
     )
 
     maybe(
+        repo_rule = native.local_repository,
+        name = "rules_proto",
+        path = "%s/third_party/rules_proto" % infra_repo_root,
+    )
+
+    maybe(
+        repo_rule = native.local_repository,
+        name = "com_google_protobuf",
+        path = "%s/third_party/protobuf" % infra_repo_root,
+    )
+
+    maybe(
         repo_rule = cipd_tool_repository,
         name = "cipd_tool",
     )
