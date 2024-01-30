@@ -137,8 +137,8 @@ def write_test_manifests(ctx, *test_groups):
         # Generate orchestrate manifest.
         orchestrate_intermediate_manifest = ctx.actions.declare_file("intermediate_" + group.orchestrate_manifest.basename)
         ctx.actions.write(orchestrate_intermediate_manifest, json.encode_indent(filter({
+            "experiments": group.experiments,
             "hardware": {
-                "experiments": group.experiments,
                 "ffx_path": sdk.ffx.path,
                 "build_ids": [],
                 "package_archives": [],
@@ -148,7 +148,6 @@ def write_test_manifests(ctx, *test_groups):
                 },
             } if group.test_target.is_hardware else None,
             "emulator": {
-                "experiments": group.experiments,
                 "ffx_path": sdk.ffx.path,
                 "build_ids": [],
                 "package_archives": [],
@@ -156,7 +155,6 @@ def write_test_manifests(ctx, *test_groups):
                 "cipd": {},
             } if group.test_target.is_emulator else None,
             "host": {
-                "experiments": group.experiments,
                 "cipd": {},
             } if group.test_target.is_host else None,
         })))
