@@ -22,6 +22,30 @@
       },
       "revId": "b37b25c8afcadfbf5ea1336dc593250b4e0c1b91",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90e5e0a7_dd8775a6",
+        "filename": "infra/workspace/fuchsia_infra_workspace.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-01-31T00:34:29Z",
+      "side": 1,
+      "message": "Whoops, I think autosubmit already added CQ+2. I\u0027ll take care of that in a follow-up cl.",
+      "parentUuid": "7393a56c_2514513c",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 31,
+        "endChar": 43
+      },
+      "revId": "b37b25c8afcadfbf5ea1336dc593250b4e0c1b91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ],
   "submitRequirementResults": [
