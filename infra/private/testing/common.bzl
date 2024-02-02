@@ -37,12 +37,13 @@ BUILDDEF = struct(
             executable = True,
             cfg = "target",
         ),
-        #"_orchestrate_tool": attr.label(
-        #    doc = "A label to the orchestrate tool, which sets up the test group's testing environment.",
-        #    default = "//infra/tools:orchestrate",
-        #    executable = True,
-        #    cfg = "target",
-        #),
+        "_orchestrate_tool": attr.label(
+            doc = "A label to the orchestrate tool, which sets up the test group's testing environment.",
+            default = "//infra/tools:orchestrate",
+            allow_single_file = True,
+            executable = True,
+            cfg = "target",
+        ),
         "_run_test_group_tool": attr.label(
             doc = "The command used to run a test group for infra and local test orchestration.",
             default = "//infra/tools:run_test_group",
@@ -82,7 +83,7 @@ def generate_FuchsiaTestGroupInfo(*, ctx, exec_cpu, test_target, product_bundle,
             orchestrate_manifest,
             subrunner_manifest,
             ctx.executable._luci_auth_tool,
-            #ctx.attr._orchestrate_tool,
+            ctx.executable._orchestrate_tool,
             ctx.attr._run_test_group_tool,
             *runfiles
         ),

@@ -28,16 +28,10 @@ This is required to use the build rules in @fuchsia_infra.
     implementation = _fuchsia_infra_workspace_impl,
 )
 
-def fuchsia_infra_workspace(infra_repo_root = "third_party/fuchsia-infra-bazel-rules", **kwargs):
+def fuchsia_infra_workspace(**kwargs):
     _fuchsia_infra_workspace(
         name = "fuchsia_infra_workspace",
         **kwargs
-    )
-
-    maybe(
-        repo_rule = native.local_repository,
-        name = "io_bazel_rules_go",
-        path = "%s/third_party/rules_go" % infra_repo_root,
     )
 
     maybe(
@@ -50,6 +44,18 @@ def fuchsia_infra_workspace(infra_repo_root = "third_party/fuchsia-infra-bazel-r
         name = "luci_auth",
         cipd_bin = "@cipd_tool//:cipd",
         ensure_file = "@fuchsia_infra//manifests:luci-auth.ensure",
+        build_file_content = """\
+exports_files(
+    glob(["**"]),
+)
+""",
+    )
+
+    maybe(
+        repo_rule = cipd_repository,
+        name = "orchestrate",
+        cipd_bin = "@cipd_tool//:cipd",
+        ensure_file = "@fuchsia_infra//manifests:orchestrate.ensure",
         build_file_content = """\
 exports_files(
     glob(["**"]),
