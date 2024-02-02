@@ -13,7 +13,7 @@ alias(
 
 alias(
     name = "orchestrate",
-    actual = "//tools/orchestrate/cmd:orchestrate",
+    actual = "@orchestrate//:orchestrate",
 )
 
 py_binary(
