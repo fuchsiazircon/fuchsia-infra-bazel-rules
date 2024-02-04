@@ -6,19 +6,10 @@
 import argparse
 import json
 import os
-import shutil
 import subprocess
-import tempfile
 import urllib.request
-import uuid
 from pathlib import Path
 from sys import stderr
-
-# To be populated by the input test manifest.
-EXPERIMENTS = []
-
-# A temporary directory to work in.
-TEMPDIR = Path(tempfile.mkdtemp())
 
 # This environment variable will be set when running in infra. Its value will be
 # a path to a file that contains information such as the local address of a
@@ -44,120 +35,6 @@ def parse_args():
     return parser.parse_args()
 
 
-def xdg_env_vars():
-    return [
-        "HOME",
-        "XDG_CACHE_HOME",
-        "XDG_CONFIG_HOME",
-        "XDG_DATA_HOME",
-        "XDG_HOME",
-        "XDG_STATE_HOME",
-    ]
-
-
-def update_xdg_env_vars():
-    for env in xdg_env_vars():
-        os.environ[env] = str(TEMPDIR)
-
-
-def random_emulator_name():
-    # Launching the emulator might fail if this string is too long.
-    return str(uuid.uuid4()).replace("-", "")[:16]
-
-
-def get_sdk_version(ffx):
-    return subprocess.check_output([ffx, "sdk", "version"]).decode("utf-8").strip()
-
-
-def fetch_product_bundle(ffx, product_bundle):
-    # Fetch product bundle.
-    sdk_version = get_sdk_version(ffx)
-    product_url = (
-        subprocess.check_output(
-            [
-                ffx,
-                "product",
-                "lookup",
-                product_bundle,
-                sdk_version,
-                "--base-url",
-                f"gs://fuchsia/development/{sdk_version}",
-            ],
-        )
-        .decode("utf-8")
-        .strip()
-    )
-    local_pb_path = TEMPDIR.resolve() / "local_pb"
-    log(f"Fetching {product_url} into {local_pb_path}...")
-    subprocess.check_call(
-        [
-            ffx,
-            "product",
-            "download",
-            product_url,
-            local_pb_path,
-        ],
-    )
-    return local_pb_path
-
-
-def start_emulator(ffx, product_bundle, local_pb_path):
-    subprocess.check_call([ffx, "config", "set", "emu.start.timeout", "300"])
-    ffx_target = random_emulator_name()
-    log(f"Launching emulator {ffx_target} with {product_bundle}...")
-    subprocess.check_call(
-        [
-            ffx,
-            "emu",
-            "start",
-            "--name",
-            ffx_target,
-            "--net",
-            "user",
-            "--headless",
-            local_pb_path,
-        ],
-    )
-    return ffx_target
-
-
-def setup_repository(ffx, local_pb_path):
-    subprocess.check_call(
-        # Choose a random available port instead of using the default, since
-        # the default port might already be in use by another ffx repository
-        # instance.
-        [ffx, "config", "set", "repository.server.listen", "[::]:0"]
-    )
-
-    # Start the ffx repository server.
-    log("Starting ffx repository server...")
-    subprocess.check_call([ffx, "repository", "server", "start"])
-
-    # FIXME(b/316595090): For some reason ffx is unable to register any
-    # more repositories after all repositories are removed (in infra
-    # context)... So keep this around for now.
-    subprocess.check_call(
-        [
-            ffx,
-            "--config",
-            "ffx-repo-add=true",
-            "repository",
-            "add",
-            local_pb_path,
-        ],
-    )
-    subprocess.check_call(
-        [
-            ffx,
-            "target",
-            "repository",
-            "register",
-            "-r",
-            "devhost.fuchsia.com",
-        ],
-    )
-
-
 def dump_logs(ffx):
     # Dump target log files.
     log(f"Dumping ffx target logs:")
@@ -172,32 +49,14 @@ def dump_logs(ffx):
             print(log_file.read_text())
 
 
-def teardown_emulator(ffx):
-    subprocess.run([ffx, "emu", "stop", "--all"])
-
-
-def teardown_repository(ffx):
-    subprocess.run([ffx, "repository", "server", "stop"])
-    subprocess.run([ffx, "daemon", "stop"])
-
-
 def run_test_group(
     tests,
     *,
-    test_target,
     execroot=Path(os.getcwd()),
     ffx=None,
-    product_bundle=None,
     EXPERIMENTS=[],
 ):
     log(f"Enabled experiments: {EXPERIMENTS}")
-
-    if "subrunner-isolation-setup" in EXPERIMENTS:
-        log(f"Enabling ffx isolation: {TEMPDIR}")
-        os.environ["FFX_ISOLATE_DIR"] = str(TEMPDIR)
-
-    if "subrunner-xdg-setup" in EXPERIMENTS:
-        update_xdg_env_vars()
 
     if luci_context_path := os.environ.get(LUCI_CONTEXT_ENV_VAR):
         with open(luci_context_path) as f:
@@ -222,13 +81,7 @@ def run_test_group(
         def upload(_):
             pass
 
-    # TODO: disable ffx analytics
     ffx = ffx and execroot / ffx
-    is_host = test_target == "host"
-    is_emu = "emu" in test_target
-    is_hardware = not is_host and not is_emu
-    ffx_target = None
-    test_args = []
 
     failed_tests = []
 
@@ -236,23 +89,9 @@ def run_test_group(
         # Change working directory to the test group's execroot.
         os.chdir(execroot)
 
-        # Download the product bundle and launch the emulator.
-        if product_bundle:
-            if (
-                "subrunner-provisioning" in EXPERIMENTS
-                or "subrunner-repository-setup" in EXPERIMENTS
-            ):
-                local_pb_path = fetch_product_bundle(ffx, product_bundle)
-
-            if is_emu and "subrunner-provisioning" in EXPERIMENTS:
-                ffx_target = start_emulator(ffx, product_bundle, local_pb_path)
-                test_args.extend(["--target", ffx_target])
-            elif is_hardware:
-                # Assume that a hardware device is already provisioned and set as the default target.
-                subprocess.check_call([ffx, "target", "wait", "-t", "60"])
-
-            if "subrunner-repository-setup" in EXPERIMENTS:
-                setup_repository(ffx, local_pb_path)
+        # Check that a device has already been provisioned and set as the default target.
+        if ffx:
+            subprocess.check_call([ffx, "target", "wait", "-t", "60"])
 
         for test in tests:
             log("Testing %s..." % test["name"])
@@ -261,7 +100,7 @@ def run_test_group(
             os.chdir(execroot / test["execroot"])
 
             # Run the test.
-            proc = subprocess.run([test["executable"], *test_args])
+            proc = subprocess.run(test["executable"])
             status = "PASS"
             if proc.returncode:
                 status = "FAIL"
@@ -277,14 +116,8 @@ def run_test_group(
                 }
             )
     finally:
-        if not is_host:
+        if ffx:
             dump_logs(ffx)
-
-            if is_emu and "subrunner-repository-setup" in EXPERIMENTS:
-                teardown_emulator(ffx)
-
-            if "subrunner-repository-setup" in EXPERIMENTS:
-                teardown_repository(ffx)
 
     if failed_tests:
         raise Exception("%d test(s) failed" % len(failed_tests))
@@ -295,18 +128,12 @@ def main():
     args = parse_args()
 
     # Run the test group.
-    log(f"Working temporary directory: {TEMPDIR}")
     manifest = json.loads(Path(args.manifest).read_text())
     run_test_group(
         manifest["tests"],
         EXPERIMENTS=manifest["experiments"],
-        test_target=manifest["test_target"],
         ffx=manifest.get("ffx", None),
-        product_bundle=manifest.get("product_bundle", None),
     )
-    # Only clean up in case of success; if something failed, it might be useful
-    # to inspect the logs left around by ffx.
-    shutil.rmtree(TEMPDIR)
 
 
 if __name__ == "__main__":
