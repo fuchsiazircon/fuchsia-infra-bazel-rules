@@ -16,26 +16,9 @@ DEFAULT_EXPERIMENTS = [
 # TODO(b/315215669): Once all of these experiments are removed/disabled,
 # orchestrate will be fully integrated.
 ENABLED_EXPERIMENTS = DEFAULT_EXPERIMENTS + [
-    # Don't use orchestrate for host test groups.
-    "no-orchestrate-HOST",
-
-    # Don't use orchestrate for emulator test groups.
-    "no-orchestrate-EMU",
-
-    # Controls whether the subrunner is involved with emulator provisioning.
-    "subrunner-provisioning-EMU",
-
     # Controls whether several XDG-related environment variables are set by the
     # subrunner.
     "subrunner-xdg-setup-EMU",
-
-    # Controls whether the subrunner sets the FFX_ISOLATE_DIR environment
-    # variable.
-    "subrunner-isolation-setup-EMU",
-
-    # Controls whether the subrunner intializes an ffx repository before running
-    # tests.
-    "subrunner-repository-setup-EMU",
 
     # Controls whether the subrunner dumps ffx logs to stdout.
     "subrunner-ffx-logging",
