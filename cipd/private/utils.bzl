@@ -27,22 +27,28 @@ def workspace_path(repo_ctx, local_path):
 def ensure_file_contains_bucket(ctx, ensure_file, bucket_name):
     """Checks to see if an ensure file references a cipd bucket
 
-    This method will read the ensure file and file the resolved versions file.
-    This file will then be checked to see if it contains the bucket name.
+    This method will read the ensure file to get the path to the resolved
+    versions file.
+    The resolved versions file will then be checked for matches against the
+    specified `bucket_name`.
 
     This method will fail if there is no $ResolvedVersions entry in the ensure
     file or if any files cannot be found.
 
-    This check does an exact string check and thus should not contain any
-    ${platform}, ${os} or ${arch} entries.
+    Any $-bracketed full path part in `bucket_name` will be syntactically
+    matched against an arbitrary full path part in the resolve file. Examples:
+     - fuchsia/tools/orchestrate/${foo-bar-baz} *will* match against
+       fuchsia/tools/orchestrate/linux-amd64
+     - fuchsia/sdk/core/fuchsia-bazel-rules/${platform/os} *is invalid*
+     - fuchsia/sdk/core/fuchsia-bazel-rules/os-${platform} *is invalid*
 
     Args:
         ctx: A repository_ctx instance.
         ensure_file: The path to the ensure file.
-        bucket_name: The bucket to check for.
+        bucket_name: The CIPD bucket to check for.
 
     Returns:
-        True if the bucket is referenced by the ensure file.
+        True if the bucket is referenced by the associated resolve file.
     """
     contents = ctx.read(ctx.path(ensure_file)).splitlines()
     resolved_file = None
@@ -68,9 +74,22 @@ def ensure_file_contains_bucket(ctx, ensure_file, bucket_name):
         # it is relative to the ensure file
         resolved_path = ctx.path(ensure_file).dirname.get_child(resolved_file)
 
+    def _match_path(path_pattern, path):
+        pattern_parts = path_pattern.split("/")
+        path_parts = path.split("/")
+        if len(pattern_parts) != len(path_parts):
+            return False
+        for pattern_part, path_part in zip(pattern_parts, path_parts):
+            if pattern_part.startswith("${") and pattern_part.endswith("}"):
+                continue
+            if pattern_part == path_part:
+                continue
+            return False
+        return True
+
     for line in ctx.read(resolved_path).splitlines():
         # do an exact match of the bucket with whitespace removed
-        if line.strip() == bucket_name:
+        if _match_path(bucket_name, line.strip()):
             return True
 
     # no match found
