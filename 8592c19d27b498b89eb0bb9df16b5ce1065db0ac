@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f5eb392_1b006d4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-02-04T15:12:21Z",
+      "side": 1,
+      "message": "Note: This also fixes the `sdk-bazel-linux-intel_wifi_driver` e2e builder, which produces false-negatives since it fails to actually override the bazel sdk because it also uses a `${platform}` bucket path part (example: http://fxrev.dev/985525).",
+      "revId": "8592c19d27b498b89eb0bb9df16b5ce1065db0ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
