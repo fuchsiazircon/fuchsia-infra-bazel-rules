@@ -29,7 +29,7 @@ def _fuchsia_builder_group_impl(ctx):
 
     manifest = ctx.actions.declare_file(ctx.label.name + "builder_manifest.json")
     ctx.actions.write(manifest, json.encode({
-        "test_manifests": [test_groups.manifest.path],
+        "testing_manifest": test_groups.manifest.path,
         "cipd_manifests": cipd_manifests,
     }))
 
