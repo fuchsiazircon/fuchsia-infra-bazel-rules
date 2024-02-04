@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07dde229_773b565d",
+        "filename": "package_overrides.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-02-04T16:15:28Z",
+      "side": 1,
+      "message": "For testing out https://fxrev.dev/985812 in CQ. I\u0027ll take this out before landing.",
+      "range": {
+        "startLine": 2,
+        "startChar": 44,
+        "endLine": 2,
+        "endChar": 108
+      },
+      "revId": "a23f0ac399dfaf5d228cf1770d855af5883445f5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
