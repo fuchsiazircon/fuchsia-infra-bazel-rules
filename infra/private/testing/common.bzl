@@ -176,8 +176,6 @@ def write_test_manifests(ctx, *test_groups):
         # Generate subrunner manifest.
         ctx.actions.write(group.subrunner_manifest, json.encode_indent(filter({
             "ffx": group.product_bundle and sdk.ffx.path,
-            "product_bundle": group.product_bundle,
-            "test_target": group.test_target.name,
             "experiments": group.experiments,
             "tests": [{
                 "name": test.name,
