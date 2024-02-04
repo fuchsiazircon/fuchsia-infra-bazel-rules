@@ -27,8 +27,10 @@ def workspace_path(repo_ctx, local_path):
 def ensure_file_contains_bucket(ctx, ensure_file, bucket_name):
     """Checks to see if an ensure file references a cipd bucket
 
-    This method will read the ensure file and file the resolved versions file.
-    This file will then be checked to see if it contains the bucket name.
+    This method will read the ensure file to get the path to the resolved
+    versions file.
+    The resolved versions file will then be checked for matches against the
+    specified `bucket_name`.
 
     This method will fail if there is no $ResolvedVersions entry in the ensure
     file or if any files cannot be found.
@@ -39,10 +41,10 @@ def ensure_file_contains_bucket(ctx, ensure_file, bucket_name):
     Args:
         ctx: A repository_ctx instance.
         ensure_file: The path to the ensure file.
-        bucket_name: The bucket to check for.
+        bucket_name: The CIPD bucket to check for.
 
     Returns:
-        True if the bucket is referenced by the ensure file.
+        True if the bucket is referenced by the associated resolve file.
     """
     contents = ctx.read(ctx.path(ensure_file)).splitlines()
     resolved_file = None
