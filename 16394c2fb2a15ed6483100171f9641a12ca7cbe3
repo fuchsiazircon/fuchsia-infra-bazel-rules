@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b27b002_b697992a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-02-05T03:37:11Z",
+      "side": 1,
+      "message": "Since product bundle resolving happens in one other place currently (`run_test_group.py`), we need https://fxrev.dev/985832 to land, switching emulator test group PB resolving onto this code path before e2e tests can fully work.",
+      "revId": "16394c2fb2a15ed6483100171f9641a12ca7cbe3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
