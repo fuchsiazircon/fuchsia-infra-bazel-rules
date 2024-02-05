@@ -22,6 +22,30 @@
       },
       "revId": "480833209122f2263b354d72c46dd88b822bcf89",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57bc5c76_90fb8bcf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-02-05T23:45:04Z",
+      "side": 1,
+      "message": "That sgtm. Is this something you\u0027d be able to take a look into?",
+      "parentUuid": "90e49683_130139ae",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 55
+      },
+      "revId": "480833209122f2263b354d72c46dd88b822bcf89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
