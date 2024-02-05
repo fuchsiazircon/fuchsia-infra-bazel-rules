@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e49683_130139ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 33992
+      },
+      "writtenOn": "2024-02-05T20:23:58Z",
+      "side": 1,
+      "message": "I wonder if modifying the recipes might actually be the better thing to do since the tool is built for a specific arch (x64 currently), but if we ever wanted to run on arm64 emulators then we\u0027d have to provide both x64 and arm64 versions of the binary.. so perhaps it makes sense that the build recipe would propagate what platform the package was built for back up to the sdk recipe and the sdk recipe can just add entries for each platform in the package_overrides? WDYT?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 55
+      },
+      "revId": "480833209122f2263b354d72c46dd88b822bcf89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
