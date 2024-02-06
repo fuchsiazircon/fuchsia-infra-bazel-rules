@@ -70,6 +70,30 @@
       },
       "revId": "480833209122f2263b354d72c46dd88b822bcf89",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "286e700a_b73b2e04",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 33992
+      },
+      "writtenOn": "2024-02-06T21:45:16Z",
+      "side": 1,
+      "message": "Right, I can look into the other solution for the long-term.",
+      "parentUuid": "e9ee8c3e_9ef5f912",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 55
+      },
+      "revId": "480833209122f2263b354d72c46dd88b822bcf89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
