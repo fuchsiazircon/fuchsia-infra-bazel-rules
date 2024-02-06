@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1d9fe9e_aea2c314",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-02-06T21:18:51Z",
+      "side": 1,
+      "message": "I am ok with landing this as a short term solution but I think we need to come up with a solution that allows us to use the companion images that are built as part of the LSC process. cc: Jiaming Li",
+      "revId": "7419a5e83c91b0c0c0bc4fe4cc3a2b9e459fe1fd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
