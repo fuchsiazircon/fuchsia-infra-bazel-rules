@@ -22,6 +22,30 @@
       },
       "revId": "a23f0ac399dfaf5d228cf1770d855af5883445f5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c8a74e_23e6ef5c",
+        "filename": "package_overrides.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-02-06T15:29:18Z",
+      "side": 1,
+      "message": "(resolve, since that cl landed).",
+      "parentUuid": "07dde229_773b565d",
+      "range": {
+        "startLine": 2,
+        "startChar": 44,
+        "endLine": 2,
+        "endChar": 108
+      },
+      "revId": "a23f0ac399dfaf5d228cf1770d855af5883445f5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
