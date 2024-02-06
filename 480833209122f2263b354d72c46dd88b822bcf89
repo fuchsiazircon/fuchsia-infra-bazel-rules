@@ -46,6 +46,30 @@
       },
       "revId": "480833209122f2263b354d72c46dd88b822bcf89",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9ee8c3e_9ef5f912",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-02-06T00:38:55Z",
+      "side": 1,
+      "message": "I guess for now though, we probably wouldn\u0027t need to provide both? unless the build bot and swarming bot run on separate host architectures, but that\u0027s not something we support at the moment.",
+      "parentUuid": "57bc5c76_90fb8bcf",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 55
+      },
+      "revId": "480833209122f2263b354d72c46dd88b822bcf89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
