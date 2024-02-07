@@ -30,17 +30,23 @@ FuchsiaBuilderGroupInfo = provider(
     },
 )
 
+FuchsiaTestEnvironmentInfo = provider(
+    doc = "A provider which serves as the primary key for determining which tests need to run in the same execution environment.",
+    fields = {
+        "exec_cpu": "The exec platform cpu to run tests (similar to host).",
+        "test_target": "The TestTarget for the test group.",
+        "product_bundle": "The target fuchsia device's product bundle.",
+        "experiments": "A list of experiments to enable for this test group.",
+    },
+)
+
 FuchsiaTestGroupInfo = provider(
     doc = "A provider which provides information needed to set up a test group's environment and test details.",
     fields = {
         "name": "A unique name to uniquely identify this test group.",
-        "exec_cpu": "The exec platform cpu to run tests (similar to host).",
-        "fuchsia_cpu": "The fuchsia device cpu to run tests (i.e. target cpu).",
-        "product_bundle": "The target fuchsia device's product bundle.",
+        "environment": "A FuchsiaTestEnvironmentInfo instance.",
         "runfiles": "The total runfiles required by this test group.",
-        "test_target": "The TestTarget for the test group.",
         "tests": "A list of test properties, including execution details and cpu.",
-        "experiments": "A list of experiments to enable for this test group.",
         "orchestrate_manifest": "The orchestration manifest file associated with this test group.",
         "subrunner_manifest": "The orchestration subrunner manifest file associated with this test group.",
     },
