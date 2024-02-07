@@ -50,6 +50,16 @@ fuchsia_host_test_group(
     deps = host_tests,
 )
 
+# Tests `orchestrate` against false-negatives: Validate that a test failure is
+# correctly propagated up from the subrunner, through orchestrate and reported
+# correctly to the builder (currently via exit code, but will be summary.json
+# in the future).
+fuchsia_host_test_group(
+    name = "tests_failing_host",
+    experiments_INTERNAL_USE_ONLY = ["expect-test-failures"],
+    deps = ["//tests/examples/hello_world_cpp:hello_failing_test"],
+)
+
 fuchsia_test_group(
     name = "tests_qemu",
     product_bundle = "core.x64",
@@ -86,6 +96,7 @@ fuchsia_builder_group(
     ],
     test_groups = [
         ":tests_host",
+        ":tests_failing_host",
         ":tests_qemu",
         ":tests_qemu_asan",
         ":tests_vim3",

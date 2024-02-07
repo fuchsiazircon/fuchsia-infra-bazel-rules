@@ -5,11 +5,12 @@
 """Defines the base fuchsia_test_group builddef."""
 
 #TODO: Make this not private
-load("@fuchsia_infra_workspace//:workspace_info.bzl", "WORKSPACE_OUTPUT_BASE")
 load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaPackageInfo", "FuchsiaRunnableInfo")
+load("@fuchsia_infra_workspace//:workspace_info.bzl", "WORKSPACE_OUTPUT_BASE")
+load("//infra/private:providers.bzl", "FuchsiaTestEnvironmentInfo")
 load("//infra/private:utils.bzl", "collect_runfiles", "get_project_execroot", "get_target_execroot")
-load(":flags.bzl", "ENABLED_EXPERIMENTS")
 load(":common.bzl", "BUILDDEF", "generate_FuchsiaTestGroupInfo", "write_test_manifests")
+load(":flags.bzl", "ENABLED_EXPERIMENTS", "get_effective_experiments")
 load(":fuchsia_test_target.bzl", "TestTarget")
 
 def fuchsia_test_group(
@@ -102,16 +103,21 @@ def _fuchsia_test_group_impl(ctx):
     _validate_direct_dependencies(test_target, ctx.attr.deps)
 
     # Account for experiments.
-    experiments = ctx.attr.experiments + ENABLED_EXPERIMENTS
+    experiments = get_effective_experiments(
+        test_target,
+        ENABLED_EXPERIMENTS + ctx.attr.experiments_INTERNAL_USE_ONLY,
+    )
 
     # Generate FuchsiaTestGroupInfo.
     test_group = generate_FuchsiaTestGroupInfo(
         ctx = ctx,
         name = str(ctx.label),
-        exec_cpu = sdk.exec_cpu,
-        test_target = test_target,
-        product_bundle = ctx.attr.product_bundle or None,
-        experiments = experiments,
+        environment = FuchsiaTestEnvironmentInfo(
+            exec_cpu = sdk.exec_cpu,
+            test_target = test_target,
+            product_bundle = ctx.attr.product_bundle or None,
+            experiments = experiments,
+        ),
         runfiles = [
             ctx.attr.deps,
             _runfiles_for_test_target(sdk, test_target),
@@ -241,8 +247,8 @@ fuchsia_test_group_test = rule(
         "asan_enabled": attr.bool(
             doc = "Determines if the tests in this group should run under ASAN.",
         ),
-        "experiments": attr.string_list(
-            doc = "Configure experiments to enable for this test group.",
+        "experiments_INTERNAL_USE_ONLY": attr.string_list(
+            doc = "Configure experiments to enable for this test group. Unsupported, for internal use only.",
         ),
         "_allowlist_function_transition": attr.label(
             default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
