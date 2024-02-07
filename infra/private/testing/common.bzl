@@ -35,6 +35,12 @@ BUILDDEF = struct(
             default = "//manifests:bazel_sdk.resolved",
             allow_single_file = True,
         ),
+        "_negate": attr.label(
+            doc = "A tool that negates the test result of orchestrate, used internally to catch false-negatives.",
+            default = "//infra/tools:negate",
+            executable = True,
+            cfg = "target",
+        ),
         "_luci_auth_tool": attr.label(
             doc = "A label to the luci-auth tool which is needed for `orchestrate`.",
             default = "//infra/tools:luci-auth",
@@ -90,6 +96,7 @@ def generate_FuchsiaTestGroupInfo(*, ctx, exec_cpu, test_target, product_bundle,
             ctx.executable._luci_auth_tool,
             ctx.executable._orchestrate_tool,
             ctx.attr._run_test_group_tool,
+            ctx.attr._negate_tool,
             *runfiles
         ),
         **kwargs
@@ -118,6 +125,8 @@ def write_test_manifests(ctx, *test_groups):
                 for file in group.runfiles.files.to_list()
             ],
             "command": ([
+                ctx.executable._negate_tool.path,
+            ] if "expect-test-failures" in group.experiments else []) + ([
                 ctx.executable._luci_auth_tool.path,
                 "context",
                 "-scopes",
