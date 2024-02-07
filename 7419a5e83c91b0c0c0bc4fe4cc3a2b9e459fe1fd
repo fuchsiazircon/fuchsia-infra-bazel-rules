@@ -34,6 +34,24 @@
       "parentUuid": "a1d9fe9e_aea2c314",
       "revId": "7419a5e83c91b0c0c0bc4fe4cc3a2b9e459fe1fd",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8588bd1_36327ea7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-02-07T02:06:53Z",
+      "side": 1,
+      "message": "Great points. For the time being I\u0027ll modify the print statement to print a warning describing this compatibility issue and attach a bug (b/324151081) for the time being.\n\nIf we do decide to trigger companion image subbuilds as part of LSCs, would this be something we would be able to get working with `ffx product lookup` (eg: use a dry-run bucket?). The alternative would be to create another file that can override transfer manifests for specific product bundle names.",
+      "parentUuid": "ee42bc94_a593d87a",
+      "revId": "7419a5e83c91b0c0c0bc4fe4cc3a2b9e459fe1fd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
