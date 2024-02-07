@@ -242,7 +242,7 @@ fuchsia_test_group_test = rule(
             doc = "Determines if the tests in this group should run under ASAN.",
         ),
         "experiments": attr.string_list(
-            doc = "Configure experiments to enable for this test group.",
+            doc = "Configure experiments to enable for this test group. Unsupported, for internal use only.",
         ),
         "_allowlist_function_transition": attr.label(
             default = "@bazel_tools//tools/allowlists/function_transition_allowlist",

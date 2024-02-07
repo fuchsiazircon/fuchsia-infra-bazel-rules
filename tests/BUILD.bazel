@@ -50,6 +50,13 @@ fuchsia_host_test_group(
     deps = host_tests,
 )
 
+# Tests `orchestrate` against false-negatives.
+fuchsia_host_test_group(
+    name = "tests_failing_host",
+    experiments = ["expect-test-failures"],
+    deps = host_tests,
+)
+
 fuchsia_test_group(
     name = "tests_qemu",
     product_bundle = "core.x64",
@@ -86,6 +93,7 @@ fuchsia_builder_group(
     ],
     test_groups = [
         ":tests_host",
+        ":tests_failing_host",
         ":tests_qemu",
         ":tests_qemu_asan",
         ":tests_vim3",
