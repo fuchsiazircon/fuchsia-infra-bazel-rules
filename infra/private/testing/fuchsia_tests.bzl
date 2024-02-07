@@ -6,7 +6,7 @@
 
 load("//infra/private:utils.bzl", "collect_runfiles")
 load("//infra/private:providers.bzl", "FuchsiaTestGroupInfo")
-load(":common.bzl", "generate_FuchsiaTestGroupInfo", "write_test_manifests")
+load(":common.bzl", "generate_FuchsiaTestGroupInfo", "test_group_primary_key", "write_test_manifests")
 
 def merge_test_groups(ctx, test_group_targets):
     # Collect all test groups providers.
@@ -28,8 +28,8 @@ def _coalesce_test_groups(ctx, test_groups):
     tests_by_dimensions = {}
 
     for group in test_groups:
-        # The primary key to combine test groups.
-        dimensions = tuple([group.exec_cpu, group.test_target.key, group.product_bundle] + group.experiments)
+        # The primary key used to combine test groups.
+        dimensions = test_group_primary_key(ctx, group.environment)
         if dimensions not in tests_by_dimensions:
             tests_by_dimensions[dimensions] = []
         tests_by_dimensions[dimensions].append(group)
@@ -38,14 +38,11 @@ def _coalesce_test_groups(ctx, test_groups):
         generate_FuchsiaTestGroupInfo(
             ctx = ctx,
             name = ",".join([group.name for group in groups]),
-            exec_cpu = groups[0].exec_cpu,
-            test_target = groups[0].test_target,
-            product_bundle = groups[0].product_bundle,
-            experiments = groups[0].experiments,
+            environment = groups[0].environment,
             runfiles = [group.runfiles for group in groups],
             tests = [test for group in groups for test in group.tests],
         )
         for groups in tests_by_dimensions.values()
-        if "schedule" in groups[0].experiments
+        if "schedule" in groups[0].environment.experiments
     ]
     return coalesed_test_groups, [group.runfiles for group in coalesed_test_groups]

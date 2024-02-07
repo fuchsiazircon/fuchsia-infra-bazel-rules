@@ -63,27 +63,29 @@ fuchsia_cc_test(
     ]),
 )
 
-# TODO(b/322752815): Remove this workaround.
-alias(
-    name = "hello_test2",
-    actual = "hello_test",
+cc_test(
+    name = "hello_failing_test",
+    size = "small",
+    srcs = ["hello_failing_test.cc"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_google_googletest//:gtest_main",
+    ],
 )
 
-# TODO(b/322752815): Rename package name back to `hello_world_cpp_tests`.
 fuchsia_unittest_package(
     name = "test_pkg.x86_64",
-    package_name = "hello_world_x86_64_cpp_tests",
+    package_name = "hello_world_cpp_tests",
     platform = fuchsia_platforms.x64,
     unit_tests = [
-        ":hello_test2",
+        ":hello_test",
     ],
     visibility = ["//visibility:public"],
 )
 
-# TODO(b/322752815): Rename package name back to `hello_world_cpp_tests`.
 fuchsia_unittest_package(
     name = "test_pkg.arm64",
-    package_name = "hello_world_arm64_cpp_tests",
+    package_name = "hello_world_cpp_tests",
     platform = fuchsia_platforms.arm64,
     unit_tests = [
         ":hello_test",
