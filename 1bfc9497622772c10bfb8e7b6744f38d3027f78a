@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60ad56d1_5999ea43",
+        "filename": "tests/BUILD.bazel",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 61364
+      },
+      "writtenOn": "2024-02-07T19:13:08Z",
+      "side": 1,
+      "message": "Do we really need to move the responsibility of expecting a test to return false to the build system?\n\nIt seems to me that any test framework should be capable of asserting that whatever pre-conditions (i.e. a subprocesss) should return false, and moving this logic to bazel seems like overkill?\n\nI\u0027ve never seen a test framework like this before and I would be surprised if I was reading your test that the expectation was set on the BUILD file. Do you have a good reason for this? I won\u0027t stop you though, the code looks correct.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 43
+      },
+      "revId": "1bfc9497622772c10bfb8e7b6744f38d3027f78a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
