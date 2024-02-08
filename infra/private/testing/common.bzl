@@ -104,6 +104,7 @@ def write_test_manifests(ctx, *test_groups):
     # Write the global test manifest.
     ctx.actions.write(test_manifest, json.encode_indent(filter({
         "root_dir": WORKSPACE_OUTPUT_BASE,
+        "luci_auth_tool": ctx.executable._luci_auth_tool.path,
         "test_groups": [{
             "exec_dir": get_project_execroot(ctx),
             "name": group.name,
