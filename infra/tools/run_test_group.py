@@ -58,10 +58,16 @@ def run_test_group(
 ):
     log(f"Enabled experiments: {EXPERIMENTS}")
 
-    if luci_context_path := os.environ.get(LUCI_CONTEXT_ENV_VAR):
-        with open(luci_context_path) as f:
-            sink = json.load(f)["result_sink"]
-        url = f'http://{sink["address"]}/prpc/luci.resultsink.v1.Sink/ReportTestResults'
+    # LUCI_CONTEXT is not defined when running locally.
+    luci_context_path = os.environ.get(LUCI_CONTEXT_ENV_VAR)
+
+    # result_sink is not defined when emulating swarming locally.
+    test_result_sink = luci_context_path and json.loads(
+        Path(luci_context_path).read_text()
+    ).get("result_sink")
+
+    if test_result_sink:
+        url = f'http://{test_result_sink["address"]}/prpc/luci.resultsink.v1.Sink/ReportTestResults'
 
         def upload(test_result):
             payload = json.dumps({"test_results": [test_result]}).encode()
@@ -69,14 +75,17 @@ def run_test_group(
             req = urllib.request.Request(url)
             req.add_header("Content-Type", "application/json")
             req.add_header("Accept", "application/json")
-            req.add_header("Authorization", f'ResultSink {sink["auth_token"]}')
+            req.add_header(
+                "Authorization", f'ResultSink {test_result_sink["auth_token"]}'
+            )
             req.add_header("Content-Length", len(payload))
 
             with urllib.request.urlopen(req, payload) as resp:
                 pass
 
     else:
-        log("{LUCI_CONTEXT_ENV_VAR!r} is not defined, skipping uploading results")
+        log("{LUCI_CONTEXT_ENV_VAR!r} is not defined, or local swarming emulation is enabled.")
+        log("Skipping test result uploads.")
 
         def upload(_):
             pass
