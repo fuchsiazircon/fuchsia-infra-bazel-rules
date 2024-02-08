@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dd5871e_d2bfeffc",
+        "filename": "infra/tools/run_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 61364
+      },
+      "writtenOn": "2024-02-08T19:41:00Z",
+      "side": 1,
+      "message": "Be consistent with double our single quote for strings: go/pystyle#strings\nAFAIK most google users single quote, but I might be wrong.\nDitto in other places.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "revId": "c4dcd7efe39401a94a6dc6eada80141e38565aae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
