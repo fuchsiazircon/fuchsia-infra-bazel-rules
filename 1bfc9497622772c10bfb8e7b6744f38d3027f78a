@@ -22,6 +22,30 @@
       },
       "revId": "1bfc9497622772c10bfb8e7b6744f38d3027f78a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a412fbfe_a4a1d119",
+        "filename": "tests/BUILD.bazel",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-02-08T00:38:38Z",
+      "side": 1,
+      "message": "Absolutely; so the thing we\u0027re testing here is not that `//tests/examples/hello_world_cpp:hello_failing_test` fails; it\u0027s more that that failure propagates all the way through the subrunner and `orchestrate` up to our method of reporting the test result to bazel_btu (which is currently the swarming task\u0027s exit code).\n\nThat\u0027s why we specify this as an experiment and typically users should not use these.\n\nDoes that make sense?",
+      "parentUuid": "60ad56d1_5999ea43",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 43
+      },
+      "revId": "1bfc9497622772c10bfb8e7b6744f38d3027f78a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
