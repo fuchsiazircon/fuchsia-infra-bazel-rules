@@ -13,55 +13,65 @@ from sys import stderr
 from tempfile import mkdtemp
 from typing import Iterable, Set, List
 
+
 # `bazel test` incorrectly handles stdout, so printing to stderr will keep our
 # log statements in order w.r.t test/subprocess output.
 # See https://github.com/bazelbuild/bazel/issues/7388.
 def log(*kwargs):
     print(*kwargs, file=stderr)
 
+
 def parse_args():
-    '''Parses arguments.'''
+    """Parses arguments."""
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        '--manifest',
-        help='Path to test manifest file to run.',
+        "--manifest",
+        help="Path to test manifest file to run.",
         required=True,
     )
     parser.add_argument(
-        '--sandbox',
-        help='Defines the sandbox strategy.',
-        choices=['copy', 'symlink', 'disable'],
-        default='copy',
+        "--sandbox",
+        help="Defines the sandbox strategy.",
+        choices=["copy", "symlink", "disable"],
+        default="copy",
     )
     return parser.parse_args()
 
+
 def _expand_symlinks(files: Iterable[Path]) -> List[Path]:
-    return _expand_symlinks(
-        [file.readlink() for file in files if file.is_symlink()]
-    ) + list(files) if files else []
+    return (
+        _expand_symlinks([file.readlink() for file in files if file.is_symlink()])
+        + list(files)
+        if files
+        else []
+    )
+
 
 def _expand(files: Iterable[Path]) -> Set[Path]:
-    return set([
-        nested
-        for file in files
-        for nested in _expand_symlinks(
-            _expand(file.glob('*'))
-            if file.is_dir()
-            else [file]
-        )
-    ])
+    return set(
+        [
+            nested
+            for file in files
+            for nested in _expand_symlinks(
+                _expand(file.glob("*")) if file.is_dir() else [file]
+            )
+        ]
+    )
+
 
 def expand_paths(base: Path, files: Iterable[str]) -> List[Path]:
     # Expand effective fileset for `files`.
-    return sorted([
-        expanded.relative_to(base)
-        for expanded in _expand(base / file for file in files)
-        if expanded.is_relative_to(base)
-    ])
+    return set(
+        [
+            expanded.relative_to(base)
+            for expanded in _expand(base / file for file in files)
+            if expanded.is_relative_to(base)
+        ]
+    )
 
 
 def make_sandbox(base_dir, paths, strategy):
-    if strategy == 'disable':
+    if strategy == "disable":
         return base_dir
 
     # Dedupe paths (remove paths that are children of already specified directories).
@@ -69,16 +79,26 @@ def make_sandbox(base_dir, paths, strategy):
     paths = expand_paths(base_dir, paths)
 
     sandbox_dir = Path(mkdtemp())
-    log(f'Constructing sandbox from {base_dir} to {sandbox_dir}')
+    log(f"Constructing sandbox from {base_dir} to {sandbox_dir}")
     for path in paths:
         src = base_dir / path
         dest = sandbox_dir / path
         dest.parent.mkdir(parents=True, exist_ok=True)
-        if strategy == 'copy':
+        if strategy == "copy":
             if src.is_symlink():
-                src = src.readlink()
-                if src.is_relative_to(base_dir):
-                    dest.symlink_to(sandbox_dir / src.relative_to(base_dir))
+                src_link = src.readlink()
+                if src_link.is_absolute():
+                    src = src_link
+                else:
+                    src = src.parent / src_link
+
+                # Preserve symlinks if their target will also be copied into the
+                # sandbox, even for the copy sandbox strategy. This is because
+                # python tools dependencies need to follow symlinks to locate
+                # its correct runfiles.
+                relsrc = src.is_relative_to(base_dir) and src.relative_to(base_dir)
+                if relsrc and relsrc in paths:
+                    dest.symlink_to(sandbox_dir / relsrc)
                     continue
             shutil.copy2(src, dest)
         else:
@@ -87,21 +107,34 @@ def make_sandbox(base_dir, paths, strategy):
 
 
 def run_test_group(test_group, root_dir, sandbox):
-    root_dir = make_sandbox(root_dir, test_group['runfiles'], sandbox)
+    root_dir = make_sandbox(root_dir, test_group["runfiles"], sandbox)
 
-    execroot = root_dir / test_group['exec_dir']
-    log(f'Running test group {test_group["name"]} under {execroot}: {test_group["command"]}')
+    execroot = root_dir / test_group["exec_dir"]
+    log(
+        f'Running test group {test_group["name"]} under {execroot}: {test_group["command"]}'
+    )
     os.chdir(execroot)
-    subprocess.run(test_group['command'], check = True)
+    prepend_args = []
+    # For emulating test group execution within a swarming environment.
+    if "luci_auth_tool" in test_group:
+        prepend_args += [
+            execroot / test_group["luci_auth_tool"],
+            "context",
+            "-expose-system-account",
+            "--",
+        ]
+    subprocess.run(prepend_args + test_group["command"], check=True)
 
-    if sandbox != 'disable':
+    if sandbox != "disable":
         shutil.rmtree(root_dir)
 
-def run_test_groups(test_groups, root_dir=Path(os.getcwd()), sandbox='disable'):
-    log(f'Project outputBase: {root_dir}')
+
+def run_test_groups(test_groups, root_dir=Path(os.getcwd()), sandbox="disable"):
+    log(f"Project outputBase: {root_dir}")
     for i, test_group in enumerate(test_groups):
         log(f'Testing {test_group["name"]} ({i + 1}/{len(test_groups)})...')
         run_test_group(test_group, root_dir, sandbox)
+
 
 def main():
     # Parse arguments.
@@ -110,10 +143,11 @@ def main():
     # Run the test groups.
     manifest = json.loads(Path(args.manifest).read_text())
     run_test_groups(
-        manifest['test_groups'],
-        root_dir=Path(manifest['root_dir']),
+        manifest["test_groups"],
+        root_dir=Path(manifest["root_dir"]),
         sandbox=args.sandbox,
     )
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()
