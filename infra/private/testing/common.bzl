@@ -117,6 +117,9 @@ def write_test_manifests(ctx, *test_groups):
                 )
                 for file in group.runfiles.files.to_list()
             ],
+            # Used for local test group execution to emulate a swarming
+            # environment.
+            "luci_auth_tool": ctx.executable._luci_auth_tool.path,
             "command": ([
                 ctx.executable._luci_auth_tool.path,
                 "context",
