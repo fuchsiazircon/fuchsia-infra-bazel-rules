@@ -38,7 +38,7 @@ def parse_args():
 def dump_logs(ffx):
     # Dump target log files.
     log(f"Dumping ffx target logs:")
-    subprocess.run([ffx, "log", "dump"])
+    subprocess.run([ffx, "log", "--no-symbolize", "dump"])
 
     # Dump host log files.
     for log_file in (Path(os.environ["FFX_ISOLATE_DIR"]) / "cache" / "logs").glob(
@@ -84,7 +84,9 @@ def run_test_group(
                 pass
 
     else:
-        log("{LUCI_CONTEXT_ENV_VAR!r} is not defined, or local swarming emulation is enabled.")
+        log(
+            "{LUCI_CONTEXT_ENV_VAR!r} is not defined, or local swarming emulation is enabled."
+        )
         log("Skipping test result uploads.")
 
         def upload(_):
