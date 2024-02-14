@@ -38,7 +38,7 @@ def parse_args():
 def dump_logs(ffx):
     # Dump target log files.
     log(f"Dumping ffx target logs:")
-    subprocess.run([ffx, "log", "--no-symbolize", "dump"])
+    subprocess.run([ffx, "log", "dump"])
 
     # Dump host log files.
     for log_file in (Path(os.environ["FFX_ISOLATE_DIR"]) / "cache" / "logs").glob(

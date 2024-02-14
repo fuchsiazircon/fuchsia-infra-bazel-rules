@@ -121,6 +121,7 @@ def _fuchsia_test_group_impl(ctx):
         runfiles = [
             ctx.attr.deps,
             _runfiles_for_test_target(sdk, test_target),
+            ctx.files._fuchsia_sdk_files,
             ctx.attr._run_tests_tool,
         ],
         tests = [
@@ -258,6 +259,9 @@ fuchsia_test_group_test = rule(
             default = "//infra/tools:run_tests",
             executable = True,
             cfg = "target",
+        ),
+        "_fuchsia_sdk_files": attr.label(
+            default = "@fuchsia_sdk//:all_files",
         ),
     } | BUILDDEF.attrs,
     test = True,
