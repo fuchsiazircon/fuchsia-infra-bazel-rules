@@ -1,0 +1,4 @@
+{
+  "fuchsia/sdk/core/fuchsia-bazel-rules/${platform}": "1f3ec0386c4bd8d50b2ac94ca65fe166dee204cbe565b7e30d27cb15fc4194f5/1243",
+  "fuchsia/tools/orchestrate/${platform}": "7826ebb7c24792978888f9b89d5a1a1b55f65163b4474aee702eb306fec9ca1d/90"
+}
