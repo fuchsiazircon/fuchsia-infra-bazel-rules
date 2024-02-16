@@ -100,6 +100,11 @@ def run_test_group(
         # Change working directory to the test group's execroot.
         os.chdir(execroot)
 
+        if ffx:
+            testenv = os.environ.copy()
+            testenv["FFX_ISOLATE_DIR"] = "/tmp/a_different_ffx_target"
+            subprocess.run([ffx, "target", "list"], env=testenv)
+
         # Check that a device has already been provisioned and set as the default target.
         if ffx:
             subprocess.check_call([ffx, "target", "wait", "-t", "60"])
