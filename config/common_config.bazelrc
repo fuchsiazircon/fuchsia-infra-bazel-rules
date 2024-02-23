@@ -9,6 +9,13 @@ build --flag_alias=default_fuchsia_api_level=@fuchsia_sdk//fuchsia:repository_de
 # Use platforms instead of crosstool_top
 build --incompatible_enable_cc_toolchain_resolution
 
+# TODO(http://b/319377689#comment5): Remove this flag when the linked issue is
+# fixed upstream.
+build --sandbox_add_mount_pair=/tmp
+
+# We are not ready to turn on bzlmod yet
+common --noenable_bzlmod
+
 # Fuchsia Platform Definitions
 build:fuchsia_x64 --crosstool_top=@fuchsia_clang//:toolchain
 build:fuchsia_x64 --cpu=x86_64
