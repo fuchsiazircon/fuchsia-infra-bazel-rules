@@ -44,6 +44,7 @@ fuchsia_package(
     components = [
         ":hello_world_cpp_component",
     ],
+    fuchsia_api_level = "HEAD",
     visibility = ["//visibility:public"],
 )
 
@@ -80,6 +81,7 @@ fuchsia_unittest_package(
     unit_tests = [
         ":hello_test",
     ],
+    fuchsia_api_level = "HEAD",
     visibility = ["//visibility:public"],
 )
 
@@ -90,6 +92,7 @@ fuchsia_unittest_package(
     unit_tests = [
         ":hello_test",
     ],
+    fuchsia_api_level = "HEAD",
     visibility = ["//visibility:public"],
 )
 
@@ -127,5 +130,6 @@ fuchsia_test_package(
     test_components = [
         ":hello_death_test_component",
     ],
+    fuchsia_api_level = "HEAD",
     visibility = ["//visibility:public"],
 )
