@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6731f989_82c9b1bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-02-24T00:47:21Z",
+      "side": 1,
+      "message": "Need to update the recipe to run the correct cquery for bazel 7.0. Once that lands this CL can land.",
+      "revId": "3f37200fe9830850b81d4d74d7989cb6bc4f021b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
