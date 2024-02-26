@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3a410ac_86c10121",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-02-26T21:22:32Z",
+      "side": 1,
+      "message": "couple of comments but overall LGTM.",
+      "revId": "b2d2407320b284600d5f5a46e601883459dbfca0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc68660b_8e519c23",
+        "filename": "infra/private/providers.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-02-26T21:22:32Z",
+      "side": 1,
+      "message": "nit: is this similar or is it exact? If it differs at all can we document?",
+      "range": {
+        "startLine": 49,
+        "startChar": 86,
+        "endLine": 49,
+        "endChar": 93
+      },
+      "revId": "b2d2407320b284600d5f5a46e601883459dbfca0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96c54d40_b82c9263",
+        "filename": "infra/private/providers.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-02-26T21:22:32Z",
+      "side": 1,
+      "message": "Can we call out how often and when this will be called? Is this run once and then all of the tests are executed or is this on a per test basis?",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 120
+      },
+      "revId": "b2d2407320b284600d5f5a46e601883459dbfca0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "040d4733_e66a3c5a",
+        "filename": "infra/tools/run_test_group.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-02-26T21:22:32Z",
+      "side": 1,
+      "message": "It wan\u0027t really clear to me from the documentation that the execroot was relative to the execroot of the test group. Not sure we can make this more clear or if I just missed something.",
+      "range": {
+        "startLine": 112,
+        "startChar": 32,
+        "endLine": 112,
+        "endChar": 54
+      },
+      "revId": "b2d2407320b284600d5f5a46e601883459dbfca0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
