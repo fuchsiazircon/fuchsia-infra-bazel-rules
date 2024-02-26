@@ -11,8 +11,10 @@ load(":fuchsia_test_target.bzl", "FUCHSIA_TEST_TARGET")
 def fuchsia_host_test_group(
         *,
         name,
+        environment_setup = [],
         deps = [],
         asan_enabled = False,
+        hermetic = True,
         tags = [],
         **kwargs):
     """Defines a collection of tests that can be run purely on the host.
@@ -41,8 +43,11 @@ def fuchsia_host_test_group(
 
     Args:
         name: The target name.
+        environment_setup: A list of target actions to run before tests.
+          Requires `hermetic = False`.
         deps: A list of tests to run in this test group.
         asan_enabled: Whether to build the `deps` with asan.
+        hermetic: Controls whether this test group is automatically resharded.
         tags: Typical meaning in Bazel.
         **kwargs: extra attributes to pass along to the build rule.
     """
@@ -50,7 +55,9 @@ def fuchsia_host_test_group(
         name = name,
         test_target = FUCHSIA_TEST_TARGET.HOST,
         product_bundle = None,
+        environment_setup = environment_setup,
         deps = deps,
+        hermetic = hermetic,
         asan_enabled = asan_enabled,
         tags = tags + BUILDDEF.tags,
         **kwargs
