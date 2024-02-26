@@ -64,6 +64,54 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e56f4c_dcea72ed",
+        "filename": "infra/private/providers.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-02-26T22:06:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc68660b_8e519c23",
+      "range": {
+        "startLine": 49,
+        "startChar": 86,
+        "endLine": 49,
+        "endChar": 93
+      },
+      "revId": "b2d2407320b284600d5f5a46e601883459dbfca0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d92ec198_e02ce077",
+        "filename": "infra/private/providers.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-02-26T22:06:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96c54d40_b82c9263",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 120
+      },
+      "revId": "b2d2407320b284600d5f5a46e601883459dbfca0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "040d4733_e66a3c5a",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-02-26T21:22:32Z",
       "side": 1,
       "message": "It wan\u0027t really clear to me from the documentation that the execroot was relative to the execroot of the test group. Not sure we can make this more clear or if I just missed something.",
+      "range": {
+        "startLine": 112,
+        "startChar": 32,
+        "endLine": 112,
+        "endChar": 54
+      },
+      "revId": "b2d2407320b284600d5f5a46e601883459dbfca0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4feba8d9_7260b0fd",
+        "filename": "infra/tools/run_test_group.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-02-26T22:06:32Z",
+      "side": 1,
+      "message": "Yup, that\u0027s correct. Added a couple extra comments to make that explicit.",
+      "parentUuid": "040d4733_e66a3c5a",
       "range": {
         "startLine": 112,
         "startChar": 32,
