@@ -18,8 +18,10 @@ def fuchsia_test_group(
         name,
         test_target,
         product_bundle,
+        environment_setup = [],
         deps = [],
         asan_enabled = False,
+        hermetic = True,
         tags = [],
         **kwargs):
     """Defines a collection of tests that can be run against a fuchsia target.
@@ -42,6 +44,7 @@ def fuchsia_test_group(
         test_target = TEST_TARGET.QEMU,
         product_bundle = "core.x64",
         asan_enabled = True,
+        drivers = [ "//src/foo:driver_pkg.component" ],
         deps = [ "//src/foo:test_package" ],
     )
 
@@ -56,8 +59,11 @@ def fuchsia_test_group(
           - `TEST_TARGET.VIM3`
         product_bundle: Specify the product bundle string to provision the
           `test_target`.
+        environment_setup: A list of target actions to run before tests.
+          Requires `hermetic = False`.
         deps: A list of tests to run in this test group.
         asan_enabled: Whether to build the `deps` with asan.
+        hermetic: Controls whether this test group is automatically resharded.
         tags: Typical meaning in Bazel.
         **kwargs: extra attributes to pass along to the build rule.
     """
@@ -72,7 +78,9 @@ def fuchsia_test_group(
         name = name,
         test_target = test_target,
         product_bundle = product_bundle,
+        environment_setup = environment_setup,
         deps = deps,
+        hermetic = hermetic,
         asan_enabled = asan_enabled,
         tags = tags + BUILDDEF.tags,
         **kwargs
@@ -102,10 +110,20 @@ def _fuchsia_test_group_impl(ctx):
     test_target = TestTarget(ctx, ctx.attr.test_target)
     _validate_direct_dependencies(test_target, ctx.attr.deps)
 
+    if ctx.attr.environment_setup and ctx.attr.hermetic:
+        fail("Specifying `environment_setup` requires `hermetic = False`.")
+
+    # Non-hermetic test groups are not automatically resharded.
+    # Using a unique experiment flag to this target is enough for this.
+    # See `test_group_primary_key`.
+    non_hermetic_unique_experiment = []
+    if not ctx.attr.hermetic:
+        non_hermetic_unique_experiment = ["shard-%s-independent" % str(ctx.label)]
+
     # Account for experiments.
     experiments = get_effective_experiments(
         test_target,
-        ENABLED_EXPERIMENTS + ctx.attr.experiments_INTERNAL_USE_ONLY,
+        ENABLED_EXPERIMENTS + ctx.attr.experiments_INTERNAL_USE_ONLY + non_hermetic_unique_experiment,
     )
 
     # Generate FuchsiaTestGroupInfo.
@@ -119,9 +137,18 @@ def _fuchsia_test_group_impl(ctx):
             experiments = experiments,
         ),
         runfiles = [
+            ctx.attr.environment_setup,
             ctx.attr.deps,
             _runfiles_for_test_target(sdk, test_target),
             ctx.attr._run_tests_tool,
+        ],
+        environment_setup = [
+            struct(
+                name = str(setup_dep.label),
+                executable = setup_dep[DefaultInfo].files_to_run.executable,
+                execroot = get_target_execroot(ctx, setup_dep),
+            )
+            for setup_dep in ctx.attr.environment_setup
         ],
         tests = [
             struct(
@@ -240,9 +267,16 @@ fuchsia_test_group_test = rule(
         "product_bundle": attr.string(
             doc = "Specify a product bundle name in order to launch an emulator for these tests.",
         ),
+        "environment_setup": attr.label_list(
+            doc = "A list of target actions to run before tests. Requires `hermetic = False`.",
+            cfg = build_with_asan_transition,
+        ),
         "deps": attr.label_list(
             doc = "The tests to include in this test group.",
             cfg = build_with_asan_transition,
+        ),
+        "hermetic": attr.bool(
+            doc = "Controls whether this test group is automatically resharded.",
         ),
         "asan_enabled": attr.bool(
             doc = "Determines if the tests in this group should run under ASAN.",
