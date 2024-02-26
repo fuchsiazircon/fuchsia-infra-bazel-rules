@@ -70,7 +70,10 @@ def test_group_primary_key(ctx, environment):
         environment.exec_cpu,
         environment.test_target.name,
         "_" + environment.product_bundle if environment.product_bundle else "",
-        hash(",".join(environment.experiments)),
+        hash(",".join(environment.experiments + [
+            setup_step.name
+            for setup_step in environment.environment_setup
+        ])),
     )
 
 def generate_FuchsiaTestGroupInfo(*, ctx, environment, runfiles, **kwargs):
@@ -190,6 +193,13 @@ def write_test_manifests(ctx, *test_groups):
         ctx.actions.write(group.subrunner_manifest, json.encode_indent(filter({
             "ffx": group.environment.product_bundle and sdk.ffx.path,
             "experiments": group.environment.experiments,
+            "environment_setup": [{
+                "name": setup_step.name,
+                "executable": setup_step.executable.short_path,
+                "execroot": setup_step.execroot,
+                # TODO(https://fxbug.dev/106472): Don't hard code.
+                "timeout_secs": 600,
+            } for setup_step in group.environment_setup],
             "tests": [{
                 "name": test.name,
                 "executable": test.executable.short_path,
