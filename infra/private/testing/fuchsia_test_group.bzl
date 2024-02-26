@@ -18,6 +18,7 @@ def fuchsia_test_group(
         name,
         test_target,
         product_bundle,
+        drivers = [],
         deps = [],
         asan_enabled = False,
         tags = [],
@@ -42,6 +43,7 @@ def fuchsia_test_group(
         test_target = TEST_TARGET.QEMU,
         product_bundle = "core.x64",
         asan_enabled = True,
+        drivers = [ "//src/foo:driver_pkg.component" ],
         deps = [ "//src/foo:test_package" ],
     )
 
@@ -56,6 +58,8 @@ def fuchsia_test_group(
           - `TEST_TARGET.VIM3`
         product_bundle: Specify the product bundle string to provision the
           `test_target`.
+        drivers: A list of drivers run labels for non-hermetic system validation
+          tests.
         deps: A list of tests to run in this test group.
         asan_enabled: Whether to build the `deps` with asan.
         tags: Typical meaning in Bazel.
@@ -72,6 +76,7 @@ def fuchsia_test_group(
         name = name,
         test_target = test_target,
         product_bundle = product_bundle,
+        drivers = drivers,
         deps = deps,
         asan_enabled = asan_enabled,
         tags = tags + BUILDDEF.tags,
@@ -119,9 +124,18 @@ def _fuchsia_test_group_impl(ctx):
             experiments = experiments,
         ),
         runfiles = [
+            ctx.attr.drivers,
             ctx.attr.deps,
             _runfiles_for_test_target(sdk, test_target),
             ctx.attr._run_tests_tool,
+        ],
+        environment_setup = [
+            struct(
+                name = str(driver_dep.label),
+                executable = driver_dep[DefaultInfo].files_to_run.executable,
+                execroot = get_target_execroot(ctx, driver_dep),
+            )
+            for driver_dep in ctx.attr.drivers
         ],
         tests = [
             struct(
@@ -239,6 +253,10 @@ fuchsia_test_group_test = rule(
         # fetched after checkout.
         "product_bundle": attr.string(
             doc = "Specify a product bundle name in order to launch an emulator for these tests.",
+        ),
+        "drivers": attr.label_keyed_string_dict(
+            doc = "A list of drivers run labels for non-hermetic system validation tests.",
+            cfg = build_with_asan_transition,
         ),
         "deps": attr.label_list(
             doc = "The tests to include in this test group.",
