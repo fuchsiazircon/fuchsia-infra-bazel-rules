@@ -39,6 +39,7 @@ def _coalesce_test_groups(ctx, test_groups):
             ctx = ctx,
             name = ",".join([group.name for group in groups]),
             environment = groups[0].environment,
+            environment_setup = groups[0].environment_setup,
             runfiles = [group.runfiles for group in groups],
             tests = [test for group in groups for test in group.tests],
         )

@@ -50,6 +50,7 @@ def dump_logs(ffx):
 
 
 def run_test_group(
+    environment_setup,
     tests,
     *,
     execroot=Path(os.getcwd()),
@@ -104,10 +105,23 @@ def run_test_group(
         if ffx:
             subprocess.check_call([ffx, "target", "wait", "-t", "60"])
 
+        for setup_step in environment_setup:
+            log("Running environment setup step %s..." % setup_step["name"])
+
+            # Change working directory to the setup step's execroot.
+            # This is nested within the test group's execroot, since this is how
+            # Bazel's symlink farm is structured.
+            os.chdir(execroot / setup_step["execroot"])
+
+            # Run the setup step.
+            subprocess.check_call(setup_step["executable"])
+
         for test in tests:
             log("Testing %s..." % test["name"])
 
             # Change working directory to the test's execroot.
+            # This is nested within the test group's execroot, since this is how
+            # Bazel's symlink farm is structured.
             os.chdir(execroot / test["execroot"])
 
             # Run the test.
@@ -141,6 +155,7 @@ def main():
     # Run the test group.
     manifest = json.loads(Path(args.manifest).read_text())
     run_test_group(
+        manifest["environment_setup"],
         manifest["tests"],
         EXPERIMENTS=manifest["experiments"],
         ffx=manifest.get("ffx", None),
