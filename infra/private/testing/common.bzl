@@ -35,6 +35,11 @@ BUILDDEF = struct(
             executable = True,
             cfg = "target",
         ),
+        "_custom_entrypoint": attr.label(
+            default = "//infra/tools:entrypoint",
+            executable = True,
+            cfg = "target",
+        ),
         "_luci_auth_tool": attr.label(
             doc = "A label to the luci-auth tool which is needed for `orchestrate`.",
             default = "//infra/tools:luci-auth",
@@ -93,6 +98,7 @@ def generate_FuchsiaTestGroupInfo(*, ctx, environment, runfiles, **kwargs):
             ctx.executable._orchestrate_tool,
             ctx.attr._run_test_group_tool,
             ctx.attr._negate_tool,
+            ctx.attr._custom_entrypoint,
             *runfiles
         ),
         **kwargs
@@ -123,7 +129,9 @@ def write_test_manifests(ctx, *test_groups):
             # Used for local test group execution to emulate a swarming
             # environment.
             "luci_auth_tool": ctx.executable._luci_auth_tool.path,
-            "command": ([
+            "command": [
+                ctx.executable._custom_entrypoint.path,
+            ] + ([
                 ctx.executable._negate_tool.path,
             ] if "expect-test-failures" in group.environment.experiments else []) + ([
                 ctx.executable._luci_auth_tool.path,

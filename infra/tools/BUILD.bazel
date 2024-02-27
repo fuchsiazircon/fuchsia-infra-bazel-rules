@@ -29,6 +29,12 @@ py_binary(
 )
 
 py_binary(
+    name = "entrypoint",
+    srcs = ["entrypoint.py"],
+    python_version = "PY3",
+)
+
+py_binary(
     name = "run_tests",
     srcs = ["run_tests.py"],
     python_version = "PY3",
