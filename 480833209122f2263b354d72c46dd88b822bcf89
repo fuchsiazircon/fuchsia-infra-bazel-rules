@@ -118,6 +118,29 @@
       },
       "revId": "480833209122f2263b354d72c46dd88b822bcf89",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92a5cca_8164ca41",
+        "filename": "cipd/private/utils.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-03-08T17:11:39Z",
+      "side": 1,
+      "message": "I don\u0027t think this will work. What happens if you have a bucket that is /foo/bar/${platform}/baz? That will match when it shouldn\u0027t. \n\nThere is a CL that never landed which will do the right thing from the infrastructure side. I think we should try landing that first before this https://fuchsia-review.git.corp.google.com/c/infra/recipes/+/930923",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 59
+      },
+      "revId": "480833209122f2263b354d72c46dd88b822bcf89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
