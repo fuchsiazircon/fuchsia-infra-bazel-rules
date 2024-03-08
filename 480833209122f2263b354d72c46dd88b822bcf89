@@ -94,6 +94,30 @@
       },
       "revId": "480833209122f2263b354d72c46dd88b822bcf89",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "938532fd_cbf5e126",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 33992
+      },
+      "writtenOn": "2024-03-08T08:02:53Z",
+      "side": 1,
+      "message": "As discussed offline, +1 from me for this solution for now until I can have time to look into the other one.",
+      "parentUuid": "286e700a_b73b2e04",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 55
+      },
+      "revId": "480833209122f2263b354d72c46dd88b822bcf89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
