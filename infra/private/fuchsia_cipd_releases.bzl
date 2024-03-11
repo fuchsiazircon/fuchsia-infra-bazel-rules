@@ -15,10 +15,11 @@ load(
 )
 
 def fuchsia_cipd_releases(
+        *,
         name,
         pkg,
         cipd_pkg_name_base,
-        extra_content,
+        extra_content = {},
         asan_pkg = None):
     fuchsia_artifact_cipd_release(
         name = name + "_artifact",
@@ -56,7 +57,7 @@ def fuchsia_cipd_releases(
         )
 
     _fuchsia_cipd_releases(
-        name = name + "_collector",
+        name = name,
         deps = [
             ":" + name + "_artifact",
             ":" + name + "_debug_symbol",
