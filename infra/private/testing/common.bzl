@@ -29,6 +29,11 @@ BUILDDEF = struct(
             executable = True,
             cfg = "target",
         ),
+        "_bazel_sdk_resolve_file": attr.label(
+            doc = "A label to the bazel_sdk.resolved file, used for fallback sdk versions when fetching product bundles.",
+            default = "//manifests:bazel_sdk.resolved",
+            allow_single_file = True,
+        ),
         "_negate_tool": attr.label(
             doc = "A tool that negates the test result of orchestrate, used internally to catch false-negatives.",
             default = "//infra/tools:negate",
@@ -172,15 +177,18 @@ def write_test_manifests(ctx, *test_groups):
                 "cipd": {},
             } if group.environment.test_target.is_host else None,
         })))
+        bazel_sdk_resolve_file = ctx.files._bazel_sdk_resolve_file[0]
         ctx.actions.run(
             outputs = [group.orchestrate_manifest],
-            inputs = [orchestrate_intermediate_manifest, sdk.ffx],
+            inputs = [orchestrate_intermediate_manifest, sdk.ffx, bazel_sdk_resolve_file],
             executable = ctx.executable._resolve_orchestrate_manifest,
             arguments = [
                 "--intermediate-manifest",
                 orchestrate_intermediate_manifest.path,
-                "--sdk-version",
+                "--toolchain-sdk-version",
                 sdk.sdk_id,
+                "--fallback-sdk-versions",
+                bazel_sdk_resolve_file.path,
                 "--output",
                 group.orchestrate_manifest.path,
             ],
