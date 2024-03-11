@@ -18,15 +18,23 @@ load(
 load("//infra/private/testing:fuchsia_tests.bzl", "merge_test_groups")
 load("//infra/private/testing:common.bzl", "BUILDDEF")
 
-def _compilation_mode_transition_impl(_, attr):
-    # This transition sets the compilation mode for all targets in the build. This lets
-    # repositories decide how to build their packages without changing anything
-    # in the infra recipes.
-    return {"//command_line_option:compilation_mode": attr.compilation_mode}
+def _compilation_mode_transition_impl(settings, attr):
+    # This transition sets the compilation mode for all targets in the builder.
+    # This lets projects set the compliation mode option directly on the target
+    # and prevents us from defaulting to `fastbuild`.
+    key_comp_mode = "//command_line_option:compilation_mode"
+
+    # Don't modify the build configuration when inheriting `compilation_mode`
+    # (eg: `bazel build //:infra -c dbg`).
+    if settings[key_comp_mode]:
+        return {}
+
+    # Use the target-specified or default (`opt`) `complication_mode` value.
+    return {key_comp_mode: attr.compilation_mode}
 
 _compilation_mode_transition = transition(
     implementation = _compilation_mode_transition_impl,
-    inputs = [],
+    inputs = ["//command_line_option:compilation_mode"],
     outputs = ["//command_line_option:compilation_mode"],
 )
 
@@ -71,9 +79,9 @@ _fuchsia_builder_group = rule(
             providers = [[FuchsiaCIPDManifestInfo], [FuchsiaCIPDReleaseInfo]],
         ),
         "compilation_mode": attr.string(
-            doc = "The compilation mode to build all of the targets with. Defaults to opt",
+            doc = """The default compilation mode to build all builder targets with. Defaults to opt.""",
             values = ["opt", "dbg", "fastbuild"],
-            default = "opt"
+            default = "opt",
         ),
         "_allowlist_function_transition": attr.label(
             default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
