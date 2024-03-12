@@ -2,13 +2,13 @@
 # Do not modify manually. All changes will be overwritten.
 
 fuchsia/tools/orchestrate/linux-amd64
-	git_revision:f49e500bdf520dc25cd7a24cc635dc90ed3f41f5
-	--1T4hOVCnSULvM3CTCJGsxrqw9mLL5fUJ48DA2ZNbcC
+	git_revision:900d9bdef0f765aaee237ea00a956df7dc5858db
+	7YV_pmaiaHd9MNriMbTnn8BtnUXTQ9NNDf4WdbEBsCwC
 
 fuchsia/tools/orchestrate/mac-amd64
-	git_revision:f49e500bdf520dc25cd7a24cc635dc90ed3f41f5
-	kXZxdXkgRg4fXeNZoFqDlkTIqKxkfxVlyiMIlKZMUeMC
+	git_revision:900d9bdef0f765aaee237ea00a956df7dc5858db
+	_He9Rix2QRwUXmdcIakvU-66uXjEys7WcnTB3Y9tkrcC
 
 fuchsia/tools/orchestrate/mac-arm64
-	git_revision:f49e500bdf520dc25cd7a24cc635dc90ed3f41f5
-	U4R-yJ2qpAarkcOAHQIfLCCqTP-EoNdH01ta5OU47iQC
+	git_revision:900d9bdef0f765aaee237ea00a956df7dc5858db
+	ZubXiFpfvx8FUrMAAZ1v9WuP_pmKvzda0lnLQTH4ScMC
