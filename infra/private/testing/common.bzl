@@ -70,11 +70,16 @@ def test_group_primary_key(ctx, environment):
     1. Determining which test groups can be safely merged/sharded together.
     2. Declaring collision-proof file paths for generated manifest paths.
     """
+    pb_str = ""
+    if environment.product_bundle:
+        pb_str = "_" + environment.product_bundle.short_path.replace("/", ".") if (
+            type(environment.product_bundle) == "File"
+        ) else environment.product_bundle
     return "%s_%s_%s%s.%d" % (
         ctx.attr.name,
         environment.exec_cpu,
         environment.test_target.name,
-        "_" + environment.product_bundle if environment.product_bundle else "",
+        pb_str,
         hash(",".join(environment.experiments)),
     )
 
@@ -161,7 +166,12 @@ def write_test_manifests(ctx, *test_groups):
                 "ffx_path": sdk.ffx.path,
                 "build_ids": [],
                 "package_archives": [],
-                "product_bundle": group.environment.product_bundle,
+                "product_bundle": None if (
+                    type(group.environment.product_bundle) == "File"
+                ) else group.environment.product_bundle,
+                "local_pb": group.environment.product_bundle.path if (
+                    type(group.environment.product_bundle) == "File"
+                ) else None,
                 "cipd": {
                     "openssh-portable": "fuchsia/third_party/openssh-portable/linux-amd64:latest",
                 },
@@ -170,7 +180,12 @@ def write_test_manifests(ctx, *test_groups):
                 "ffx_path": sdk.ffx.path,
                 "build_ids": [],
                 "package_archives": [],
-                "product_bundle": group.environment.product_bundle,
+                "product_bundle": None if (
+                    type(group.environment.product_bundle) == "File"
+                ) else group.environment.product_bundle,
+                "local_pb": group.environment.product_bundle.path if (
+                    type(group.environment.product_bundle) == "File"
+                ) else None,
                 "cipd": {},
             } if group.environment.test_target.is_emulator else None,
             "host": {
