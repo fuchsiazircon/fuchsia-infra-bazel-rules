@@ -73,7 +73,7 @@ def collect_runfiles(ctx, *elements):
             runfiles.append(ctx.runfiles([elem]))
         elif type(elem) == "runfiles":
             runfiles.append(elem)
-        else:
+        elif elem != None:
             fail("Unable to get runfiles from %s: %s" % (type(elem), str(elem)))
 
     # Merges runfiles for a given target.
