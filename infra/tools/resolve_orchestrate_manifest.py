@@ -83,7 +83,7 @@ def resolve_pb(
     fallback_sdk_versions: list[str],
 ) -> Dict[str, Any]:
     def _add_transfer_manifest(test_config: Optional[Dict[str, Any]]) -> None:
-        if test_config:
+        if test_config and test_config.get("product_bundle", None):
             test_config["transfer_url"] = determine_transfer_url(
                 test_config["ffx_path"],
                 test_config["product_bundle"],
