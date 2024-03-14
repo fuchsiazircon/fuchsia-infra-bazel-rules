@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21bb927c_d7e044e8",
+        "filename": "infra/private/testing/common.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-03-14T16:53:45Z",
+      "side": 1,
+      "message": "You seem to be duplicating this logic in quite a few places. Can you add a helper function for this?",
+      "range": {
+        "startLine": 169,
+        "startChar": 34,
+        "endLine": 174,
+        "endChar": 28
+      },
+      "revId": "997cac4e684cedef6860db67a09daa9190a92311",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "978fbf13_136d9222",
+        "filename": "infra/private/testing/fuchsia_test_group.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-03-14T16:53:45Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to introduce `local_product_bundle` here if the end goal is to have `product_bundle` be the final API and have it take a label. Can we do something like `product_bundle` which is a label and `product_bundle_string` which is the string? We only have a few users of this right now so it will be easier to switch them to `product_bundle_string` and then deprecate that when we have `@fuchsia_products//`.",
+      "range": {
+        "startLine": 294,
+        "startChar": 8,
+        "endLine": 300,
+        "endChar": 10
+      },
+      "revId": "997cac4e684cedef6860db67a09daa9190a92311",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b151d18_e478a029",
+        "filename": "infra/tools/resolve_orchestrate_manifest.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-03-14T16:53:45Z",
+      "side": 1,
+      "message": "would it read better if you did `if test_config and \"product_bundle\" in test_config`",
+      "range": {
+        "startLine": 86,
+        "startChar": 22,
+        "endLine": 86,
+        "endChar": 67
+      },
+      "revId": "997cac4e684cedef6860db67a09daa9190a92311",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
