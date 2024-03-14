@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "267d0162_f8a88c45",
+        "filename": "infra/private/testing/common.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-03-14T18:04:54Z",
+      "side": 1,
+      "message": "Chatted offline, I\u0027ll cleanup/take these out conditionals in a follow-up cl once I migrate to only support targets with product bundles.",
+      "parentUuid": "21bb927c_d7e044e8",
+      "range": {
+        "startLine": 169,
+        "startChar": 34,
+        "endLine": 174,
+        "endChar": 28
+      },
+      "revId": "997cac4e684cedef6860db67a09daa9190a92311",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "978fbf13_136d9222",
@@ -47,6 +71,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9f2c229_c92c3a19",
+        "filename": "infra/private/testing/fuchsia_test_group.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-03-14T18:04:54Z",
+      "side": 1,
+      "message": "Chatted offline, the API will always be `product_bundle \u003d XYZ`. We won\u0027t have users ever use any other field as our macro will figure out which field it needs to go to. `local_product_bundle` will be merged into `product_bundle` in a follow-up cl once I migrate to only support targets with product bundles.",
+      "parentUuid": "978fbf13_136d9222",
+      "range": {
+        "startLine": 294,
+        "startChar": 8,
+        "endLine": 300,
+        "endChar": 10
+      },
+      "revId": "997cac4e684cedef6860db67a09daa9190a92311",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b151d18_e478a029",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-03-14T16:53:45Z",
       "side": 1,
       "message": "would it read better if you did `if test_config and \"product_bundle\" in test_config`",
+      "range": {
+        "startLine": 86,
+        "startChar": 22,
+        "endLine": 86,
+        "endChar": 67
+      },
+      "revId": "997cac4e684cedef6860db67a09daa9190a92311",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc592d55_e8fdad61",
+        "filename": "infra/tools/resolve_orchestrate_manifest.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-03-14T18:04:54Z",
+      "side": 1,
+      "message": "It would, but because of the way we\u0027re generating the JSON we have something like `{\"product_bundle\": null}`. So we need to check for a truthy value instead of the existence of the key.",
+      "parentUuid": "0b151d18_e478a029",
       "range": {
         "startLine": 86,
         "startChar": 22,
