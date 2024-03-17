@@ -43,9 +43,9 @@ def fuchsia_test_group(
     fuchsia_test_group(
         name = "tests_qemu_asan",
         test_target = TEST_TARGET.QEMU,
-        product_bundle = "core.x64",
+        product_bundle = "@fuchsia_products//:core.x64",
         asan_enabled = True,
-        drivers = [ "//src/foo:driver_pkg.component" ],
+        environment_setup = [ "//src/foo:driver_pkg.component" ],
         deps = [ "//src/foo:test_package" ],
     )
 
@@ -58,8 +58,8 @@ def fuchsia_test_group(
         test_target: Specify the `TEST_TARGET` device to test against. Examples:
           - `TEST_TARGET.QEMU`
           - `TEST_TARGET.VIM3`
-        product_bundle: Specify the product bundle string or label to provision
-          the `test_target`.
+        product_bundle: Specify the product bundle label to provision the
+            `test_target`.
         environment_setup: A list of target actions to run before tests.
           Requires `hermetic = False`.
         deps: A list of tests to run in this test group.
@@ -77,21 +77,10 @@ def fuchsia_test_group(
     if not _test_target.is_fuchsia:
         fail("Incompatible test target: `%s`" % _test_target.key)
 
-    # TODO(http://b/329311059): This is a temporary measure. Eventually we'll
-    # deprecate specifying the product bundle as a string (eg: "core.x64") and
-    # move to using labels instead (eg: "@fuchsia_products//:core.x64").
-    remote_product_bundle = None
-    local_product_bundle = None
-    if _is_remote_pb(product_bundle):
-        remote_product_bundle = product_bundle
-    else:
-        local_product_bundle = product_bundle
-
     fuchsia_test_group_test(
         name = name,
         test_target = test_target,
-        product_bundle = remote_product_bundle,
-        local_product_bundle = local_product_bundle,
+        product_bundle = product_bundle,
         environment_setup = environment_setup,
         deps = deps,
         non_test_deps = non_test_deps + ["@fuchsia_sdk//:all_files"],
@@ -100,17 +89,6 @@ def fuchsia_test_group(
         tags = tags + BUILDDEF.tags,
         **kwargs
     )
-
-_REMOTE_PB_CHAR_ALLOWLIST = "abcdefghijklmnopqrstuvwxyz0123456789-"
-
-def _is_remote_pb(pb):
-    # All remote pbs have the form r"[a-z0-9-]+\.[a-z0-9-]+".
-    product, _, board = pb.partition(".")
-    return product and board and not [
-        local_char
-        for local_char in (product + board).elems()
-        if local_char not in _REMOTE_PB_CHAR_ALLOWLIST
-    ]
 
 def _build_with_asan_transition_impl(settings, attr):
     current_features = settings["//command_line_option:features"]
@@ -152,9 +130,7 @@ def _fuchsia_test_group_impl(ctx):
         ENABLED_EXPERIMENTS + ctx.attr.experiments_INTERNAL_USE_ONLY + non_hermetic_unique_experiment,
     )
 
-    local_pb = None
-    if ctx.attr.local_product_bundle:
-        local_pb = ctx.attr.local_product_bundle[FuchsiaProductBundleInfo].product_bundle
+    pb = ctx.attr.product_bundle and ctx.attr.product_bundle[FuchsiaProductBundleInfo]
 
     # Generate FuchsiaTestGroupInfo.
     test_group = generate_FuchsiaTestGroupInfo(
@@ -163,16 +139,17 @@ def _fuchsia_test_group_impl(ctx):
         environment = FuchsiaTestEnvironmentInfo(
             exec_cpu = sdk.exec_cpu,
             test_target = test_target,
-            product_bundle = ctx.attr.product_bundle or local_pb or None,
+            product_bundle = pb,
             experiments = experiments,
         ),
         runfiles = [
             ctx.attr._run_tests_tool,
-            local_pb,
             ctx.attr.environment_setup,
             ctx.attr.non_test_deps,
             ctx.attr.deps,
-        ],
+        ] + (
+            [] if not pb or pb.is_remote else [pb.product_bundle]
+        ),
         environment_setup = [
             struct(
                 name = str(setup_dep.label),
@@ -266,13 +243,9 @@ fuchsia_test_group_test = rule(
     attrs = {
         "test_target": attr.string(
             doc = "Specify a `FUCHSIA_TEST_TARGET` to run the tests on.",
+            mandatory = True,
         ),
-        # TODO(https://fxbug.dev/106473): Product bundles should already be
-        # fetched after checkout.
-        "product_bundle": attr.string(
-            doc = "Specify a product bundle name for provisioning the `test_target`.",
-        ),
-        "local_product_bundle": attr.label(
+        "product_bundle": attr.label(
             doc = "Specify a product bundle target for provisioning the `test_target`.",
             providers = [FuchsiaProductBundleInfo],
         ),
