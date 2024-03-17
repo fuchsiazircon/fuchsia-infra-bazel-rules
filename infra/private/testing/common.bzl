@@ -23,17 +23,6 @@ BUILDDEF = struct(
         "manual",
     ],
     attrs = {
-        "_resolve_orchestrate_manifest": attr.label(
-            doc = "A label used to resolve the product bundle in the orchestrate manifest.",
-            default = "//infra/tools:resolve_orchestrate_manifest",
-            executable = True,
-            cfg = "target",
-        ),
-        "_bazel_sdk_resolve_file": attr.label(
-            doc = "A label to the bazel_sdk.resolved file, used for fallback sdk versions when fetching product bundles.",
-            default = "//manifests:bazel_sdk.resolved",
-            allow_single_file = True,
-        ),
         "_negate_tool": attr.label(
             doc = "A tool that negates the test result of orchestrate, used internally to catch false-negatives.",
             default = "//infra/tools:negate",
@@ -63,24 +52,33 @@ BUILDDEF = struct(
     },
 )
 
+def _serialize_uri(path):
+    return path.path if type(path) == "File" else path
+
 def test_group_primary_key(ctx, environment):
-    """Calculates the primary key string for a test group.
+    """Calculates the primary key identifier string for a test group.
 
     This can be used in 2 ways:
     1. Determining which test groups can be safely merged/sharded together.
     2. Declaring collision-proof file paths for generated manifest paths.
+
+    Args:
+        ctx: A rule ctx.
+        environment: The test group's FuchsiaTestEnvironmentInfo.
+    Returns:
+        A unique string indentifier corresponding with that environment.
     """
-    pb_str = ""
-    if environment.product_bundle:
-        pb_str = "_" + environment.product_bundle.short_path.replace("/", ".") if (
-            type(environment.product_bundle) == "File"
-        ) else environment.product_bundle
-    return "%s_%s_%s%s.%d" % (
+    pb = environment.product_bundle
+    return "%s%s_%s.%d" % (
         ctx.attr.name,
-        environment.exec_cpu,
+        "_" + pb.product_name if pb else "",
         environment.test_target.name,
-        pb_str,
-        hash(",".join(environment.experiments)),
+        hash(json.encode({
+            "label": str(ctx.label),
+            "exec_cpu": environment.exec_cpu,
+            "experiments": environment.experiments,
+            "product_bundle": pb and _serialize_uri(pb.product_bundle),
+        })),
     )
 
 def generate_FuchsiaTestGroupInfo(*, ctx, environment, runfiles, **kwargs):
@@ -155,23 +153,28 @@ def write_test_manifests(ctx, *test_groups):
         } for group in test_groups],
     })))
 
+    def _get_local_pb(group):
+        return None if (
+            group.environment.product_bundle.is_remote
+        ) else _serialize_uri(group.environment.product_bundle.product_bundle)
+
+    def _get_remote_pb(group):
+        return group.environment.product_bundle.product_bundle if (
+            group.environment.product_bundle.is_remote
+        ) else None
+
     # Write each test group's manifests.
     sdk = ctx.toolchains["@fuchsia_sdk//fuchsia:toolchain"]
     for group in test_groups:
         # Generate orchestrate manifest.
-        orchestrate_intermediate_manifest = ctx.actions.declare_file("intermediate_" + group.orchestrate_manifest.basename)
-        ctx.actions.write(orchestrate_intermediate_manifest, json.encode_indent(filter({
+        ctx.actions.write(group.orchestrate_manifest, json.encode_indent(filter({
             "experiments": group.environment.experiments,
             "hardware": {
                 "ffx_path": sdk.ffx.path,
                 "build_ids": [],
                 "package_archives": [],
-                "product_bundle": None if (
-                    type(group.environment.product_bundle) == "File"
-                ) else group.environment.product_bundle,
-                "local_pb": group.environment.product_bundle.path if (
-                    type(group.environment.product_bundle) == "File"
-                ) else None,
+                "transfer_url": _get_remote_pb(group),
+                "local_pb": _get_local_pb(group),
                 "cipd": {
                     "openssh-portable": "fuchsia/third_party/openssh-portable/linux-amd64:latest",
                 },
@@ -180,34 +183,14 @@ def write_test_manifests(ctx, *test_groups):
                 "ffx_path": sdk.ffx.path,
                 "build_ids": [],
                 "package_archives": [],
-                "product_bundle": None if (
-                    type(group.environment.product_bundle) == "File"
-                ) else group.environment.product_bundle,
-                "local_pb": group.environment.product_bundle.path if (
-                    type(group.environment.product_bundle) == "File"
-                ) else None,
+                "transfer_url": _get_remote_pb(group),
+                "local_pb": _get_local_pb(group),
                 "cipd": {},
             } if group.environment.test_target.is_emulator else None,
             "host": {
                 "cipd": {},
             } if group.environment.test_target.is_host else None,
         })))
-        bazel_sdk_resolve_file = ctx.files._bazel_sdk_resolve_file[0]
-        ctx.actions.run(
-            outputs = [group.orchestrate_manifest],
-            inputs = [orchestrate_intermediate_manifest, sdk.ffx, bazel_sdk_resolve_file],
-            executable = ctx.executable._resolve_orchestrate_manifest,
-            arguments = [
-                "--intermediate-manifest",
-                orchestrate_intermediate_manifest.path,
-                "--toolchain-sdk-version",
-                sdk.sdk_id,
-                "--fallback-sdk-versions",
-                bazel_sdk_resolve_file.path,
-                "--output",
-                group.orchestrate_manifest.path,
-            ],
-        )
 
         # Generate subrunner manifest.
         ctx.actions.write(group.subrunner_manifest, json.encode_indent(filter({

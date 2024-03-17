@@ -2,8 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-# TODO(b/322751398): Add WORKSPACE.bazel to this directory.
-
 load(
     "@fuchsia_infra//infra:infra.bzl",
     "FUCHSIA_TEST_TARGET",
@@ -62,7 +60,7 @@ fuchsia_host_test_group(
 
 fuchsia_test_group(
     name = "tests_qemu",
-    product_bundle = "core.x64",
+    product_bundle = "@fuchsia_products//:core.x64",
     test_target = FUCHSIA_TEST_TARGET.QEMU,
     deps = x86_64_target_tests,
 )
@@ -70,7 +68,7 @@ fuchsia_test_group(
 fuchsia_test_group(
     name = "tests_qemu_asan",
     asan_enabled = True,
-    product_bundle = "core.x64",
+    product_bundle = "@fuchsia_products//:core.x64",
     test_target = FUCHSIA_TEST_TARGET.QEMU,
     # Run the common tests as well as our additional asan test
     deps = x86_64_target_tests + [
@@ -80,7 +78,7 @@ fuchsia_test_group(
 
 fuchsia_test_group(
     name = "tests_vim3",
-    product_bundle = "core.vim3",
+    product_bundle = "@fuchsia_products//:core.vim3",
     test_target = FUCHSIA_TEST_TARGET.VIM3,
     deps = arm64_target_tests,
 )
