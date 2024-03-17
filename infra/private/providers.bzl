@@ -35,7 +35,7 @@ FuchsiaTestEnvironmentInfo = provider(
     fields = {
         "exec_cpu": "The exec platform cpu to run tests (similar to host).",
         "test_target": "The TestTarget for the test group.",
-        "product_bundle": "The target fuchsia device's product bundle.",
+        "product_bundle": "The target fuchsia device's FuchsiaProductBundleInfo.",
         "experiments": "A list of experiments to enable for this test group.",
     },
 )
