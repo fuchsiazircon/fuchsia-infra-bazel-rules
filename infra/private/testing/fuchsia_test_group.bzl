@@ -20,6 +20,7 @@ def fuchsia_test_group(
         product_bundle,
         environment_setup = [],
         deps = [],
+        non_test_deps = [],
         asan_enabled = False,
         hermetic = True,
         tags = [],
@@ -62,6 +63,8 @@ def fuchsia_test_group(
         environment_setup: A list of target actions to run before tests.
           Requires `hermetic = False`.
         deps: A list of tests to run in this test group.
+        non_test_deps: Non-test runtime file dependencies to include in the
+          testing environment.
         asan_enabled: Whether to build the `deps` with asan.
         hermetic: Controls whether this test group is automatically resharded.
         tags: Typical meaning in Bazel.
@@ -91,6 +94,7 @@ def fuchsia_test_group(
         local_product_bundle = local_product_bundle,
         environment_setup = environment_setup,
         deps = deps,
+        non_test_deps = non_test_deps + ["@fuchsia_sdk//:all_files"],
         hermetic = hermetic,
         asan_enabled = asan_enabled,
         tags = tags + BUILDDEF.tags,
@@ -164,9 +168,9 @@ def _fuchsia_test_group_impl(ctx):
         ),
         runfiles = [
             ctx.attr._run_tests_tool,
-            _runfiles_for_test_target(sdk, test_target),
             local_pb,
             ctx.attr.environment_setup,
+            ctx.attr.non_test_deps,
             ctx.attr.deps,
         ],
         environment_setup = [
@@ -230,32 +234,6 @@ def _validate_direct_dependencies(test_target, deps):
                     expected_cpu,
                 ))
 
-def _runfiles_for_test_target(sdk, test_target):
-    runfiles = []
-
-    # Common runfiles for testing on fuchsia.
-    if test_target.is_fuchsia:
-        runfiles += [
-            sdk.ffx,
-            sdk.sdk_manifest,
-
-            # Needed for ffx log.
-            sdk.symbolizer,
-            sdk.symbolizer_manifest,
-            sdk.symbol_index_config,
-        ]
-
-    # Needed to launch an emulator.
-    if test_target.is_emulator:
-        runfiles += [
-            sdk.aemu_runfiles,
-            sdk.fvm,
-            sdk.fvm_manifest,
-            sdk.zbi,
-            sdk.zbi_manifest,
-        ]
-    return runfiles
-
 def _local_test_orchestration_executable(ctx, test_manifest):
     """Generates an executable capable of running the global test manifest."""
 
@@ -311,6 +289,9 @@ fuchsia_test_group_test = rule(
         ),
         "asan_enabled": attr.bool(
             doc = "Determines if the tests in this group should run under ASAN.",
+        ),
+        "non_test_deps": attr.label_list(
+            doc = "Non-test runtime file dependencies to include in the testing environment.",
         ),
         "experiments_INTERNAL_USE_ONLY": attr.string_list(
             doc = "Configure experiments to enable for this test group. Unsupported, for internal use only.",
