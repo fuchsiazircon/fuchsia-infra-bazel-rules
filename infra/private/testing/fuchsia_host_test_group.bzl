@@ -13,6 +13,7 @@ def fuchsia_host_test_group(
         name,
         environment_setup = [],
         deps = [],
+        non_test_deps = [],
         asan_enabled = False,
         hermetic = True,
         tags = [],
@@ -46,6 +47,8 @@ def fuchsia_host_test_group(
         environment_setup: A list of target actions to run before tests.
           Requires `hermetic = False`.
         deps: A list of tests to run in this test group.
+        non_test_deps: Non-test runtime file dependencies to include in the
+          testing environment.
         asan_enabled: Whether to build the `deps` with asan.
         hermetic: Controls whether this test group is automatically resharded.
         tags: Typical meaning in Bazel.
@@ -57,6 +60,7 @@ def fuchsia_host_test_group(
         product_bundle = None,
         environment_setup = environment_setup,
         deps = deps,
+        non_test_deps = non_test_deps,
         hermetic = hermetic,
         asan_enabled = asan_enabled,
         tags = tags + BUILDDEF.tags,
