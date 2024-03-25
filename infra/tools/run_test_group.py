@@ -97,6 +97,8 @@ def run_test_group(
 
     failed_tests = []
 
+    subprocess.check_call(["cat", "/etc/botanist/config.json"])
+
     try:
         # Change working directory to the test group's execroot.
         os.chdir(execroot)
