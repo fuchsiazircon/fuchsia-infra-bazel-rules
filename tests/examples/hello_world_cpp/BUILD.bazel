@@ -13,7 +13,6 @@ load(
     "fuchsia_test_component",
     "fuchsia_test_package",
     "fuchsia_unittest_package",
-    "if_fuchsia",
 )
 
 #
@@ -51,6 +50,16 @@ fuchsia_package(
 #
 ## Example of a hello world test
 #
+cc_test(
+    name = "hello_test_host",
+    size = "small",
+    srcs = ["hello_test.cc"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_google_googletest//:gtest_main",
+    ],
+)
+
 fuchsia_cc_test(
     name = "hello_test",
     size = "small",
@@ -58,10 +67,9 @@ fuchsia_cc_test(
     visibility = ["//visibility:public"],
     deps = [
         "@com_google_googletest//:gtest_main",
-    ] + if_fuchsia([
         "@fuchsia_sdk//pkg/fdio",
         "@fuchsia_sdk//pkg/syslog",
-    ]),
+    ],
 )
 
 cc_test(
@@ -77,22 +85,22 @@ cc_test(
 fuchsia_unittest_package(
     name = "test_pkg.x86_64",
     package_name = "hello_world_cpp_tests",
+    fuchsia_api_level = "HEAD",
     platform = fuchsia_platforms.x64,
     unit_tests = [
         ":hello_test",
     ],
-    fuchsia_api_level = "HEAD",
     visibility = ["//visibility:public"],
 )
 
 fuchsia_unittest_package(
     name = "test_pkg.arm64",
     package_name = "hello_world_cpp_tests",
+    fuchsia_api_level = "HEAD",
     platform = fuchsia_platforms.arm64,
     unit_tests = [
         ":hello_test",
     ],
-    fuchsia_api_level = "HEAD",
     visibility = ["//visibility:public"],
 )
 
@@ -126,10 +134,10 @@ fuchsia_test_component(
 fuchsia_test_package(
     name = "death_test_pkg",
     package_name = "hello_cpp_death_test",
+    fuchsia_api_level = "HEAD",
     platform = fuchsia_platforms.x64,
     test_components = [
         ":hello_death_test_component",
     ],
-    fuchsia_api_level = "HEAD",
     visibility = ["//visibility:public"],
 )
