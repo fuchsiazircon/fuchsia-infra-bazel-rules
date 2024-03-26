@@ -30,7 +30,7 @@ fuchsia_debug_symbol_cipd_release(
 
 # Sets the tests that will run in all host-side the test groups.
 host_tests = [
-    "//tests/examples/hello_world_cpp:hello_test_native",
+    "//tests/examples/hello_world_cpp:hello_test_host",
 ]
 
 # Sets the tests that will run in all target-side the test groups.
