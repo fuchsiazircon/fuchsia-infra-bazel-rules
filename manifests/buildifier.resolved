@@ -2,17 +2,17 @@
 # Do not modify manually. All changes will be overwritten.
 
 infra/3pp/tools/buildifier/linux-amd64
-	version:2@v6.4.0
-	p7jhqq6pIjJbVTYUNcJrAvtHiP3dDZDHbp_NHgju-iQC
+	version:2@v7.1.0
+	swcJ0ngWM6Gy5gBdFh5WOp0aqMq7dqVNvwmrhY12xd8C
 
 infra/3pp/tools/buildifier/linux-arm64
-	version:2@v6.4.0
-	AMz8s1cSq9PURrAaorxtshNVmt5JdOjyQ6OQ5Bj1AFYC
+	version:2@v7.1.0
+	f5Zm8WSFecS3ZTcWGGS-BvT_14xG-0T9OvWX6kF3JTgC
 
 infra/3pp/tools/buildifier/mac-amd64
-	version:2@v6.4.0
-	wMGPKfscy53-8M3R4PmP_Iwb8b8r-XXF3bEwPCtJzx4C
+	version:2@v7.1.0
+	G-zdxDiebx3nCxl9ffpTmdpNGW-vIkfOImjokymTZEwC
 
 infra/3pp/tools/buildifier/mac-arm64
-	version:2@v6.4.0
-	0fTgVAqGao6QmKDT-yX4Mi9vnvL061yu1V5Ff1M51MoC
+	version:2@v7.1.0
+	2bRyEpGd3o0H6o9SYfqEW31Y8W4N5YmlLyb-942peoQC
