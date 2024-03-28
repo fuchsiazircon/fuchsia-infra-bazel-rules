@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddfbd873_c8ddf27d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-03-28T03:54:19Z",
+      "side": 1,
+      "message": "@olivernewman@google.com For a longer term solution... Do you think it would be reasonable to roll the `cas` tool to `fuchsia-infra-bazel-rules` and do an archive/download to avoid these tricky edge-cases and match infra behavior?",
+      "revId": "42ecd892f8a2e968597b89aa0ff0f72a9289a10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
