@@ -92,6 +92,12 @@ def make_sandbox(base_dir, paths, strategy):
                 else:
                     src = src.parent / src_link
 
+                # Ignore danging symlinks. This replicates CAS's behavior when
+                # TreeSymlinkOpts.FollowsTarget is true. See:
+                # https://github.com/bazelbuild/remote-apis-sdks/blob/bcc51f0/go/pkg/client/tree.go#L315-L317
+                if not src.exists():
+                    continue
+
                 # Preserve symlinks if their target will also be copied into the
                 # sandbox, even for the copy sandbox strategy. This is because
                 # python tools dependencies need to follow symlinks to locate
@@ -100,6 +106,7 @@ def make_sandbox(base_dir, paths, strategy):
                 if relsrc and relsrc in paths:
                     dest.symlink_to(sandbox_dir / relsrc)
                     continue
+
             shutil.copy2(src, dest)
         else:
             dest.symlink_to(src)
