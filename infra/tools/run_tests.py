@@ -38,9 +38,17 @@ def parse_args():
     return parser.parse_args()
 
 
+def _is_valid_symlink(file: Path) -> bool:
+    # Used to protect against danging symlinks.
+    # This allows us to ignore these, replicating CAS's behavior when
+    # TreeSymlinkOpts.FollowsTarget is true. See:
+    # https://github.com/bazelbuild/remote-apis-sdks/blob/bcc51f0/go/pkg/client/tree.go#L315-L317
+    return file.is_symlink() and file.exists()
+
+
 def _expand_symlinks(files: Iterable[Path]) -> List[Path]:
     return (
-        _expand_symlinks([file.readlink() for file in files if file.is_symlink()])
+        _expand_symlinks([file.readlink() for file in files if _is_valid_symlink(file)])
         + list(files)
         if files
         else []
@@ -86,6 +94,9 @@ def make_sandbox(base_dir, paths, strategy):
         dest.parent.mkdir(parents=True, exist_ok=True)
         if strategy == "copy":
             if src.is_symlink():
+                if not _is_valid_symlink(src):
+                    continue
+
                 src_link = src.readlink()
                 if src_link.is_absolute():
                     src = src_link
