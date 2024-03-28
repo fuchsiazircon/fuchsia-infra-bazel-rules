@@ -17,10 +17,6 @@ BUILDDEF = struct(
         # to access ~/.local/share/Fuchsia/ffx/ or else it crashes.
         "no-sandbox",
         "no-cache",
-
-        # Mark test as manual so that `bazel test //...` doesn't run tests
-        # multiple times.
-        "manual",
     ],
     attrs = {
         "_negate_tool": attr.label(
