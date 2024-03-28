@@ -1,3 +1,3 @@
 $ResolvedVersions luci-auth.resolved
 $VerifiedPlatform linux-amd64 linux-arm64 mac-amd64 mac-arm64 windows-amd64 windows-arm64
-infra/tools/luci-auth/${platform} git_revision:1cfcfd95c32720dd8692dac179e585f9725dc8d9
+infra/tools/luci-auth/${platform} git_revision:3a622568e4aaf83babb8c3d073f2b92d44fd6b99
