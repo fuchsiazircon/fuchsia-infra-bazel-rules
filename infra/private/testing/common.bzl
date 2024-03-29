@@ -69,12 +69,12 @@ def test_group_primary_key(ctx, environment):
         ctx.attr.name,
         "_" + pb.product_name if pb else "",
         environment.test_target.name,
-        hash(json.encode({
+        abs(hash(json.encode({
             "label": str(ctx.label),
             "exec_cpu": environment.exec_cpu,
             "experiments": environment.experiments,
             "product_bundle": pb and _serialize_uri(pb.product_bundle),
-        })),
+        }))),
     )
 
 def generate_FuchsiaTestGroupInfo(*, ctx, environment, runfiles, **kwargs):
@@ -93,7 +93,7 @@ def generate_FuchsiaTestGroupInfo(*, ctx, environment, runfiles, **kwargs):
             ctx,
             orchestrate_manifest,
             subrunner_manifest,
-            ctx.executable._luci_auth_tool,
+            ctx.executable._luci_auth_tool if "luci-auth" in environment.experiments else None,
             ctx.executable._orchestrate_tool,
             ctx.attr._run_test_group_tool,
             ctx.attr._negate_tool,
@@ -126,7 +126,7 @@ def write_test_manifests(ctx, *test_groups):
             ],
             # Used for local test group execution to emulate a swarming
             # environment.
-            "luci_auth_tool": ctx.executable._luci_auth_tool.path,
+            "luci_auth_tool": ctx.executable._luci_auth_tool.path if "luci-auth" in group.environment.experiments else None,
             "command": ([
                 ctx.executable._negate_tool.path,
             ] if "expect-test-failures" in group.environment.experiments else []) + ([
@@ -135,11 +135,11 @@ def write_test_manifests(ctx, *test_groups):
                 "-scopes",
                 "https://www.googleapis.com/auth/cloud-platform%20https://www.googleapis.com/auth/userinfo.email",
                 "--",
+            ] if "luci-auth" in group.environment.experiments else []) + [
                 ctx.executable._orchestrate_tool.path,
                 "run",
                 "-input=" + group.orchestrate_manifest.path,
                 "--",
-            ] if "orchestrate" in group.environment.experiments else []) + [
                 ctx.executable._run_test_group_tool.path,
                 "--manifest",
                 group.subrunner_manifest.path,

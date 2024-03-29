@@ -9,8 +9,8 @@ DEFAULT_EXPERIMENTS = [
     # Schedule all test groups by default.
     "schedule",
 
-    # Run orchestrate as the entrypoint for test orchestration.
-    "orchestrate",
+    # Enable luci-auth.
+    "luci-auth",
 ]
 
 # TODO(b/315215669): Once all of these experiments are removed/disabled,
