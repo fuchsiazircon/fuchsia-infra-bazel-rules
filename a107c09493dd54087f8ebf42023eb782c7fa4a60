@@ -22,6 +22,30 @@
       },
       "revId": "a107c09493dd54087f8ebf42023eb782c7fa4a60",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "769a0717_47cfb5f2",
+        "filename": "infra/private/testing/fuchsia_host_test_group.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-03-29T21:09:46Z",
+      "side": 1,
+      "message": "It does. They cancel each other out in this function: https://fuchsia.googlesource.com/fuchsia-infra-bazel-rules/+/refs/heads/main/infra/private/testing/flags.bzl#29",
+      "parentUuid": "e1943bf2_6561a3ad",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 42
+      },
+      "revId": "a107c09493dd54087f8ebf42023eb782c7fa4a60",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
