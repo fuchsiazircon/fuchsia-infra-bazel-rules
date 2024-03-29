@@ -23,6 +23,7 @@ def fuchsia_test_group(
         non_test_deps = [],
         asan_enabled = False,
         hermetic = True,
+        luci_auth_enabled = True,
         tags = [],
         **kwargs):
     """Defines a collection of tests that can be run against a fuchsia target.
@@ -67,6 +68,9 @@ def fuchsia_test_group(
           testing environment.
         asan_enabled: Whether to build the `deps` with asan.
         hermetic: Controls whether this test group is automatically resharded.
+        luci_auth_enabled: Whether to use luci-auth. Required for fetching
+          internal product bundles, downloading certain packages from CIPD, and
+          ResultDB test reporting.
         tags: Typical meaning in Bazel.
         **kwargs: extra attributes to pass along to the build rule.
     """
@@ -76,6 +80,10 @@ def fuchsia_test_group(
         fail("Please use `fuchsia_host_test_group` instead.")
     if not _test_target.is_fuchsia:
         fail("Incompatible test target: `%s`" % _test_target.key)
+
+    experiments = kwargs.pop("experiments_INTERNAL_USE_ONLY", [])
+    if not luci_auth_enabled:
+        experiments.append("no-luci-auth")
 
     fuchsia_test_group_test(
         name = name,
@@ -87,6 +95,7 @@ def fuchsia_test_group(
         hermetic = hermetic,
         asan_enabled = asan_enabled,
         tags = tags + BUILDDEF.tags,
+        experiments_INTERNAL_USE_ONLY = experiments,
         **kwargs
     )
 
