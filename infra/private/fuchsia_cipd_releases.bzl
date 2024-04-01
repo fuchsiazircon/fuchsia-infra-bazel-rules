@@ -74,6 +74,7 @@ def _fuchsia_cipd_releases_impl(ctx):
             files = depset(ctx.files.deps),
         ),
         FuchsiaCIPDReleaseInfo(manifests = cipd_manifests),
+        OutputGroupInfo(cipd_manifests = cipd_manifests),
     ]
 
 _fuchsia_cipd_releases = rule(
