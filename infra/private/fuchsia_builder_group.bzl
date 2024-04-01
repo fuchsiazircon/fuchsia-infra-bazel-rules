@@ -11,11 +11,8 @@ load(
     "FuchsiaCIPDReleaseInfo",
     "FuchsiaTestGroupInfo",
 )
-load(
-    ":utils.bzl",
-    "collect_runfiles",
-)
-load("//infra/private/testing:fuchsia_tests.bzl", "merge_test_groups")
+load(":utils.bzl", "collect_runfiles")
+load("//infra/private/testing:fuchsia_tests.bzl", "fuchsia_all_test", "merge_test_groups")
 load("//infra/private/testing:common.bzl", "BUILDDEF")
 
 def _compilation_mode_transition_impl(settings, attr):
@@ -60,7 +57,11 @@ def _fuchsia_builder_group_impl(ctx):
             ),
             runfiles = collect_runfiles(ctx, manifest, test_groups.runfiles, ctx.attr.cipd_uploads),
         ),
-        FuchsiaBuilderGroupInfo(manifest = manifest),
+        FuchsiaBuilderGroupInfo(
+            manifest = manifest,
+            testing_manifest = test_groups.manifest,
+        ),
+        OutputGroupInfo(builder_manifest = depset([manifest])),
     ]
 
 _fuchsia_builder_group = rule(
@@ -79,7 +80,7 @@ _fuchsia_builder_group = rule(
             providers = [[FuchsiaCIPDManifestInfo], [FuchsiaCIPDReleaseInfo]],
         ),
         "compilation_mode": attr.string(
-            doc = """The default compilation mode to build all builder targets with. Defaults to opt.""",
+            doc = "The default compilation mode to build all builder targets with. Defaults to opt.",
             values = ["opt", "dbg", "fastbuild"],
             default = "opt",
         ),
@@ -89,5 +90,14 @@ _fuchsia_builder_group = rule(
     } | BUILDDEF.attrs,
 )
 
-def fuchsia_builder_group(**kwargs):
-    _fuchsia_builder_group(testonly = True, **kwargs)
+def fuchsia_builder_group(*, name, **kwargs):
+    _fuchsia_builder_group(
+        name = name,
+        testonly = True,
+        **kwargs
+    )
+
+    fuchsia_all_test(
+        name = "%s.test_all" % name,
+        builder_group = name,
+    )

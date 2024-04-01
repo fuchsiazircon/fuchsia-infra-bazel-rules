@@ -45,6 +45,12 @@ BUILDDEF = struct(
             executable = True,
             cfg = "target",
         ),
+        "_run_tests_tool": attr.label(
+            doc = "The command used to run all test groups for local test orchestration only, before _run_test_group_tool.",
+            default = "//infra/tools:run_tests",
+            executable = True,
+            cfg = "target",
+        ),
     },
 )
 
@@ -234,3 +240,35 @@ def _scheduling_dimensions(group_environment):
         }
     else:
         fail("Unsupported test_target `%s`." % test_target.key)
+
+def local_test_orchestration_executable(ctx, test_manifest):
+    """Generates an executable capable of running the global test manifest.
+
+    Args:
+        ctx: The rule ctx.
+        test_manifest: The global testing manifest.
+    Returns:
+        An executable and runfiles to include in DefaultInfo.
+    """
+
+    # Generate an executable for running the test groups.
+    executable = ctx.actions.declare_file("run_%s.sh" % ctx.attr.name)
+
+    ctx.actions.write(
+        executable,
+        """#!/bin/bash
+        %s --manifest %s $@""" % (
+            WORKSPACE_OUTPUT_BASE + "/" + get_project_execroot(ctx) + "/" + ctx.executable._run_tests_tool.path,
+            WORKSPACE_OUTPUT_BASE + "/" + get_project_execroot(ctx) + "/" + test_manifest.path,
+        ),
+        is_executable = True,
+    )
+
+    # Collect runfiles for the executable.
+    runfiles = collect_runfiles(
+        ctx,
+        executable,
+        test_manifest,
+        ctx.attr._run_tests_tool,
+    )
+    return executable, runfiles

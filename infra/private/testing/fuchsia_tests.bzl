@@ -5,8 +5,8 @@
 """Exposes a utility function for merging test groups to `fuchsia_builder_group`."""
 
 load("//infra/private:utils.bzl", "collect_runfiles")
-load("//infra/private:providers.bzl", "FuchsiaTestGroupInfo")
-load(":common.bzl", "generate_FuchsiaTestGroupInfo", "test_group_primary_key", "write_test_manifests")
+load("//infra/private:providers.bzl", "FuchsiaBuilderGroupInfo", "FuchsiaTestGroupInfo")
+load(":common.bzl", "BUILDDEF", "generate_FuchsiaTestGroupInfo", "local_test_orchestration_executable", "test_group_primary_key", "write_test_manifests")
 
 def merge_test_groups(ctx, test_group_targets):
     # Collect all test groups providers.
@@ -47,3 +47,30 @@ def _coalesce_test_groups(ctx, test_groups):
         if "schedule" in groups[0].environment.experiments
     ]
     return coalesed_test_groups, [group.runfiles for group in coalesed_test_groups]
+
+def _fuchsia_all_test_impl(ctx):
+    testing_manifest = ctx.attr.builder_group[FuchsiaBuilderGroupInfo].testing_manifest
+    executable, executable_runfiles = local_test_orchestration_executable(ctx, testing_manifest)
+    return [
+        DefaultInfo(
+            executable = executable,
+            runfiles = collect_runfiles(
+                ctx,
+                ctx.attr.builder_group,
+                executable_runfiles,
+            ),
+        ),
+    ]
+
+fuchsia_all_test = rule(
+    implementation = _fuchsia_all_test_impl,
+    doc = "Allows all of the sharded test_groups used in fuchsia_builder_groups to be tested sequentially.",
+    attrs = {
+        "builder_group": attr.label(
+            doc = "A fuchsia_builder_group target.",
+            providers = [FuchsiaBuilderGroupInfo],
+            mandatory = True,
+        ),
+    } | BUILDDEF.attrs,
+    test = True,
+)

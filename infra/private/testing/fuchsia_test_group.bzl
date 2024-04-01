@@ -6,10 +6,9 @@
 
 #TODO: Make this not private
 load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaPackageInfo", "FuchsiaProductBundleInfo", "FuchsiaRunnableInfo")
-load("@fuchsia_infra_workspace//:workspace_info.bzl", "WORKSPACE_OUTPUT_BASE")
 load("//infra/private:providers.bzl", "FuchsiaTestEnvironmentInfo")
-load("//infra/private:utils.bzl", "collect_runfiles", "get_project_execroot", "get_target_execroot")
-load(":common.bzl", "BUILDDEF", "generate_FuchsiaTestGroupInfo", "write_test_manifests")
+load("//infra/private:utils.bzl", "get_target_execroot")
+load(":common.bzl", "BUILDDEF", "generate_FuchsiaTestGroupInfo", "local_test_orchestration_executable", "write_test_manifests")
 load(":flags.bzl", "ENABLED_EXPERIMENTS", "get_effective_experiments")
 load(":fuchsia_test_target.bzl", "TestTarget")
 
@@ -181,7 +180,7 @@ def _fuchsia_test_group_impl(ctx):
     test_manifest = write_test_manifests(ctx, test_group)
 
     # Generate the local test orchestration executable for replicating infra testing.
-    executable, executable_runfiles = _local_test_orchestration_executable(ctx, test_manifest)
+    executable, executable_runfiles = local_test_orchestration_executable(ctx, test_manifest)
 
     return [
         test_group,
@@ -220,31 +219,6 @@ def _validate_direct_dependencies(test_target, deps):
                     expected_cpu,
                 ))
 
-def _local_test_orchestration_executable(ctx, test_manifest):
-    """Generates an executable capable of running the global test manifest."""
-
-    # Generate an executable for running the test groups.
-    executable = ctx.actions.declare_file("run_%s.sh" % ctx.attr.name)
-
-    ctx.actions.write(
-        executable,
-        """#!/bin/bash
-        %s --manifest %s $@""" % (
-            WORKSPACE_OUTPUT_BASE + "/" + get_project_execroot(ctx) + "/" + ctx.executable._run_tests_tool.path,
-            WORKSPACE_OUTPUT_BASE + "/" + get_project_execroot(ctx) + "/" + test_manifest.path,
-        ),
-        is_executable = True,
-    )
-
-    # Collect runfiles for the executable.
-    runfiles = collect_runfiles(
-        ctx,
-        executable,
-        test_manifest,
-        ctx.attr._run_tests_tool,
-    )
-    return executable, runfiles
-
 fuchsia_test_group_test = rule(
     implementation = _fuchsia_test_group_impl,
     doc = """Defines a collection of tests to be run together in a shared environment.""",
@@ -280,12 +254,6 @@ fuchsia_test_group_test = rule(
         ),
         "_allowlist_function_transition": attr.label(
             default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
-        ),
-        "_run_tests_tool": attr.label(
-            doc = "The command used to run all test groups for local test orchestration only, before _run_test_group_tool.",
-            default = "//infra/tools:run_tests",
-            executable = True,
-            cfg = "target",
         ),
     } | BUILDDEF.attrs,
     test = True,

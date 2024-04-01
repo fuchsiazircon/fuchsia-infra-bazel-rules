@@ -27,6 +27,7 @@ FuchsiaBuilderGroupInfo = provider(
     "A provider which provides the path to the manifest from the fuchsia_build_group rule",
     fields = {
         "manifest": "The path to the manifest",
+        "testing_manifest": "The global testing manifest capturing all the test groups in the build group.",
     },
 )
 
