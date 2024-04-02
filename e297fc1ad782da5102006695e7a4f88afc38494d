@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c18f16bf_7a2c086d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 36718
+      },
+      "writtenOn": "2024-04-02T21:50:46Z",
+      "side": 1,
+      "message": "Awesome!\n\nBummer that gerrit doesn\u0027t recognize the file moves, but LGTM",
+      "revId": "e297fc1ad782da5102006695e7a4f88afc38494d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
