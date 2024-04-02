@@ -22,6 +22,34 @@ def get_target_execroot(ctx, target):
     # See https://bazel.build/docs/output_directories.
     return target[DefaultInfo].files_to_run.runfiles_manifest.dirname + "/" + ctx.workspace_name
 
+ASAN_ATTRS = {
+    "asan_enabled": attr.bool(
+        doc = "Determines whether this target's deps should be built with ASAN.",
+    ),
+    "_allowlist_function_transition": attr.label(
+        default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
+    ),
+}
+
+def _build_with_asan_transition_impl(settings, attr):
+    current_features = settings["//command_line_option:features"]
+
+    # Don't add asan.
+    if not attr.asan_enabled:
+        return {}
+
+    # Don't add asan twice.
+    if "asan" in current_features:
+        return {}
+
+    return {"//command_line_option:features": current_features + ["asan"]}
+
+build_with_asan_transition = transition(
+    implementation = _build_with_asan_transition_impl,
+    inputs = ["//command_line_option:features"],
+    outputs = ["//command_line_option:features"],
+)
+
 def stub_executable(ctx):
     """Returns a stub executable that fails with a message."""
     executable_file = ctx.actions.declare_file(ctx.label.name + "_fail.sh")

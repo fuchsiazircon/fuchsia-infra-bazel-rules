@@ -2,10 +2,13 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-FuchsiaTestsManifestInfo = provider(
-    doc = "A provider which provides details about the tests manifest location.",
+"""@fuchsia_infra private providers."""
+
+FuchsiaBuilderGroupInfo = provider(
+    "A provider which provides the path to the manifest from the fuchsia_build_group rule",
     fields = {
-        "manifest": "The test manifest",
+        "manifest": "The path to the manifest",
+        "testing_manifest": "The global testing manifest capturing all the test groups in the build group.",
     },
 )
 
@@ -20,14 +23,6 @@ FuchsiaCIPDReleaseInfo = provider(
     doc = "A provider which provides all manifests related to cipd releasing.",
     fields = {
         "manifests": "The cipd manifests",
-    },
-)
-
-FuchsiaBuilderGroupInfo = provider(
-    "A provider which provides the path to the manifest from the fuchsia_build_group rule",
-    fields = {
-        "manifest": "The path to the manifest",
-        "testing_manifest": "The global testing manifest capturing all the test groups in the build group.",
     },
 )
 

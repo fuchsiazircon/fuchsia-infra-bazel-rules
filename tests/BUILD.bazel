@@ -5,27 +5,10 @@
 load(
     "@fuchsia_infra//infra:infra.bzl",
     "FUCHSIA_TEST_TARGET",
-    "fuchsia_artifact_cipd_release",
     "fuchsia_builder_group",
-    "fuchsia_debug_symbol_cipd_release",
+    "fuchsia_cipd_releases",
     "fuchsia_host_test_group",
     "fuchsia_test_group",
-)
-
-fuchsia_artifact_cipd_release(
-    name = "cipd_release",
-    pkg_name = "fuchsia/driver/test_cipd_package",
-    deps = [
-        "//tests/examples/hello_world_cpp:pkg",
-    ],
-)
-
-fuchsia_debug_symbol_cipd_release(
-    name = "debug_symbol_cipd_release",
-    pkg_name = "fuchsia/driver/test_cipd_package_debug_symbols",
-    deps = [
-        "//tests/examples/hello_world_cpp:pkg",
-    ],
 )
 
 # Sets the tests that will run in all host-side the test groups.
@@ -83,14 +66,20 @@ fuchsia_test_group(
     deps = arm64_target_tests,
 )
 
+fuchsia_cipd_releases(
+    name = "hello_world_cipd",
+    cipd_prefix = "experimental/fuchsia/drivers/hello_world",
+    include_asan_variant = True,
+    pkg = "//tests/examples/hello_world_cpp:pkg",
+)
+
 fuchsia_builder_group(
     name = "buildbot",
     build_only = [
         "//tests/examples/hello_world_cpp:pkg",
     ],
     cipd_uploads = [
-        ":cipd_release",
-        ":debug_symbol_cipd_release",
+        ":hello_world_cipd",
     ],
     test_groups = [
         ":tests_host",

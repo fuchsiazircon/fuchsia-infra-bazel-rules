@@ -17,7 +17,7 @@ def fuchsia_host_test_group(
         asan_enabled = False,
         hermetic = True,
         luci_auth_enabled = True,
-        tags = [],
+        tags = ["manual"],
         **kwargs):
     """Defines a collection of tests that can be run purely on the host.
 
@@ -50,11 +50,12 @@ def fuchsia_host_test_group(
         deps: A list of tests to run in this test group.
         non_test_deps: Non-test runtime file dependencies to include in the
           testing environment.
-        asan_enabled: Whether to build the `deps` with asan.
+        asan_enabled: Whether to build the `deps` and `environment_setup` with
+          asan.
         hermetic: Controls whether this test group is automatically resharded.
         luci_auth_enabled: Whether to use luci-auth. Required for ResultDB test
           reporting.
-        tags: Typical meaning in Bazel.
+        tags: Typical meaning in Bazel. Defaults to ["manual"].
         **kwargs: extra attributes to pass along to the build rule.
     """
     experiments = kwargs.pop("experiments_INTERNAL_USE_ONLY", [])

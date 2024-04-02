@@ -7,7 +7,7 @@
 #TODO: Make this not private
 load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaPackageInfo", "FuchsiaProductBundleInfo", "FuchsiaRunnableInfo")
 load("//infra/private:providers.bzl", "FuchsiaTestEnvironmentInfo")
-load("//infra/private:utils.bzl", "get_target_execroot")
+load("//infra/private:utils.bzl", "ASAN_ATTRS", "build_with_asan_transition", "get_target_execroot")
 load(":common.bzl", "BUILDDEF", "generate_FuchsiaTestGroupInfo", "local_test_orchestration_executable", "write_test_manifests")
 load(":flags.bzl", "ENABLED_EXPERIMENTS", "get_effective_experiments")
 load(":fuchsia_test_target.bzl", "TestTarget")
@@ -23,7 +23,7 @@ def fuchsia_test_group(
         asan_enabled = False,
         hermetic = True,
         luci_auth_enabled = True,
-        tags = [],
+        tags = ["manual"],
         **kwargs):
     """Defines a collection of tests that can be run against a fuchsia target.
 
@@ -65,12 +65,13 @@ def fuchsia_test_group(
         deps: A list of tests to run in this test group.
         non_test_deps: Non-test runtime file dependencies to include in the
           testing environment.
-        asan_enabled: Whether to build the `deps` with asan.
+        asan_enabled: Whether to build the `deps` and `environment_setup` with
+          asan.
         hermetic: Controls whether this test group is automatically resharded.
         luci_auth_enabled: Whether to use luci-auth. Required for fetching
           internal product bundles, downloading certain packages from CIPD, and
           ResultDB test reporting.
-        tags: Typical meaning in Bazel.
+        tags: Typical meaning in Bazel. Defaults to ["manual"].
         **kwargs: extra attributes to pass along to the build rule.
     """
 
@@ -97,25 +98,6 @@ def fuchsia_test_group(
         experiments_INTERNAL_USE_ONLY = experiments,
         **kwargs
     )
-
-def _build_with_asan_transition_impl(settings, attr):
-    current_features = settings["//command_line_option:features"]
-
-    # Don't add asan.
-    if not attr.asan_enabled:
-        return {}
-
-    # Don't add asan twice.
-    if "asan" in current_features:
-        return {}
-
-    return {"//command_line_option:features": current_features + ["asan"]}
-
-build_with_asan_transition = transition(
-    implementation = _build_with_asan_transition_impl,
-    inputs = ["//command_line_option:features"],
-    outputs = ["//command_line_option:features"],
-)
 
 def _fuchsia_test_group_impl(ctx):
     sdk = ctx.toolchains["@fuchsia_sdk//fuchsia:toolchain"]
@@ -243,18 +225,12 @@ fuchsia_test_group_test = rule(
         "hermetic": attr.bool(
             doc = "Controls whether this test group is automatically resharded.",
         ),
-        "asan_enabled": attr.bool(
-            doc = "Determines if the tests in this group should run under ASAN.",
-        ),
         "non_test_deps": attr.label_list(
             doc = "Non-test runtime file dependencies to include in the testing environment.",
         ),
         "experiments_INTERNAL_USE_ONLY": attr.string_list(
             doc = "Configure experiments to enable for this test group. Unsupported, for internal use only.",
         ),
-        "_allowlist_function_transition": attr.label(
-            default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
-        ),
-    } | BUILDDEF.attrs,
+    } | ASAN_ATTRS | BUILDDEF.attrs,
     test = True,
 )

@@ -13,75 +13,67 @@ fuchsia_artifact_cipd_release(
     ],
 )
 ```
-
 """
 
 load("@bazel_skylib//lib:paths.bzl", "paths")
 
 #TODO: make this provider public
 load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaPackageInfo")
-load(
-    ":providers.bzl",
-    "FuchsiaCIPDManifestInfo",
-)
-load(":utils.bzl", "get_project_execroot")
+load("//infra/private:utils.bzl", "ASAN_ATTRS", "build_with_asan_transition", "get_project_execroot")
+load("//infra/private:providers.bzl", "FuchsiaCIPDManifestInfo")
 
 def _fuchsia_artifact_cipd_release_impl(ctx):
     outfiles = []
     file_configs = []
 
-    cpu = ""
+    cpu = None
     for dep in ctx.attr.deps:
         package = dep[FuchsiaPackageInfo]
         far_file = package.far_file
         outfiles.append(far_file)
         file_configs.append({
-            "source": paths.join(
-                get_project_execroot(ctx),
-                far_file.path,
-            ),
+            "source": paths.join(get_project_execroot(ctx), far_file.path),
             "dest": package.package_name,
         })
-        if cpu != "" and cpu != package.fuchsia_cpu:
-            fail("fuchsia_cpu in packages need to be the same.")
-        cpu = package.fuchsia_cpu
+        cpu = cpu or package.fuchsia_cpu
+        if cpu != package.fuchsia_cpu:
+            fail("fuchsia_cpu in all packages need to be the same.")
 
     for src, dest in ctx.attr.extra_content.items():
-        if DefaultInfo in src:
-            files_list = src[DefaultInfo].files.to_list()
-            if not dest.endswith("/") and len(files_list) > 1:
-                fail("To map multiple files in %s, the content mapping %s should end with a slash to indicate a directory." % (ctx.label.name, dest))
+        files_list = src[DefaultInfo].files.to_list()
+        if not dest.endswith("/") and len(files_list) > 1:
+            fail("To map multiple files in %s, the content mapping %s should end with a slash to indicate a directory." % (ctx.label.name, dest))
 
-            if dest.startswith("/"):
-                dest = dest[1:]
+        if dest.startswith("/"):
+            dest = dest[1:]
 
-            for f in files_list:
-                d = dest
-                if dest.endswith("/"):
-                    d = d + f.basename
+        for f in files_list:
+            d = dest
+            if dest.endswith("/"):
+                d = d + f.basename
 
-                outfiles.append(f)
-                file_configs.append({
-                    "source": paths.join(get_project_execroot(ctx), f.path),
-                    "dest": "%s" % d,
-                })
+            outfiles.append(f)
+            file_configs.append({
+                "source": paths.join(get_project_execroot(ctx), f.path),
+                "dest": "%s" % d,
+            })
 
-    cipd_manifest = ctx.actions.declare_file("cipd_upload_manifest.json")
+    cipd_manifest = ctx.actions.declare_file("%s_cipd_upload_manifest.json" % ctx.attr.name)
     ctx.actions.write(
         output = cipd_manifest,
-        content = json.encode_indent({"pkg_name": ctx.attr.pkg_name.replace("{cpu}", cpu), "files": file_configs}),
+        content = json.encode_indent({
+            "pkg_name": ctx.attr.pkg_name.replace("{cpu}", cpu),
+            "files": file_configs,
+        }),
         is_executable = False,
     )
-    outfiles.append(cipd_manifest)
 
     return [
-        DefaultInfo(files = depset(direct = outfiles)),
-        FuchsiaCIPDManifestInfo(
-            manifest = cipd_manifest,
-        ),
+        DefaultInfo(files = depset(direct = [cipd_manifest] + outfiles)),
+        FuchsiaCIPDManifestInfo(manifest = cipd_manifest),
     ]
 
-fuchsia_artifact_cipd_release = rule(
+_fuchsia_artifact_cipd_release = rule(
     doc = "Create a cipd_upload_manifest.json which will be used for CIPD uploading.",
     implementation = _fuchsia_artifact_cipd_release_impl,
     attrs = {
@@ -91,16 +83,20 @@ fuchsia_artifact_cipd_release = rule(
         ),
         "deps": attr.label_list(
             mandatory = True,
+            allow_empty = False,
             doc = "Fuchsia package archives to upload.",
-            providers = [
-                FuchsiaPackageInfo,
-            ],
+            providers = [FuchsiaPackageInfo],
+            cfg = build_with_asan_transition,
         ),
         "extra_content": attr.label_keyed_string_dict(
             doc = """A map of dependencies and their destination in the CIPD package.
                      If a destination ends with a slash, it is assumed to be a directory""",
             mandatory = False,
             allow_files = True,
+            cfg = build_with_asan_transition,
         ),
-    },
+    } | ASAN_ATTRS,
 )
+
+def fuchsia_artifact_cipd_release(*, tags = ["manual"], **kwargs):
+    _fuchsia_artifact_cipd_release(tags = tags, **kwargs)

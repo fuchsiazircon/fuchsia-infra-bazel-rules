@@ -82,7 +82,6 @@ _fuchsia_builder_group = rule(
         "compilation_mode": attr.string(
             doc = "The default compilation mode to build all builder targets with. Defaults to opt.",
             values = ["opt", "dbg", "fastbuild"],
-            default = "opt",
         ),
         "_allowlist_function_transition": attr.label(
             default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
@@ -90,14 +89,29 @@ _fuchsia_builder_group = rule(
     } | BUILDDEF.attrs,
 )
 
-def fuchsia_builder_group(*, name, **kwargs):
+def fuchsia_builder_group(
+        *,
+        name,
+        build_only = [],
+        test_groups = [],
+        cipd_uploads = [],
+        compilation_mode = "opt",
+        tags = None,
+        **kwargs):
     _fuchsia_builder_group(
         name = name,
+        build_only = build_only,
+        test_groups = test_groups,
+        cipd_uploads = cipd_uploads,
+        compilation_mode = compilation_mode,
         testonly = True,
+        tags = tags or [],
         **kwargs
     )
 
     fuchsia_all_test(
         name = "%s.test_all" % name,
         builder_group = name,
+        tags = ["manual"] if (tags == None) else tags,
+        **kwargs
     )
