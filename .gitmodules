@@ -2,3 +2,11 @@
 	path = third_party/googletest
 	url = https://fuchsia.googlesource.com/third_party/github.com/google/googletest/
 	branch = sandbox/fuchsia_bazel_sdk
+[submodule "third_party/shac-project/checks-cpp"]
+	path = third_party/shac-project/checks-cpp
+	url = https://fuchsia.googlesource.com/shac-project/checks-cpp
+	branch = main
+[submodule "third_party/shac-project/checks-starlark"]
+	path = third_party/shac-project/checks-starlark
+	url = https://fuchsia.googlesource.com/shac-project/checks-starlark
+	branch = main
