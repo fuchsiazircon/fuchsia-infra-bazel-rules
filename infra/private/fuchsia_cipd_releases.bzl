@@ -20,7 +20,8 @@ def fuchsia_cipd_releases(
         pkg,
         cipd_pkg_name_base,
         extra_content = {},
-        asan_pkg = None):
+        asan_pkg = None,
+        **kwargs):
     fuchsia_artifact_cipd_release(
         name = name + "_artifact",
         pkg_name = paths.join(cipd_pkg_name_base, "{cpu}"),
@@ -28,6 +29,7 @@ def fuchsia_cipd_releases(
             pkg,
         ],
         extra_content = extra_content,
+        **kwargs
     )
 
     fuchsia_debug_symbol_cipd_release(
@@ -36,6 +38,7 @@ def fuchsia_cipd_releases(
         deps = [
             pkg,
         ],
+        **kwargs
     )
 
     if asan_pkg:
@@ -46,6 +49,7 @@ def fuchsia_cipd_releases(
                 asan_pkg,
             ],
             extra_content = extra_content,
+            **kwargs
         )
 
         fuchsia_debug_symbol_cipd_release(
@@ -54,6 +58,7 @@ def fuchsia_cipd_releases(
             deps = [
                 asan_pkg,
             ],
+            **kwargs
         )
 
     _fuchsia_cipd_releases(
@@ -65,6 +70,7 @@ def fuchsia_cipd_releases(
             ":" + name + "_artifact-asan",
             ":" + name + "_debug_symbol-asan",
         ],
+        **kwargs
     )
 
 def _fuchsia_cipd_releases_impl(ctx):
