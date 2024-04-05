@@ -34,6 +34,24 @@
       "parentUuid": "6c11711b_565e0bf8",
       "revId": "423dbdc45ee91ef2c695fc00c796c750b2b0d239",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58741547_0206ec53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-04-05T20:47:19Z",
+      "side": 1,
+      "message": "Actually I think this codepath should only be relevant for the shac recipe.\n\nSo assuming this codepath won\u0027t break `bazel_btu` (do you know if this is true?) you\u0027ll want to look into the shac checks recipe instead.",
+      "parentUuid": "354aac4e_04ce1587",
+      "revId": "423dbdc45ee91ef2c695fc00c796c750b2b0d239",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
