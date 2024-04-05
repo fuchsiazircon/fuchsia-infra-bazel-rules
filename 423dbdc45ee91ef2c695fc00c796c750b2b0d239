@@ -52,6 +52,42 @@
       "parentUuid": "354aac4e_04ce1587",
       "revId": "423dbdc45ee91ef2c695fc00c796c750b2b0d239",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d35019c_5b63b843",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 36718
+      },
+      "writtenOn": "2024-04-05T21:08:31Z",
+      "side": 1,
+      "message": "It shouldn\u0027t break `bazel_btu`",
+      "parentUuid": "58741547_0206ec53",
+      "revId": "423dbdc45ee91ef2c695fc00c796c750b2b0d239",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da60adec_1a0deccc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 36718
+      },
+      "writtenOn": "2024-04-05T21:08:31Z",
+      "side": 1,
+      "message": "It shouldn\u0027t affect bazel_btu. Adding the recurse attribute to the shac recipe may be the easiest solution.\nBut there\u0027s an opportunity to simplify things, which is always nice. I\u0027m going to give it a bit more thought, I\u0027ll send you a doc.",
+      "parentUuid": "58741547_0206ec53",
+      "revId": "423dbdc45ee91ef2c695fc00c796c750b2b0d239",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
