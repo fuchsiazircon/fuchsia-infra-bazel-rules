@@ -16,6 +16,24 @@
       "message": "LGTM, but looking at the paths in your example CL you may need to reland https://fxrev.dev/981600.",
       "revId": "423dbdc45ee91ef2c695fc00c796c750b2b0d239",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "354aac4e_04ce1587",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 36718
+      },
+      "writtenOn": "2024-04-05T20:42:42Z",
+      "side": 1,
+      "message": "Hmm I see.\nFrom your revert message, it looks like Chase had some concerns, so I won\u0027t pursue relanding that while he is OOO.\n\nI could work around it by adding the shac repos as submodules to the OOT repos directly. I\u0027ll see what that looks like, it may be more complicated than it\u0027s worth.",
+      "parentUuid": "6c11711b_565e0bf8",
+      "revId": "423dbdc45ee91ef2c695fc00c796c750b2b0d239",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
