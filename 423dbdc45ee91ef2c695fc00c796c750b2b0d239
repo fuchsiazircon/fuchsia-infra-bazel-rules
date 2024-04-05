@@ -88,6 +88,24 @@
       "parentUuid": "58741547_0206ec53",
       "revId": "423dbdc45ee91ef2c695fc00c796c750b2b0d239",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3194361_52886eb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-04-05T21:14:17Z",
+      "side": 1,
+      "message": "sure, sounds good. From what I remember the concerns that @chaselatta@google.com had were that this type of design precedence would have the potential of causing long checkout times later down the line.\n\nIn general, I think this means that we should be careful when including `devDependencies` as submodules. If git cannot effectively dedupe submodules maybe this means that submodules like @fuchsia_infra//third_party/googletest should really be `git_repository` definitions in `@fuchsia_infra//:WORKSPACE.bazel`.",
+      "parentUuid": "da60adec_1a0deccc",
+      "revId": "423dbdc45ee91ef2c695fc00c796c750b2b0d239",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
