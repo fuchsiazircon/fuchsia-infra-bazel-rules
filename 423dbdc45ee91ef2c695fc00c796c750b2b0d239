@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c11711b_565e0bf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-04-05T20:08:28Z",
+      "side": 1,
+      "message": "LGTM, but looking at the paths in your example CL you may need to reland https://fxrev.dev/981600.",
+      "revId": "423dbdc45ee91ef2c695fc00c796c750b2b0d239",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
