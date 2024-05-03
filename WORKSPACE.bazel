@@ -2,8 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-load(":workspace.bzl", "fuchsia_infra_workspace")
 load("//cipd:defs.bzl", "cipd_repository")
+load(":workspace.bzl", "fuchsia_infra_workspace")
 
 fuchsia_infra_workspace()
 
@@ -85,6 +85,18 @@ native_binary(
 """,
     cipd_bin = "@cipd_tool//:cipd",
     ensure_file = "//infra/tools:cipd_manifests/batchtester.ensure",
+)
+
+git_repository(
+    name = "checks-starlark",
+    remote = "https://fuchsia.googlesource.com/shac-project/checks-starlark/",
+    repo_mapping = {},
+)
+
+git_repository(
+    name = "checks-cpp",
+    remote = "https://fuchsia.googlesource.com/shac-project/checks-cpp/",
+    repo_mapping = {},
 )
 
 load("//shac:shac.bzl", "shac_deps")
