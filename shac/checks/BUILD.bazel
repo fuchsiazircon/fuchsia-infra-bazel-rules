@@ -2,11 +2,11 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+load("checks.bzl", "configure_checks", "shac_check")
+
 exports_files(glob(["*.star"]))
 
 exports_files(glob(["**/*.star"]))
-
-load("checks.bzl", "configure_checks", "shac_check")
 
 shac_check(
     name = "clang_format",
@@ -22,7 +22,7 @@ shac_check(
 
 shac_check(
     name = "buildifier",
-    check = ":bazel/buildifier.star",
+    check = "@checks-starlark//:register.star",
     tool = "@buildifier",
 )
 
