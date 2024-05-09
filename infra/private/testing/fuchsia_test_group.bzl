@@ -190,6 +190,10 @@ def _validate_direct_dependencies(test_target, deps):
             if test_target.is_host:
                 fail("%s is incompatible with `%s`" % (dep, test_target.key))
 
+            # The target cpu might not be known for prebuilt packages.
+            if not hasattr(dep[FuchsiaPackageInfo], "fuchsia_cpu"):
+                continue
+
             # `fuchsia_test_package` must be built against the correct cpu architecture.
             expected_cpu = test_target.fuchsia_cpu
             actual_cpu = dep[FuchsiaPackageInfo].fuchsia_cpu
