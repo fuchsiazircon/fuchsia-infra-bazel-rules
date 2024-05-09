@@ -44,6 +44,7 @@ FuchsiaTestGroupInfo = provider(
         "runfiles": "The total runfiles required by this test group.",
         "environment_setup": "A list of actions needed to setup the test environment, identical in structure to `tests`. " +
                              "These are only run once for all tests in the test group.",
+        "timeout_secs": "The timeout specified in seconds for this test group's actions; includes provisioning, environment setup, and testing.",
         "tests": "A list of test properties, including execution details and cpu.",
         "orchestrate_manifest": "The orchestration manifest file associated with this test group.",
         "subrunner_manifest": "The orchestration subrunner manifest file associated with this test group.",

@@ -19,6 +19,13 @@ BUILDDEF = struct(
         "no-cache",
     ],
     attrs = {
+        "_ffxluciauth_tool": attr.label(
+            doc = "A label to the ffxluciauth tool which is needed for `orchestrate` to download internal product bundles.",
+            default = "//infra/tools:ffxluciauth",
+            allow_single_file = True,
+            executable = True,
+            cfg = "target",
+        ),
         "_negate_tool": attr.label(
             doc = "A tool that negates the test result of orchestrate, used internally to catch false-negatives.",
             default = "//infra/tools:negate",
@@ -99,6 +106,7 @@ def generate_FuchsiaTestGroupInfo(*, ctx, environment, runfiles, **kwargs):
             ctx,
             orchestrate_manifest,
             subrunner_manifest,
+            ctx.executable._ffxluciauth_tool if "luci-auth" in environment.experiments else None,
             ctx.executable._luci_auth_tool if "luci-auth" in environment.experiments else None,
             ctx.executable._orchestrate_tool,
             ctx.attr._run_test_group_tool,
@@ -139,7 +147,11 @@ def write_test_manifests(ctx, *test_groups):
                 ctx.executable._luci_auth_tool.path,
                 "context",
                 "-scopes",
-                "https://www.googleapis.com/auth/cloud-platform%20https://www.googleapis.com/auth/userinfo.email",
+                "%20".join([
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/devstorage.read_write",
+                    "https://www.googleapis.com/auth/userinfo.email",
+                ]),
                 "--",
             ] if "luci-auth" in group.environment.experiments else []) + [
                 ctx.executable._orchestrate_tool.path,
@@ -150,8 +162,7 @@ def write_test_manifests(ctx, *test_groups):
                 "--manifest",
                 group.subrunner_manifest.path,
             ],
-            # TODO(https://fxbug.dev/106472): Don't hard code.
-            "timeout_secs": 3600,
+            "timeout_secs": group.timeout_secs,
         } for group in test_groups],
     })))
 
@@ -180,6 +191,9 @@ def write_test_manifests(ctx, *test_groups):
                 "cipd": {
                     "openssh-portable": "fuchsia/third_party/openssh-portable/linux-amd64:latest",
                 },
+                "ffxluciauth_path": ctx.executable._ffxluciauth_tool.path if (
+                    "luci-auth" in group.environment.experiments and _get_remote_pb(group)
+                ) else None,
             } if group.environment.test_target.is_hardware else None,
             "emulator": {
                 "ffx_path": sdk.ffx.path,
@@ -188,6 +202,9 @@ def write_test_manifests(ctx, *test_groups):
                 "transfer_url": _get_remote_pb(group),
                 "local_pb": _get_local_pb(group),
                 "cipd": {},
+                "ffxluciauth_path": ctx.executable._ffxluciauth_tool.path if (
+                    "luci-auth" in group.environment.experiments and _get_remote_pb(group)
+                ) else None,
             } if group.environment.test_target.is_emulator else None,
             "host": {
                 "cipd": {},
@@ -202,15 +219,11 @@ def write_test_manifests(ctx, *test_groups):
                 "name": setup_step.name,
                 "executable": setup_step.executable.short_path,
                 "execroot": setup_step.execroot,
-                # TODO(https://fxbug.dev/106472): Don't hard code.
-                "timeout_secs": 600,
             } for setup_step in group.environment_setup],
             "tests": [{
                 "name": test.name,
                 "executable": test.executable.short_path,
                 "execroot": test.execroot,
-                # TODO(https://fxbug.dev/106472): Don't hard code.
-                "timeout_secs": 600,
             } for test in group.tests],
         })))
 

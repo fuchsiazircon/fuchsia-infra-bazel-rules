@@ -6,6 +6,12 @@
 
 _INVALID_LABEL_CHARACTERS = "\"!%@^_#$&'()*+,;<=>?[]{|}~/".elems()
 
+def sum(nums):
+    total = 0
+    for n in nums:
+        total += n
+    return total
+
 def normalized_target_name(target):
     label = target.name.lower()
     for c in _INVALID_LABEL_CHARACTERS:
