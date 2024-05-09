@@ -41,6 +41,18 @@ def fuchsia_infra_workspace(**kwargs):
 
     maybe(
         repo_rule = cipd_repository,
+        name = "ffxluciauth",
+        cipd_bin = "@cipd_tool//:cipd",
+        ensure_file = "@fuchsia_infra//manifests:ffxluciauth.ensure",
+        build_file_content = """\
+exports_files(
+    glob(["**"]),
+)
+""",
+    )
+
+    maybe(
+        repo_rule = cipd_repository,
         name = "luci_auth",
         cipd_bin = "@cipd_tool//:cipd",
         ensure_file = "@fuchsia_infra//manifests:luci-auth.ensure",
