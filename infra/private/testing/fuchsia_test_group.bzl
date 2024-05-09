@@ -23,6 +23,7 @@ def fuchsia_test_group(
         asan_enabled = False,
         hermetic = True,
         luci_auth_enabled = True,
+        timeout_secs = 3600,
         tags = ["manual"],
         **kwargs):
     """Defines a collection of tests that can be run against a fuchsia target.
@@ -71,6 +72,9 @@ def fuchsia_test_group(
         luci_auth_enabled: Whether to use luci-auth. Required for fetching
           internal product bundles, downloading certain packages from CIPD, and
           ResultDB test reporting.
+        timeout_secs: The timeout in seconds for running this test group,
+          including provisioning and environment setup.
+          Defaults to 3600 (one hour).
         tags: Typical meaning in Bazel. Defaults to ["manual"].
         **kwargs: extra attributes to pass along to the build rule.
     """
@@ -96,6 +100,7 @@ def fuchsia_test_group(
         asan_enabled = asan_enabled,
         tags = tags + BUILDDEF.tags,
         experiments_INTERNAL_USE_ONLY = experiments,
+        timeout_secs = timeout_secs,
         **kwargs
     )
 
@@ -156,6 +161,7 @@ def _fuchsia_test_group_impl(ctx):
             )
             for dep in ctx.attr.deps
         ],
+        timeout_secs = ctx.attr.timeout_secs,
     )
 
     # Write test group configurations and a high level manifest.
@@ -189,6 +195,10 @@ def _validate_direct_dependencies(test_target, deps):
             # `fuchsia_test_package` cannot be run against host.
             if test_target.is_host:
                 fail("%s is incompatible with `%s`" % (dep, test_target.key))
+
+            # The target cpu might not be known for prebuilt packages.
+            if not hasattr(dep[FuchsiaPackageInfo], "fuchsia_cpu"):
+                continue
 
             # `fuchsia_test_package` must be built against the correct cpu architecture.
             expected_cpu = test_target.fuchsia_cpu
@@ -227,6 +237,9 @@ fuchsia_test_group_test = rule(
         ),
         "non_test_deps": attr.label_list(
             doc = "Non-test runtime file dependencies to include in the testing environment.",
+        ),
+        "timeout_secs": attr.int(
+            doc = "The timeout in seconds for running this test group, including provisioning and environment setup.",
         ),
         "experiments_INTERNAL_USE_ONLY": attr.string_list(
             doc = "Configure experiments to enable for this test group. Unsupported, for internal use only.",

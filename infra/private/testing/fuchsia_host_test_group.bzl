@@ -17,6 +17,7 @@ def fuchsia_host_test_group(
         asan_enabled = False,
         hermetic = True,
         luci_auth_enabled = True,
+        timeout_secs = 3600,
         tags = ["manual"],
         **kwargs):
     """Defines a collection of tests that can be run purely on the host.
@@ -55,6 +56,9 @@ def fuchsia_host_test_group(
         hermetic: Controls whether this test group is automatically resharded.
         luci_auth_enabled: Whether to use luci-auth. Required for ResultDB test
           reporting.
+        timeout_secs: The timeout in seconds for running this test group,
+          including provisioning and environment setup.
+          Defaults to 3600 (one hour).
         tags: Typical meaning in Bazel. Defaults to ["manual"].
         **kwargs: extra attributes to pass along to the build rule.
     """
@@ -72,6 +76,7 @@ def fuchsia_host_test_group(
         hermetic = hermetic,
         asan_enabled = asan_enabled,
         experiments_INTERNAL_USE_ONLY = experiments,
+        timeout_secs = timeout_secs,
         tags = tags + BUILDDEF.tags,
         **kwargs
     )
