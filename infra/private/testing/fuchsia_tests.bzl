@@ -4,7 +4,7 @@
 
 """Exposes a utility function for merging test groups to `fuchsia_builder_group`."""
 
-load("//infra/private:utils.bzl", "collect_runfiles")
+load("//infra/private:utils.bzl", "collect_runfiles", "sum")
 load("//infra/private:providers.bzl", "FuchsiaBuilderGroupInfo", "FuchsiaTestGroupInfo")
 load(":common.bzl", "BUILDDEF", "generate_FuchsiaTestGroupInfo", "local_test_orchestration_executable", "test_group_primary_key", "write_test_manifests")
 
@@ -42,6 +42,7 @@ def _coalesce_test_groups(ctx, test_groups):
             environment_setup = groups[0].environment_setup,
             runfiles = [group.runfiles for group in groups],
             tests = [test for group in groups for test in group.tests],
+            timeout_secs = sum([group.timeout_secs for group in groups]),
         )
         for groups in tests_by_dimensions.values()
         if "schedule" in groups[0].environment.experiments

@@ -4,7 +4,13 @@
 
 """Defines FUCHSIA_TEST_TARGET and related helper objects."""
 
-VALID_FUCHSIA_TEST_TARGETS = ["HOST", "QEMU", "VIM3"]
+VALID_FUCHSIA_TEST_TARGETS = [
+    "HOST",
+    "QEMU",
+    "VIM3",
+    "SHERLOCK",
+    "NELSON",
+]
 
 # Place `VALID_FUCHSIA_TEST_TARGETS` in a convenient struct for users to reference.
 FUCHSIA_TEST_TARGET = struct(**{
@@ -15,6 +21,8 @@ FUCHSIA_TEST_TARGET = struct(**{
 # Maps FUCHSIA_TEST_TARGET to their swarming `device_type`.
 _TEST_TARGET_TO_SWARMING_DEVICE_TYPE = {
     FUCHSIA_TEST_TARGET.VIM3: "Vim3",
+    FUCHSIA_TEST_TARGET.SHERLOCK: "Sherlock",
+    FUCHSIA_TEST_TARGET.NELSON: "Nelson",
 }
 
 # Keys are possible values `fuchsia_toolchain_info.exec_cpu`.
@@ -27,6 +35,8 @@ _FUCHSIA_CPUS = struct(
 # Maps FUCHSIA_TEST_TARGET to the proper CPU architecture.
 _FUCHSIA_CPU_FOR_TEST_TARGET = {
     FUCHSIA_TEST_TARGET.VIM3: _FUCHSIA_CPUS.arm64,
+    FUCHSIA_TEST_TARGET.SHERLOCK: _FUCHSIA_CPUS.arm64,
+    FUCHSIA_TEST_TARGET.NELSON: _FUCHSIA_CPUS.arm64,
 }
 
 # Instantiates a TestTarget.
