@@ -13,6 +13,13 @@ build --incompatible_enable_cc_toolchain_resolution
 # fixed upstream.
 build --sandbox_add_mount_pair=/tmp
 
+# Disable the injection of magic TestTrimmingTransition at analysis time
+# which does not happen when aspects are visiting the configured graph,
+# creating conflicts. See https://fxrev.dev/1047976.
+build --experimental_retain_test_configuration_across_testonly
+cquery --experimental_retain_test_configuration_across_testonly
+aquery --experimental_retain_test_configuration_across_testonly
+
 # We are not ready to turn on bzlmod yet
 common --noenable_bzlmod
 
