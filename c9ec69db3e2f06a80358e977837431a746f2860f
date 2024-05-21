@@ -16,6 +16,24 @@
       "message": "Note: This change will also start increasing the size of the debug symbol packages significantly, since they will now also include the clang + fuchsia sdk prebuilt build-id directories.",
       "revId": "c9ec69db3e2f06a80358e977837431a746f2860f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9d4f63_18dd9be7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 36873
+      },
+      "writtenOn": "2024-05-21T20:25:42Z",
+      "side": 1,
+      "message": "What is a \"debug symbol package\"?",
+      "parentUuid": "58362a0f_86d40513",
+      "revId": "c9ec69db3e2f06a80358e977837431a746f2860f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
