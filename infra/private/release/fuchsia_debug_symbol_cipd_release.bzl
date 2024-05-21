@@ -19,7 +19,7 @@ fuchsia_debug_symbol_cipd_release(
 load("@bazel_skylib//lib:paths.bzl", "paths")
 
 #TODO: make this provider public
-load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaPackageInfo")
+load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaDebugSymbolInfo")
 load("//infra/private:utils.bzl", "ASAN_ATTRS", "build_with_asan_transition", "get_project_execroot")
 load("//infra/private:providers.bzl", "FuchsiaCIPDManifestInfo")
 
@@ -29,13 +29,19 @@ def _fuchsia_debug_symbol_cipd_release_impl(ctx):
 
     cpu = None
     for dep in ctx.attr.deps:
-        package = dep[FuchsiaPackageInfo]
-        build_id_dir = package.build_id_dir
-        file_configs.append({
-            "source": paths.join(get_project_execroot(ctx), build_id_dir.path),
-            "dest": ".",
-        })
-        outfiles.append(build_id_dir)
+        build_id_dirs = [
+            build_id_dir
+            for build_id_dirs in dep[FuchsiaDebugSymbolInfo].values()
+            for build_id_dir in build_id_dirs
+        ]
+        file_configs.append([
+            {
+                "source": paths.join(get_project_execroot(ctx), build_id_dir.path),
+                "dest": ".",
+            }
+            for build_id_dir in build_id_dirs
+        ])
+        outfiles += build_id_dirs
         cpu = cpu or package.fuchsia_cpu
         if cpu != package.fuchsia_cpu:
             fail("fuchsia_cpu in all packages need to be the same.")
