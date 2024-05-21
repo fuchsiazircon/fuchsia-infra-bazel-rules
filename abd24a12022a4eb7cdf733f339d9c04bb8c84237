@@ -16,6 +16,24 @@
       "message": "Oh sorry, I was not aware that we have out-of-tree code that relies on internals of the Bazel SDK rules :-( Is there a way to catch this kind of breakages in the future in CQ? Maybe add some related tests under //build/bazel_sdk/tests/?",
       "revId": "abd24a12022a4eb7cdf733f339d9c04bb8c84237",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61d8eafa_c877f544",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-05-21T19:37:25Z",
+      "side": 1,
+      "message": "It\u0027s not perfect, but we currently have LSCs (`fx lsc presubmit bazel_sdk`)",
+      "parentUuid": "35035db8_f530e155",
+      "revId": "abd24a12022a4eb7cdf733f339d9c04bb8c84237",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
