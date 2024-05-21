@@ -19,39 +19,66 @@ fuchsia_debug_symbol_cipd_release(
 load("@bazel_skylib//lib:paths.bzl", "paths")
 
 #TODO: make this provider public
-load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaPackageInfo")
+load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaDebugSymbolInfo", "FuchsiaPackageInfo")
 load("//infra/private:utils.bzl", "ASAN_ATTRS", "build_with_asan_transition", "get_project_execroot")
 load("//infra/private:providers.bzl", "FuchsiaCIPDManifestInfo")
 
 def _fuchsia_debug_symbol_cipd_release_impl(ctx):
-    outfiles = []
-    file_configs = []
+    # Validate consistent CPUs across deps.
+    cpus = {
+        dep[FuchsiaPackageInfo].fuchsia_cpu: str(dep.label)
+        for dep in ctx.attr.deps
+    }
+    if len(cpus.keys()) != 1:
+        fail("fuchsia_cpu in all packages need to be the same. Got %s" % cpus)
+    cpu = cpus.keys()[0]
 
-    cpu = None
-    for dep in ctx.attr.deps:
-        package = dep[FuchsiaPackageInfo]
-        build_id_dir = package.build_id_dir
-        file_configs.append({
-            "source": paths.join(get_project_execroot(ctx), build_id_dir.path),
-            "dest": ".",
-        })
-        outfiles.append(build_id_dir)
-        cpu = cpu or package.fuchsia_cpu
-        if cpu != package.fuchsia_cpu:
-            fail("fuchsia_cpu in all packages need to be the same.")
+    # Collect all .build-id dirs across all deps.
+    build_id_dirs = [
+        build_id_dir
+        for dep in ctx.attr.deps
+        for dep_build_id_dirs in dep[FuchsiaDebugSymbolInfo].build_id_dirs.values()
+        for build_id_dir in dep_build_id_dirs.to_list()
+    ]
 
+    # Merge all .build-id dirs into a single .build-id dir.
+    # This is needed since the infra recipe cannot perform the merging for us.
+    merged_build_id_dir = ctx.actions.declare_directory("%s.build-id" % ctx.attr.name)
+    ctx.actions.run(
+        inputs = build_id_dirs,
+        outputs = [merged_build_id_dir],
+        executable = ctx.executable._merge_debug_symbols_tool,
+        arguments = [
+            "--out",
+            merged_build_id_dir.path,
+        ] + [
+            build_id_dir.path
+            for build_id_dir in build_id_dirs
+        ],
+        mnemonic = "MergeDebugSymbols",
+    )
+
+    # Write cipd upload manifest.
     cipd_manifest = ctx.actions.declare_file("%s_cipd_upload_manifest.json" % ctx.attr.name)
     ctx.actions.write(
         output = cipd_manifest,
         content = json.encode_indent({
             "pkg_name": ctx.attr.pkg_name.replace("{cpu}", cpu),
-            "files": file_configs,
+            "files": [{
+                "source": paths.join(get_project_execroot(ctx), merged_build_id_dir.path),
+                "dest": ".",
+            }],
         }),
         is_executable = False,
     )
 
     return [
-        DefaultInfo(files = depset(direct = [cipd_manifest] + outfiles)),
+        DefaultInfo(
+            files = depset([
+                cipd_manifest,
+                merged_build_id_dir,
+            ] + build_id_dirs),
+        ),
         FuchsiaCIPDManifestInfo(manifest = cipd_manifest),
     ]
 
@@ -67,8 +94,14 @@ _fuchsia_debug_symbol_cipd_release = rule(
             mandatory = True,
             allow_empty = False,
             doc = "Fuchsia packages which contains build_id_dir to upload.",
-            providers = [FuchsiaPackageInfo],
+            providers = [[FuchsiaDebugSymbolInfo, FuchsiaPackageInfo]],
             cfg = build_with_asan_transition,
+        ),
+        "_merge_debug_symbols_tool": attr.label(
+            doc = "The command used to merge .build-id directories.",
+            default = "//infra/tools:merge_debug_symbols",
+            executable = True,
+            cfg = "target",
         ),
     } | ASAN_ATTRS,
 )

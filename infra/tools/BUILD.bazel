@@ -28,6 +28,12 @@ py_binary(
 )
 
 py_binary(
+    name = "merge_debug_symbols",
+    srcs = ["merge_debug_symbols.py"],
+    python_version = "PY3",
+)
+
+py_binary(
     name = "negate",
     srcs = ["negate.py"],
     python_version = "PY3",
