@@ -34,6 +34,24 @@
       "parentUuid": "35035db8_f530e155",
       "revId": "abd24a12022a4eb7cdf733f339d9c04bb8c84237",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb81108b_396bb6e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-05-21T19:40:38Z",
+      "side": 1,
+      "message": "We could put in tests for these but I want to create .api files for the public parts of the bazel SDK. We have the information now that we are creating docs, we just need to write the files.\n\nThis wasn\u0027t added as a public element so that is something on our end that we need to fix.",
+      "parentUuid": "61d8eafa_c877f544",
+      "revId": "abd24a12022a4eb7cdf733f339d9c04bb8c84237",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
