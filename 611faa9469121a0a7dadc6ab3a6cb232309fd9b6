@@ -22,6 +22,30 @@
       },
       "revId": "611faa9469121a0a7dadc6ab3a6cb232309fd9b6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a25227e_4821ed42",
+        "filename": "infra/private/release/fuchsia_debug_symbol_cipd_release.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-05-21T19:32:08Z",
+      "side": 1,
+      "message": "Thanks for spotting this! Fix applied.",
+      "parentUuid": "bdbfcfba_02c951e5",
+      "range": {
+        "startLine": 37,
+        "startChar": 21,
+        "endLine": 37,
+        "endChar": 27
+      },
+      "revId": "611faa9469121a0a7dadc6ab3a6cb232309fd9b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
