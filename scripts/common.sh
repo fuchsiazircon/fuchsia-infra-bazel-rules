@@ -12,8 +12,6 @@ get_workspace_root() {
     fi
     workspace_dir="$(dirname "${workspace_dir}")"
   done
-  echo "Unable to find workspace root"
-  exit 1
 }
 
 run_bazel() {

@@ -48,6 +48,10 @@ function main() {
   done
 
   WORKSPACE_ROOT=$(get_workspace_root)
+  if [ -z $WORKSPACE_ROOT ]; then
+    echo "Couldn't find workspace root"
+    exit 1
+  fi
   log "Found WORKSPACE file at ${WORKSPACE_ROOT}"
 
   cd "${WORKSPACE_ROOT}/tools"
