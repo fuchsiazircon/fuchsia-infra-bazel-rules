@@ -1,0 +1,7 @@
+rollers: [
+  {
+    submodule: {
+      path: "third_party/googletest"
+    }
+  }
+]
