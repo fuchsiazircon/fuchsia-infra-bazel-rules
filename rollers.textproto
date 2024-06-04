@@ -10,7 +10,7 @@ rollers: [
       path: "third_party/googletest"
     }
     notify_emails: [
-        fuchsia-sdk-experiences+notify@google.com
+        "fuchsia-sdk-experiences+notify@google.com"
     ]
   }
 ]
