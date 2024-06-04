@@ -16,6 +16,24 @@
       "message": "Can you add the same license header and schema link as in the iwlwifi repo?\n\n```suggestion\n# Copyright 2024 The Fuchsia Authors. All rights reserved.\n# Use of this source code is governed by a BSD-style license that can be\n# found in the LICENSE file.\n\n# Schema: https://fuchsia.googlesource.com/infra/infra/+/HEAD/cmd/roller-configurator/proto/rollers_cfg.proto\n\nrollers: [\n```",
       "revId": "ab53c52efe5ab7a1ee949071be74ea423ee2cf30",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d656c9_af29f80d",
+        "filename": "rollers.textproto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3363605
+      },
+      "writtenOn": "2024-06-04T14:17:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e2109d8_2223a42c",
+      "revId": "ab53c52efe5ab7a1ee949071be74ea423ee2cf30",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
