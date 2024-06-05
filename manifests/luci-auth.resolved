@@ -2,25 +2,25 @@
 # Do not modify manually. All changes will be overwritten.
 
 infra/tools/luci-auth/linux-amd64
-	git_revision:3c691526411b6ba25a7582ad8aff1f5a8848b7be
-	X42Q4gpyQfd_VvDsAaXu8Pc0-ZIc9BtLyKPvMFL5MpYC
+	git_revision:889933e225ee34bf41df34bfa471ae0ea0eb86d6
+	X7n8p4ABqYWpMdEPrhh6S80jqON-vqieJOlpRQKI66QC
 
 infra/tools/luci-auth/linux-arm64
-	git_revision:3c691526411b6ba25a7582ad8aff1f5a8848b7be
-	QrXXEj4qWn_8E-KEduU8n1sjke6Fok0UtrT2VBINPoYC
+	git_revision:889933e225ee34bf41df34bfa471ae0ea0eb86d6
+	KvOtjabzd8hYEhYyUYZYFxDRvPhubXFvoJX2BK9T9WYC
 
 infra/tools/luci-auth/mac-amd64
-	git_revision:3c691526411b6ba25a7582ad8aff1f5a8848b7be
-	0e_xMzSzEHKTPj2vMOxzpczNmUocZz14Zf02Ojfu1PsC
+	git_revision:889933e225ee34bf41df34bfa471ae0ea0eb86d6
+	mOUgDRrJlwihWcpF3mdp5GM1lBQqqE4i1UfEGO4mknQC
 
 infra/tools/luci-auth/mac-arm64
-	git_revision:3c691526411b6ba25a7582ad8aff1f5a8848b7be
-	5VzkqvpPhPtjW8Ta4DJj_G0wG7ImbWwqstfDRUBeresC
+	git_revision:889933e225ee34bf41df34bfa471ae0ea0eb86d6
+	SDWEZnFVR25_05oN__0l9HSenbJRUHNd7ma_tgQ8cr4C
 
 infra/tools/luci-auth/windows-amd64
-	git_revision:3c691526411b6ba25a7582ad8aff1f5a8848b7be
-	LkyFQphdce5lEbBVnoqGHidkJt1H9E-xkNYaFdsJ-ukC
+	git_revision:889933e225ee34bf41df34bfa471ae0ea0eb86d6
+	YwU54ACjYdurUI-zoW7t0VmVlbasfBbX0-7m7RIBa9oC
 
 infra/tools/luci-auth/windows-arm64
-	git_revision:3c691526411b6ba25a7582ad8aff1f5a8848b7be
-	Z3GSkRwZyJpcQ08tOLa4HOPJYaHkBeQPuQQnQw4DgUkC
+	git_revision:889933e225ee34bf41df34bfa471ae0ea0eb86d6
+	HnNzGu6C9-QunHN6ftB7yGLYpBAlY5HIyt9ZBn1zxCQC
