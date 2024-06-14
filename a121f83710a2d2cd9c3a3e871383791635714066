@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1b93c66_ed9d9fbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3418914
+      },
+      "writtenOn": "2024-06-14T19:44:02Z",
+      "side": 1,
+      "message": "I ran that in my terminal and then tried building both products and got these errors\nhttps://paste.googleplex.com/5110764319014912\n\nNot sure if I missed something else but it looks like it is still failing with the same error",
+      "parentUuid": "8ffa651e_ce36f6c9",
+      "revId": "a121f83710a2d2cd9c3a3e871383791635714066",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cdb713c9_f6407a62",
         "filename": "cipd/private/cipd_repository.bzl",
         "patchSetId": 1
