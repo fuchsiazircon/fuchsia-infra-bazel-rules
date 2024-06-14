@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ffa651e_ce36f6c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-06-14T17:59:09Z",
+      "side": 1,
+      "message": "@ocperalta@google.com Do you mind trying out this PS (i.e `git -C third_party/fuchsia-infra-bazel-rules fetch origin a121f83710a2d2cd9c3a3e871383791635714066 \u0026\u0026 git -C third_party/fuchsia-infra-bazel-rules checkout FETCH_HEAD`) and see if this enables your cl to build?",
+      "revId": "a121f83710a2d2cd9c3a3e871383791635714066",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
