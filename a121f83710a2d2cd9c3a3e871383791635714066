@@ -36,6 +36,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "543532d6_02d26b20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-06-14T20:55:46Z",
+      "side": 1,
+      "message": "synced offline, we were able to get it working",
+      "parentUuid": "e1b93c66_ed9d9fbe",
+      "revId": "a121f83710a2d2cd9c3a3e871383791635714066",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdb713c9_f6407a62",
@@ -49,6 +67,30 @@
       "writtenOn": "2024-06-14T18:17:01Z",
       "side": 1,
       "message": "nit: output_dir",
+      "range": {
+        "startLine": 26,
+        "startChar": 52,
+        "endLine": 26,
+        "endChar": 56
+      },
+      "revId": "a121f83710a2d2cd9c3a3e871383791635714066",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb378eaa_615001e3",
+        "filename": "cipd/private/cipd_repository.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-06-14T20:55:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdb713c9_f6407a62",
       "range": {
         "startLine": 26,
         "startChar": 52,
@@ -82,6 +124,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "621bbd60_12bbb9c8",
+        "filename": "cipd/private/cipd_repository.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-06-14T20:55:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa24b357_9e7bae56",
+      "range": {
+        "startLine": 29,
+        "startChar": 58,
+        "endLine": 29,
+        "endChar": 62
+      },
+      "revId": "a121f83710a2d2cd9c3a3e871383791635714066",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f60b766c_8b1c78bd",
@@ -95,6 +161,30 @@
       "writtenOn": "2024-06-14T18:17:01Z",
       "side": 1,
       "message": "nit: output_dir",
+      "range": {
+        "startLine": 76,
+        "startChar": 54,
+        "endLine": 76,
+        "endChar": 58
+      },
+      "revId": "a121f83710a2d2cd9c3a3e871383791635714066",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dedd7ebc_4023695e",
+        "filename": "cipd/private/cipd_repository.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-06-14T20:55:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f60b766c_8b1c78bd",
       "range": {
         "startLine": 76,
         "startChar": 54,
