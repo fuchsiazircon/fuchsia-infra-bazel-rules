@@ -69,11 +69,11 @@ def _get_cas_instance(ctx, cipd_bin):
         ],
     )
     if result.return_code != 0:
-        fail("faild to install cas binary: {}".format(result.stderr))
+        fail("failed to install cas binary: {}".format(result.stderr))
 
     return ".cas/cas"
 
-def _fetch_contents_from_cas(ctx, cipd_bin, override):
+def _fetch_contents_from_cas(ctx, cipd_bin, override, root = "."):
     cas = _get_cas_instance(ctx, cipd_bin)
 
     result = ctx.execute([
@@ -84,10 +84,10 @@ def _fetch_contents_from_cas(ctx, cipd_bin, override):
         "-digest",
         override["cas_digest"],
         "-dir",
-        ".",
+        root,
     ])
     if result.return_code != 0:
-        fail("faild to download with cas: {}".format(result.stderr))
+        fail("failed to download with cas: {}".format(result.stderr))
 
 def _check_for_overrides(ctx):
     overrides_file = ctx.path(_overrides_file(ctx))
@@ -135,9 +135,9 @@ def _cipd_repository_impl(ctx):
     if override:
         # buildifier: disable=print
         print("Found override for {} in {}. Fetching from CAS instead of CIPD".format(ctx.name, _PACKAGE_OVERRIDES_FILE_NAME))
-        _fetch_contents_from_cas(ctx, ctx.attr.cipd_bin, override)
+        _fetch_contents_from_cas(ctx, ctx.attr.cipd_bin, override, ctx.attr.content_root)
     else:
-        fetch_cipd_contents(ctx, ctx.attr.cipd_bin, ctx.attr.ensure_file)
+        fetch_cipd_contents(ctx, ctx.attr.cipd_bin, ctx.attr.ensure_file, ctx.attr.content_root)
     workspace_and_buildfile(ctx)
 
 cipd_repository = repository_rule(
@@ -197,6 +197,11 @@ cipd_repository = repository_rule(
         "workspace_file_content": attr.string(),
         "build_file": attr.label(),
         "build_file_content": attr.string(),
+        "content_root": attr.string(
+            doc = """The base directory to place fetched artifacts, relative to the new repository's root.
+            `build_file[_content]` and `workspace_file[_content]` are unaffected by this field and always placed at the new repository's root.""",
+            default = ".",
+        ),
         "_overrides": attr.label(allow_files = True, default = "//:{}".format(_PACKAGE_OVERRIDES_FILE_NAME)),
     },
     # This is needed to allow users to pick up package_override.json files when
