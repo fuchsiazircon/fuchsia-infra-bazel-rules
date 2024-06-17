@@ -32,6 +32,9 @@ ASAN_ATTRS = {
     "asan_enabled": attr.bool(
         doc = "Determines whether this target's deps should be built with ASAN.",
     ),
+    "hwasan_enabled": attr.bool(
+        doc = "Determines whether this target's deps should be built with HWASAN.",
+    ),
     "_allowlist_function_transition": attr.label(
         default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
     ),
@@ -39,16 +42,19 @@ ASAN_ATTRS = {
 
 def _build_with_asan_transition_impl(settings, attr):
     current_features = settings["//command_line_option:features"]
+    new_features = list(current_features)
 
-    # Don't add asan.
-    if not attr.asan_enabled:
+    if attr.asan_enabled and "asan" not in current_features:
+        new_features.append("asan")
+
+    if attr.hwasan_enabled and "hwasan" not in current_features:
+        new_features.append("hwasan")
+
+    # Don't transition if features don't change.
+    if current_features == new_features:
         return {}
 
-    # Don't add asan twice.
-    if "asan" in current_features:
-        return {}
-
-    return {"//command_line_option:features": current_features + ["asan"]}
+    return {"//command_line_option:features": new_features}
 
 build_with_asan_transition = transition(
     implementation = _build_with_asan_transition_impl,

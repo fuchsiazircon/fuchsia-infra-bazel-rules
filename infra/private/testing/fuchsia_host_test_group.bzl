@@ -15,6 +15,7 @@ def fuchsia_host_test_group(
         deps = [],
         non_test_deps = [],
         asan_enabled = False,
+        hwasan_enabled = False,
         hermetic = True,
         luci_auth_enabled = True,
         timeout_secs = 3600,
@@ -53,6 +54,8 @@ def fuchsia_host_test_group(
           testing environment.
         asan_enabled: Whether to build the `deps` and `environment_setup` with
           asan.
+        hwasan_enabled: Whether to build the `deps` and `environment_setup` with
+          hwasan.
         hermetic: Controls whether this test group is automatically resharded.
         luci_auth_enabled: Whether to use luci-auth. Required for ResultDB test
           reporting.
@@ -75,6 +78,7 @@ def fuchsia_host_test_group(
         non_test_deps = non_test_deps,
         hermetic = hermetic,
         asan_enabled = asan_enabled,
+        hwasan_enabled = hwasan_enabled,
         experiments_INTERNAL_USE_ONLY = experiments,
         timeout_secs = timeout_secs,
         tags = tags + BUILDDEF.tags,

@@ -21,6 +21,7 @@ def fuchsia_test_group(
         deps = [],
         non_test_deps = [],
         asan_enabled = False,
+        hwasan_enabled = False,
         hermetic = True,
         luci_auth_enabled = True,
         timeout_secs = 3600,
@@ -68,6 +69,8 @@ def fuchsia_test_group(
           testing environment.
         asan_enabled: Whether to build the `deps` and `environment_setup` with
           asan.
+        hwasan_enabled: Whether to build the `deps` and `environment_setup` with
+          hwasan.
         hermetic: Controls whether this test group is automatically resharded.
         luci_auth_enabled: Whether to use luci-auth. Required for fetching
           internal product bundles, downloading certain packages from CIPD, and
@@ -98,6 +101,7 @@ def fuchsia_test_group(
         non_test_deps = non_test_deps + ["@fuchsia_sdk//:all_files"],
         hermetic = hermetic,
         asan_enabled = asan_enabled,
+        hwasan_enabled = hwasan_enabled,
         tags = tags + BUILDDEF.tags,
         experiments_INTERNAL_USE_ONLY = experiments,
         timeout_secs = timeout_secs,
