@@ -5,12 +5,100 @@
 # Schema: https://fuchsia.googlesource.com/infra/infra/+/HEAD/cmd/roller-configurator/proto/rollers_cfg.proto
 
 rollers: [
-    {
+  {
     submodule: {
       path: "third_party/googletest"
     }
-    notify_emails: [
-        "fuchsia-sdk-experiences+notify@google.com"
-    ]
+    notify_emails: ["fuchsia-sdk-experiences+notify@google.com"]
+  },
+  {
+    cipd_packages: {
+      dep_name: "shac"
+      ensure_files: [
+        {
+          path: "manifests/shac.ensure"
+          packages: ["fuchsia/shac/${platform}"]
+        }
+      ]
+      tag: "git_revision"
+      ref: "latest"
+    }
+    schedule: "with 2h interval"
+    notify_emails: ["fuchsia-sdk-experiences+notify@google.com"]
+  },
+  {
+    cipd_packages: {
+      dep_name: "buildifier"
+      ensure_files: [
+        {
+          path: "manifests/buildifier.ensure"
+          packages: ["infra/3pp/tools/buildifier/${platform}"]
+        }
+      ]
+      tag: "version"
+      ref: "latest"
+    }
+    schedule: "with 2h interval"
+    notify_emails: ["fuchsia-sdk-experiences+notify@google.com"]
+  },
+  {
+    cipd_packages: {
+      dep_name: "black"
+      ensure_files: [
+        {
+          path: "manifests/black.ensure"
+          packages: ["fuchsia/third_party/black/${platform}"]
+        }
+      ]
+      tag: "version"
+      ref: "latest"
+    }
+    schedule: "with 2h interval"
+    notify_emails: ["fuchsia-sdk-experiences+notify@google.com"]
+  },
+  {
+    cipd_packages: {
+      dep_name: "ffxluciauth"
+      ensure_files: [
+        {
+          path: "manifests/ffxluciauth.ensure"
+          packages: ["fuchsia/infra/ffxluciauth/${platform}"]
+        }
+      ]
+      tag: "git_revision"
+      ref: "latest"
+    }
+    schedule: "with 2h interval"
+    notify_emails: ["fuchsia-sdk-experiences+notify@google.com"]
+  },
+  {
+    cipd_packages: {
+      dep_name: "luci_auth"
+      ensure_files: [
+        {
+          path: "manifests/luci-auth.ensure"
+          packages: ["infra/tools/luci-auth/${platform}"]
+        }
+      ]
+      tag: "git_revision"
+      ref: "latest"
+    }
+    schedule: "with 2h interval"
+    notify_emails: ["fuchsia-sdk-experiences+notify@google.com"]
+  },
+  {
+    cipd_packages: {
+      dep_name: "orchestrate"
+      ensure_files: [
+        {
+          path: "manifests/orchestrate.ensure"
+          packages: ["fuchsia/tools/orchestrate/${platform}"]
+        }
+      ]
+      tag: "git_revision"
+      ref: "latest"
+    }
+    schedule: "with 2h interval"
+    notify_emails: ["fuchsia-sdk-experiences+notify@google.com"]
   }
 ]
