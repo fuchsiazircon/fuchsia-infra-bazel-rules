@@ -40,11 +40,10 @@ _FUCHSIA_CPU_FOR_TEST_TARGET = {
 }
 
 # Instantiates a TestTarget.
-def TestTarget(ctx, test_target):
+def TestTarget(test_target):
     """Creates a new TestTarget struct.
 
     Args:
-        ctx: A rule ctx, needed to determine fuchsia_cpu for emulators.
         test_target: A member of FUCHSIA_TEST_TARGET. Valid members are in
             `VALID_FUCHSIA_TEST_TARGETS`.
     Returns:
@@ -55,9 +54,6 @@ def TestTarget(ctx, test_target):
             "FUCHSIA_TEST_TARGET." + TEST_TARGET
             for TEST_TARGET in VALID_FUCHSIA_TEST_TARGETS
         ]))
-
-    sdk = ctx and ctx.toolchains["@fuchsia_sdk//fuchsia:toolchain"]
-    exec_cpu = sdk.exec_cpu if sdk else "unknown"
 
     key = "FUCHSIA_TEST_TARGET." + test_target
     name = test_target.lower()
@@ -76,8 +72,8 @@ def TestTarget(ctx, test_target):
         applicable_experiment_suffixes.append("HW")
     applicable_experiment_suffixes.append(test_target)
 
-    # cpu is None if not applicable, or "unknown" if we aren't able to get `sdk.exec_cpu`.
-    fuchsia_cpu = getattr(_FUCHSIA_CPUS, exec_cpu, exec_cpu) if is_emulator else _FUCHSIA_CPU_FOR_TEST_TARGET.get(test_target, "unknown")
+    # cpu is None if we aren't able to determine it here.
+    fuchsia_cpu = _FUCHSIA_CPU_FOR_TEST_TARGET.get(test_target, None)
     return struct(
         key = key,
         name = name,

@@ -82,7 +82,7 @@ def fuchsia_test_group(
         **kwargs: extra attributes to pass along to the build rule.
     """
 
-    _test_target = TestTarget(None, test_target)
+    _test_target = TestTarget(test_target)
     if _test_target.is_host:
         fail("Please use `fuchsia_host_test_group` instead.")
     if not _test_target.is_fuchsia:
@@ -110,7 +110,7 @@ def fuchsia_test_group(
 
 def _fuchsia_test_group_impl(ctx):
     sdk = ctx.toolchains["@fuchsia_sdk//fuchsia:toolchain"]
-    test_target = TestTarget(ctx, ctx.attr.test_target)
+    test_target = TestTarget(ctx.attr.test_target)
     _validate_direct_dependencies(test_target, ctx.attr.deps)
 
     if ctx.attr.environment_setup and ctx.attr.hermetic:
@@ -200,14 +200,10 @@ def _validate_direct_dependencies(test_target, deps):
             if test_target.is_host:
                 fail("%s is incompatible with `%s`" % (dep, test_target.key))
 
-            # The target cpu might not be known for prebuilt packages.
-            if not hasattr(dep[FuchsiaPackageInfo], "fuchsia_cpu"):
-                continue
-
             # `fuchsia_test_package` must be built against the correct cpu architecture.
             expected_cpu = test_target.fuchsia_cpu
-            actual_cpu = dep[FuchsiaPackageInfo].fuchsia_cpu
-            if expected_cpu != actual_cpu:
+            actual_cpu = getattr(dep[FuchsiaPackageInfo], "fuchsia_cpu", None)
+            if expected_cpu and actual_cpu and expected_cpu != actual_cpu:
                 fail("%s (cpu %s) is incompatible with `%s` (cpu %s)" % (
                     dep,
                     actual_cpu,
