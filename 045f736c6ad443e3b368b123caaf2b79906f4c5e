@@ -35,6 +35,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d04cc8e5_63e1509b",
+        "filename": "rollers.textproto",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 3363605
+      },
+      "writtenOn": "2024-07-02T19:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6927c2a2_c5799bc3",
+      "revId": "045f736c6ad443e3b368b123caaf2b79906f4c5e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1e317e2_5c3c4a9b",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-07-02T19:36:10Z",
       "side": 1,
       "message": "Same here",
+      "revId": "045f736c6ad443e3b368b123caaf2b79906f4c5e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b617f0_ccb04456",
+        "filename": "rollers.textproto",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 3363605
+      },
+      "writtenOn": "2024-07-02T19:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1e317e2_5c3c4a9b",
       "revId": "045f736c6ad443e3b368b123caaf2b79906f4c5e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
