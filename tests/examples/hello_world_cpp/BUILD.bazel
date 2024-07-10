@@ -15,6 +15,9 @@ load(
     "fuchsia_unittest_package",
 )
 
+# Target a stable API level for all fuchsia packages.
+TARGET_API_LEVEL = "21"
+
 #
 ## Example of a hello world package
 #
@@ -43,7 +46,7 @@ fuchsia_package(
     components = [
         ":hello_world_cpp_component",
     ],
-    fuchsia_api_level = "HEAD",
+    fuchsia_api_level = TARGET_API_LEVEL,
     visibility = ["//visibility:public"],
 )
 
@@ -85,7 +88,7 @@ cc_test(
 fuchsia_unittest_package(
     name = "test_pkg.x86_64",
     package_name = "hello_world_cpp_tests",
-    fuchsia_api_level = "HEAD",
+    fuchsia_api_level = TARGET_API_LEVEL,
     platform = fuchsia_platforms.x64,
     unit_tests = [
         ":hello_test",
@@ -96,7 +99,7 @@ fuchsia_unittest_package(
 fuchsia_unittest_package(
     name = "test_pkg.arm64",
     package_name = "hello_world_cpp_tests",
-    fuchsia_api_level = "HEAD",
+    fuchsia_api_level = TARGET_API_LEVEL,
     platform = fuchsia_platforms.arm64,
     unit_tests = [
         ":hello_test",
@@ -134,7 +137,7 @@ fuchsia_test_component(
 fuchsia_test_package(
     name = "death_test_pkg",
     package_name = "hello_cpp_death_test",
-    fuchsia_api_level = "HEAD",
+    fuchsia_api_level = TARGET_API_LEVEL,
     platform = fuchsia_platforms.x64,
     test_components = [
         ":hello_death_test_component",
