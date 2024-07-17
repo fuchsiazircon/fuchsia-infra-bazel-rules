@@ -1,0 +1,20 @@
+{
+  "fuchsia/assembly/boards/arm64": "d713174f30171a479c15d0904bc3c54a3410c064b0f90c1b552265c39a673eb4/268",
+  "fuchsia/assembly/boards/qemu-arm64": "c555dea7d1958ba6b2e6f4b48af3c2d6797f4d41b12ae8b6e0253949ec6213c9/187",
+  "fuchsia/assembly/boards/vim3": "7a72c92010ef8f6e6fb82974b0531c671e5b5047c2b60615235cd88a9a69b937/352",
+  "fuchsia/assembly/inputs/minimal.arm64": "61123d74c26e55181e9829a05560abf8d47f08adfc5c361cbf5ab403bf4c581c/79",
+  "fuchsia/assembly/partitions/arm64": "11817e97de8d982f9d25c41bf50cc1216bdb5012165ecd1a3dd076488ae349dd/182",
+  "fuchsia/assembly/partitions/vim3": "9d24d7b7ced558ec071ffd28ed6815a8149ba24905e068ed28068c002fe27e7c/182",
+  "fuchsia/assembly/platform/arm64": "34461c50483099f488d668d3b540aebd536e45b21a9c0523876fdf6941fe8f0c/16274",
+  "fuchsia/development/product_bundles/v2": "a633ef24d2bf7dd2e9160735c9d1918c3f63836666a1020c6eddccac57c6cd3f/95",
+  "fuchsia/sdk/core/fuchsia-bazel-rules/linux-amd64": "4c2e3d5f98dba6eb574f21cd0077f6635eb0d2640fa8027eb3c45d185c959f38/1403",
+  "fuchsia/tools/orchestrate/linux-amd64": "840274cf911837ff5b5c562d2094ccc13621ce9c0b6c401d9e7438806ffc2ff9/90",
+  "fuchsia_internal/assembly/boards/astro": "5d243915979f8d306db60ec5d1b1278f5fed0c52c2b0d51f3ce107f6639daca6/267",
+  "fuchsia_internal/assembly/boards/nelson": "c6d9efdd59c0817784e06c6e5016587a0c94fd4e0a8a30cc662f074798623ff8/267",
+  "fuchsia_internal/assembly/boards/sherlock": "5b2192b0aaac6c852fb77592e04a6e72f223be0d81f260b08a0e245f8d0b9956/267",
+  "fuchsia_internal/assembly/boards/vim3-vg": "409d2bdd4b5b788dd3a581334e7405095ba2ce0abbdb407012455cd295c34714/352",
+  "fuchsia_internal/assembly/inputs/hsp.arm64": "6d257cba7826e9a47e8e389603ec51abd3e3e0136feb3d6dc0542fd1ae59c841/289",
+  "fuchsia_internal/assembly/partitions/astro": "8d854b81bb4e669191ed710a82714442d73ba55e787a0c9d5c4dbc9100a9a1d8/268",
+  "fuchsia_internal/assembly/partitions/nelson": "977a95abcd804b05bed47afaf25af29aba5bdff25c6c88f936f16db3c5fc8c12/352",
+  "fuchsia_internal/assembly/partitions/sherlock": "100f7c78ce5299fc04291e34ddaaedf55927ab8932c0321264cc644bf633c0a1/351"
+}
