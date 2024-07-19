@@ -77,7 +77,7 @@ rollers: [
       ensure_files: [
         {
           path: "manifests/luci-auth.ensure"
-          packages: ["infra/tools/luci-auth/${platform}"]
+          packages: "infra/tools/luci-auth/${platform}"
         }
       ]
       tag: "git_revision"
@@ -92,7 +92,7 @@ rollers: [
       ensure_files: [
         {
           path: "manifests/orchestrate.ensure"
-          packages: ["fuchsia/tools/orchestrate/${platform}"]
+          packages: "fuchsia/tools/orchestrate/${platform}"
         }
       ]
       tag: "git_revision"
