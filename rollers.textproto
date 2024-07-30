@@ -13,6 +13,24 @@ rollers: [
   },
   {
     cipd_packages: {
+      dep_name: "bazel_sdk"
+      ensure_files: [
+        {
+          path: "manifests/bazel_sdk.ensure"
+          packages: ["fuchsia/sdk/core/fuchsia-bazel-rules/${os=linux}-${arch}"]
+        },
+        {
+          path: "manifests/product_bundles.ensure"
+          packages: ["fuchsia/development/product_bundles/v2"]
+        }
+      ]
+      tag: "version"
+      ref: "latest"
+    }
+    schedule: "with 2h interval"
+  },
+  {
+    cipd_packages: {
       dep_name: "shac"
       ensure_files: [
         {
