@@ -184,8 +184,8 @@ def write_test_manifests(ctx, *test_groups):
             "experiments": group.environment.experiments,
             "hardware": {
                 "ffx_path": sdk.ffx.path,
-                "build_ids": [],
-                "package_archives": [],
+                # "build_ids": [],
+                # "package_archives": [],
                 "transfer_url": _get_remote_pb(group),
                 "local_pb": _get_local_pb(group),
                 "cipd": {
@@ -197,17 +197,17 @@ def write_test_manifests(ctx, *test_groups):
             } if group.environment.test_target.is_hardware else None,
             "emulator": {
                 "ffx_path": sdk.ffx.path,
-                "build_ids": [],
-                "package_archives": [],
+                # "build_ids": [],
+                # "package_archives": [],
                 "transfer_url": _get_remote_pb(group),
                 "local_pb": _get_local_pb(group),
-                "cipd": {},
+                # "cipd": {},
                 "ffxluciauth_path": ctx.executable._ffxluciauth_tool.path if (
                     "luci-auth" in group.environment.experiments and _get_remote_pb(group)
                 ) else None,
             } if group.environment.test_target.is_emulator else None,
             "host": {
-                "cipd": {},
+                # "cipd": {},
             } if group.environment.test_target.is_host else None,
         })))
 
