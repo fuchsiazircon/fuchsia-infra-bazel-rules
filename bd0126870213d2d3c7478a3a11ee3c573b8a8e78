@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d31c6d8a_43289c20",
+        "filename": "infra/private/release/fuchsia_assembly_configuration_cipd_release.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-08-06T21:26:42Z",
+      "side": 1,
+      "message": "nit: unused import\n\n```suggestion\nload(\"//infra/private:providers.bzl\", \"FuchsiaCIPDManifestInfo\")\n\n```",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "bd0126870213d2d3c7478a3a11ee3c573b8a8e78",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
