@@ -22,6 +22,30 @@
       },
       "revId": "bd0126870213d2d3c7478a3a11ee3c573b8a8e78",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66338ff8_fce4aa45",
+        "filename": "infra/private/release/fuchsia_assembly_configuration_cipd_release.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 36873
+      },
+      "writtenOn": "2024-08-06T22:30:38Z",
+      "side": 1,
+      "message": "It is used on line 37 to find the project execroot",
+      "parentUuid": "d31c6d8a_43289c20",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "bd0126870213d2d3c7478a3a11ee3c573b8a8e78",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
