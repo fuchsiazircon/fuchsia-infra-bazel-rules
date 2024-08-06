@@ -15,14 +15,17 @@ fuchsia_assembly_configuration_cipd_release(
 """
 
 load("@bazel_skylib//lib:paths.bzl", "paths")
-load("@fuchsia_sdk//fuchsia/private/assembly:providers.bzl", "FuchsiaBoardConfigInfo")
-load("//infra/private:utils.bzl", "get_project_execroot")
+load("@fuchsia_sdk//fuchsia/private/assembly:providers.bzl", "FuchsiaBoardConfigInfo", "FuchsiaBoardInputBundleInfo")
 load("//infra/private:providers.bzl", "FuchsiaCIPDManifestInfo")
+load("//infra/private:utils.bzl", "get_project_execroot")
 
 def _fuchsia_assembly_configuration_cipd_release_impl(ctx):
     upload_directory = ""
     if FuchsiaBoardConfigInfo in ctx.attr.dir:
         upload_directory = ctx.attr.dir[FuchsiaBoardConfigInfo].config.dirname
+
+    if FuchsiaBoardInputBundleInfo in ctx.attr.dir:
+        upload_directory = ctx.attr.dir[FuchsiaBoardInputBundleInfo].config.dirname
 
     # Write cipd upload manifest.
     cipd_manifest = ctx.actions.declare_file("%s_cipd_upload_manifest.json" % ctx.attr.name)
@@ -58,9 +61,9 @@ _fuchsia_assembly_configuration_cipd_release = rule(
         "dir": attr.label(
             mandatory = True,
             doc = "Directory to upload.",
-            providers = [[FuchsiaBoardConfigInfo]],
+            providers = [[FuchsiaBoardConfigInfo], [FuchsiaBoardInputBundleInfo]],
         ),
-    }
+    },
 )
 
 def fuchsia_assembly_configuration_cipd_release(*, tags = ["manual"], **kwargs):
