@@ -101,7 +101,7 @@ _fuchsia_debug_symbol_cipd_release = rule(
             doc = "The command used to merge .build-id directories.",
             default = "//infra/tools:merge_debug_symbols",
             executable = True,
-            cfg = "target",
+            cfg = "exec",
         ),
     } | ASAN_ATTRS,
 )
