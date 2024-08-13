@@ -22,10 +22,10 @@ load("//infra/private:utils.bzl", "get_project_execroot")
 def _fuchsia_assembly_configuration_cipd_release_impl(ctx):
     upload_directory = ""
     if FuchsiaBoardConfigInfo in ctx.attr.dir:
-        upload_directory = ctx.attr.dir[FuchsiaBoardConfigInfo].config.dirname
+        upload_directory = paths.dirname(ctx.attr.dir[FuchsiaBoardConfigInfo].config)
 
     if FuchsiaBoardInputBundleInfo in ctx.attr.dir:
-        upload_directory = ctx.attr.dir[FuchsiaBoardInputBundleInfo].config.dirname
+        upload_directory = ctx.attr.dir[FuchsiaBoardInputBundleInfo].config.path
 
     # Write cipd upload manifest.
     cipd_manifest = ctx.actions.declare_file("%s_cipd_upload_manifest.json" % ctx.attr.name)
