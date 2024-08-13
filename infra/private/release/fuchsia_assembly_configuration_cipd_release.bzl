@@ -22,7 +22,7 @@ load("//infra/private:utils.bzl", "get_project_execroot")
 def _fuchsia_assembly_configuration_cipd_release_impl(ctx):
     upload_directory = ""
     if FuchsiaBoardConfigInfo in ctx.attr.dir:
-        upload_directory = ctx.attr.dir[FuchsiaBoardConfigInfo].config.dirname
+        upload_directory = paths.dirname(ctx.attr.dir[FuchsiaBoardConfigInfo].config)
 
     if FuchsiaBoardInputBundleInfo in ctx.attr.dir:
         upload_directory = ctx.attr.dir[FuchsiaBoardInputBundleInfo].config.dirname
