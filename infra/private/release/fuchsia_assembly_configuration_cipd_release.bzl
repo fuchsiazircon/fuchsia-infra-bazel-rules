@@ -17,7 +17,12 @@ fuchsia_assembly_configuration_cipd_release(
 load("@bazel_skylib//lib:paths.bzl", "paths")
 load("@fuchsia_sdk//fuchsia/private/assembly:providers.bzl", "FuchsiaBoardConfigInfo", "FuchsiaBoardInputBundleInfo")
 load("//infra/private:providers.bzl", "FuchsiaCIPDManifestInfo")
-load("//infra/private:utils.bzl", "get_project_execroot")
+load(
+    "//infra/private:utils.bzl",
+    "RELEASE_ATTRS",
+    "collect_release_tags",
+    "get_project_execroot",
+)
 
 def _fuchsia_assembly_configuration_cipd_release_impl(ctx):
     upload_directory = ""
@@ -37,6 +42,7 @@ def _fuchsia_assembly_configuration_cipd_release_impl(ctx):
                 "source": paths.join(get_project_execroot(ctx), upload_directory),
                 "dest": ".",
             }],
+            "tags": collect_release_tags(ctx),
         }),
         is_executable = False,
     )
@@ -54,16 +60,12 @@ _fuchsia_assembly_configuration_cipd_release = rule(
     doc = "Create a cipd_upload_manifest.json which will be used for CIPD uploading.",
     implementation = _fuchsia_assembly_configuration_cipd_release_impl,
     attrs = {
-        "pkg_name": attr.string(
-            mandatory = True,
-            doc = "The package where the artifacts will be published to in CIPD. Example: fuchsia/assembly/boards/vim3",
-        ),
         "dir": attr.label(
             mandatory = True,
             doc = "Directory to upload.",
             providers = [[FuchsiaBoardConfigInfo], [FuchsiaBoardInputBundleInfo]],
         ),
-    },
+    } | RELEASE_ATTRS,
 )
 
 def fuchsia_assembly_configuration_cipd_release(*, tags = ["manual"], **kwargs):
