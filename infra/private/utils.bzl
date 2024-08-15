@@ -40,6 +40,26 @@ ASAN_ATTRS = {
     ),
 }
 
+RELEASE_ATTRS = {
+    "pkg_name": attr.string(
+        mandatory = True,
+        doc = "The package where the artifacts will be published to in CIPD. Example: fuchsia/drivers/backlight/debug-symbols-x64",
+    ),
+    "release_tags": attr.string_dict(
+        doc = "Dictionary of release tags for the artifacts getting released",
+    ),
+}
+
+def collect_release_tags(ctx):
+    # Collect release tags for the artifacts getting released
+    tags = []
+    for key, value in ctx.attr.release_tags.items():
+        tags.append({
+            "key": key,
+            "value": value,
+        })
+    return tags
+
 def _build_with_asan_transition_impl(settings, attr):
     current_features = settings["//command_line_option:features"]
     new_features = list(current_features)
