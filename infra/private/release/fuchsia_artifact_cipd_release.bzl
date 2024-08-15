@@ -19,8 +19,8 @@ load("@bazel_skylib//lib:paths.bzl", "paths")
 
 #TODO: make this provider public
 load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaPackageInfo")
-load("//infra/private:utils.bzl", "ASAN_ATTRS", "build_with_asan_transition", "get_project_execroot")
 load("//infra/private:providers.bzl", "FuchsiaCIPDManifestInfo")
+load("//infra/private:utils.bzl", "ASAN_ATTRS", "RELEASE_ATTRS", "build_with_asan_transition", "collect_release_tags", "get_project_execroot")
 
 def _fuchsia_artifact_cipd_release_impl(ctx):
     outfiles = []
@@ -64,6 +64,7 @@ def _fuchsia_artifact_cipd_release_impl(ctx):
         content = json.encode_indent({
             "pkg_name": ctx.attr.pkg_name.replace("{cpu}", cpu),
             "files": file_configs,
+            "tags": collect_release_tags(ctx),
         }),
         is_executable = False,
     )
@@ -77,10 +78,6 @@ _fuchsia_artifact_cipd_release = rule(
     doc = "Create a cipd_upload_manifest.json which will be used for CIPD uploading.",
     implementation = _fuchsia_artifact_cipd_release_impl,
     attrs = {
-        "pkg_name": attr.string(
-            mandatory = True,
-            doc = "The package where the artifacts will be published to in CIPD. Example: fuchsia/drivers/backlight/x64",
-        ),
         "deps": attr.label_list(
             mandatory = True,
             allow_empty = False,
@@ -95,7 +92,7 @@ _fuchsia_artifact_cipd_release = rule(
             allow_files = True,
             cfg = build_with_asan_transition,
         ),
-    } | ASAN_ATTRS,
+    } | ASAN_ATTRS | RELEASE_ATTRS,
 )
 
 def fuchsia_artifact_cipd_release(*, tags = ["manual"], **kwargs):

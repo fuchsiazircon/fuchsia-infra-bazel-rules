@@ -20,8 +20,8 @@ load("@bazel_skylib//lib:paths.bzl", "paths")
 
 #TODO: make this provider public
 load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaDebugSymbolInfo", "FuchsiaPackageInfo")
-load("//infra/private:utils.bzl", "ASAN_ATTRS", "build_with_asan_transition", "get_project_execroot")
 load("//infra/private:providers.bzl", "FuchsiaCIPDManifestInfo")
+load("//infra/private:utils.bzl", "ASAN_ATTRS", "build_with_asan_transition", "get_project_execroot")
 
 def _fuchsia_debug_symbol_cipd_release_impl(ctx):
     # Validate consistent CPUs across deps.
@@ -68,6 +68,7 @@ def _fuchsia_debug_symbol_cipd_release_impl(ctx):
                 "source": paths.join(get_project_execroot(ctx), merged_build_id_dir.path),
                 "dest": ".",
             }],
+            "tags": collect_release_tags(ctx),
         }),
         is_executable = False,
     )
@@ -103,7 +104,7 @@ _fuchsia_debug_symbol_cipd_release = rule(
             executable = True,
             cfg = "exec",
         ),
-    } | ASAN_ATTRS,
+    } | ASAN_ATTRS | RELEASE_ATTRS,
 )
 
 def fuchsia_debug_symbol_cipd_release(*, tags = ["manual"], **kwargs):
