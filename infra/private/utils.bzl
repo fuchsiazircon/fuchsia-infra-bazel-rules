@@ -45,14 +45,26 @@ RELEASE_ATTRS = {
         mandatory = True,
         doc = "The package where the artifacts will be published to in CIPD. Example: fuchsia/drivers/backlight/debug-symbols-x64",
     ),
+    "attach_sdk_version": attr.bool(
+        doc = "Whether to automatically append SDK version as release tag.",
+        default = True,
+    )
     "release_tags": attr.string_dict(
-        doc = "Dictionary of release tags for the artifacts getting released",
+        doc = "Dictionary of release tags for the artifacts getting released.",
     ),
 }
 
 def collect_release_tags(ctx):
     # Collect release tags for the artifacts getting released
     tags = []
+    if ctx.attr.attach_sdk_version:
+        toolchain = ctx.toolchains["@fuchsia_sdk//fuchsia:toolchain"]
+        sdk_id = toolchain.sdk_id
+        tags.append({
+            "key": "version",
+            "value": sdk_id,
+        })
+
     for key, value in ctx.attr.release_tags.items():
         tags.append({
             "key": key,
