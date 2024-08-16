@@ -84,6 +84,7 @@ def _fuchsia_artifact_cipd_release_impl(ctx):
 _fuchsia_artifact_cipd_release = rule(
     doc = "Create a cipd_upload_manifest.json which will be used for CIPD uploading.",
     implementation = _fuchsia_artifact_cipd_release_impl,
+    toolchains = ["@fuchsia_sdk//fuchsia:toolchain"],
     attrs = {
         "deps": attr.label_list(
             mandatory = True,
