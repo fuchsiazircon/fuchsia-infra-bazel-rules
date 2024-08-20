@@ -35,20 +35,6 @@ def parse_args():
     return parser.parse_args()
 
 
-def dump_logs(ffx):
-    # Dump target log files.
-    log(f"Dumping ffx target logs:")
-    subprocess.run([ffx, "log", "--no-symbolize", "dump"])
-
-    # Dump host log files.
-    for log_file in (Path(os.environ["FFX_ISOLATE_DIR"]) / "cache" / "logs").glob(
-        "**/*"
-    ):
-        if log_file.is_file():
-            print(f"Dumping host ffx log {log_file}:")
-            print(log_file.read_text())
-
-
 def run_test_group(
     environment_setup,
     tests,
@@ -97,52 +83,48 @@ def run_test_group(
 
     failed_tests = []
 
-    try:
-        # Change working directory to the test group's execroot.
-        os.chdir(execroot)
+    # Change working directory to the test group's execroot.
+    os.chdir(execroot)
 
-        # Check that a device has already been provisioned and set as the default target.
-        if ffx:
-            subprocess.check_call([ffx, "target", "wait", "-t", "60"])
+    # Check that a device has already been provisioned and set as the default target.
+    if ffx:
+        subprocess.check_call([ffx, "target", "wait", "-t", "60"])
 
-        for setup_step in environment_setup:
-            log("Running environment setup step %s..." % setup_step["name"])
+    for setup_step in environment_setup:
+        log("Running environment setup step %s..." % setup_step["name"])
 
-            # Change working directory to the setup step's execroot.
-            # This is nested within the test group's execroot, since this is how
-            # Bazel's symlink farm is structured.
-            os.chdir(execroot / setup_step["execroot"])
+        # Change working directory to the setup step's execroot.
+        # This is nested within the test group's execroot, since this is how
+        # Bazel's symlink farm is structured.
+        os.chdir(execroot / setup_step["execroot"])
 
-            # Run the setup step.
-            subprocess.check_call(setup_step["executable"])
+        # Run the setup step.
+        subprocess.check_call(setup_step["executable"])
 
-        for test in tests:
-            log("Testing %s..." % test["name"])
+    for test in tests:
+        log("Testing %s..." % test["name"])
 
-            # Change working directory to the test's execroot.
-            # This is nested within the test group's execroot, since this is how
-            # Bazel's symlink farm is structured.
-            os.chdir(execroot / test["execroot"])
+        # Change working directory to the test's execroot.
+        # This is nested within the test group's execroot, since this is how
+        # Bazel's symlink farm is structured.
+        os.chdir(execroot / test["execroot"])
 
-            # Run the test.
-            proc = subprocess.run(test["executable"])
-            status = "PASS"
-            if proc.returncode:
-                status = "FAIL"
-                failed_tests.append(test)
+        # Run the test.
+        proc = subprocess.run(test["executable"])
+        status = "PASS"
+        if proc.returncode:
+            status = "FAIL"
+            failed_tests.append(test)
 
-            log("%s: %s" % (test["name"], status))
+        log("%s: %s" % (test["name"], status))
 
-            upload(
-                {
-                    "testId": test["name"],
-                    "expected": not proc.returncode,
-                    "status": status,
-                }
-            )
-    finally:
-        if ffx:
-            dump_logs(ffx)
+        upload(
+            {
+                "testId": test["name"],
+                "expected": not proc.returncode,
+                "status": status,
+            }
+        )
 
     if failed_tests:
         raise Exception("%d test(s) failed" % len(failed_tests))
