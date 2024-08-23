@@ -20,6 +20,7 @@ load("@bazel_skylib//lib:paths.bzl", "paths")
 #TODO: make this provider public
 load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaPackageInfo")
 load("//infra/private:utils.bzl", "ASAN_ATTRS", "build_with_asan_transition", "get_project_execroot")
+load(":fuchsia_cipd_local_release.bzl", "fuchsia_cipd_local_release")
 load("//infra/private:providers.bzl", "FuchsiaCIPDManifestInfo")
 
 def _fuchsia_artifact_cipd_release_impl(ctx):
@@ -55,7 +56,7 @@ def _fuchsia_artifact_cipd_release_impl(ctx):
             outfiles.append(f)
             file_configs.append({
                 "source": paths.join(get_project_execroot(ctx), f.path),
-                "dest": "%s" % d,
+                "dest": d,
             })
 
     cipd_manifest = ctx.actions.declare_file("%s_cipd_upload_manifest.json" % ctx.attr.name)
@@ -73,7 +74,7 @@ def _fuchsia_artifact_cipd_release_impl(ctx):
         FuchsiaCIPDManifestInfo(manifest = cipd_manifest),
     ]
 
-_fuchsia_artifact_cipd_release = rule(
+_build_fuchsia_artifact_cipd_release_manifest = rule(
     doc = "Create a cipd_upload_manifest.json which will be used for CIPD uploading.",
     implementation = _fuchsia_artifact_cipd_release_impl,
     attrs = {
@@ -98,5 +99,11 @@ _fuchsia_artifact_cipd_release = rule(
     } | ASAN_ATTRS,
 )
 
-def fuchsia_artifact_cipd_release(*, tags = ["manual"], **kwargs):
-    _fuchsia_artifact_cipd_release(tags = tags, **kwargs)
+def fuchsia_artifact_cipd_release(*, name, tags = ["manual"], **kwargs):
+    _build_fuchsia_artifact_cipd_release_manifest(name = name, tags = tags, **kwargs)
+    local_release_name = name + ".local_release"
+    fuchsia_cipd_local_release (
+        name = local_release_name,
+        release_manifest = name
+    )
+

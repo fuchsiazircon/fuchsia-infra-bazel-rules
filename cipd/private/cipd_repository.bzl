@@ -7,9 +7,6 @@
 load(":utils.bzl", "ensure_file_contains_bucket", "workspace_path")
 load("@bazel_tools//tools/build_defs/repo:utils.bzl", "workspace_and_buildfile")
 
-# Base URL for CIPD archives.
-_CIPD_URL_TEMPLATE = "https://chrome-infra-packages.appspot.com/dl/{package_path}/{os}-{arch}/+/{tag}"
-
 _PACKAGE_OVERRIDES_FILE_NAME = "package_overrides.json"
 _DEFAULT_CAS_INSTANCE = "projects/chromium-swarm/instances/default_instance"
 
@@ -22,6 +19,27 @@ To attempt to fix this problem run the following command:
 
 ------------------------------------------
 """
+
+def _fetch_contents(ctx):
+    # Check whether should fetch from local CIPD
+    override = _check_for_local_releases(ctx)
+    if override:
+        ctx.watch_tree(override)
+        ctx.symlink(override, ctx.attr.content_root)
+        return
+
+    # Check whether should fetch from CAS
+    _write_package_overrides_symlink(ctx)
+    override = _check_for_overrides(ctx)
+    if override:
+        # buildifier: disable=print
+        print("Found override for {} in {}. Fetching from CAS instead of CIPD".format(ctx.name, _PACKAGE_OVERRIDES_FILE_NAME))
+        _fetch_contents_from_cas(ctx, ctx.attr.cipd_bin, override, ctx.attr.content_root)
+        return
+    
+    # If non from the above, we fetch from CIPD
+    _fetch_contents_from_cipd(ctx, ctx.attr.cipd_bin, ctx.attr.ensure_file, ctx.attr.content_root)
+
 
 def fetch_cipd_contents(ctx, cipd_bin, ensure_file, output_dir = "."):
     _fetch_contents_from_cipd(ctx, cipd_bin, ensure_file, output_dir)
@@ -40,19 +58,6 @@ def _fetch_contents_from_cipd(ctx, cipd_bin, ensure_file, output_dir):
     )
     if result.return_code != 0:
         fail(FAILURE_TEMPLATE_MSG.format(ctx.name, ctx.path(cipd_bin), ctx.path(ensure_file)))
-
-def _https_url(package_path, os, arch, tag):
-    return _CIPD_URL_TEMPLATE.format(package_path = package_path, os = os, arch = arch, tag = tag)
-
-def fetch_cipd_contents_from_https(repository_ctx, package_path, os, arch, tag, sha256 = "", output_dir = "."):
-    result = repository_ctx.download_and_extract(
-        _https_url(package_path, os, arch, tag),
-        type = "zip",
-        sha256 = sha256,
-        output = output_dir,
-    )
-
-    return result.sha256
 
 def _get_cas_instance(ctx, cipd_bin):
     cas = ctx.which("cas")
@@ -88,6 +93,9 @@ def _fetch_contents_from_cas(ctx, cipd_bin, override, output_dir = "."):
     ])
     if result.return_code != 0:
         fail("failed to download with cas: {}".format(result.stderr))
+
+def _check_for_local_releases(ctx):
+    return ctx.os.environ.get(ctx.name, None)
 
 def _check_for_overrides(ctx):
     overrides_file = ctx.path(_overrides_file(ctx))
@@ -158,15 +166,11 @@ filegroup(
 )
 """.format(existing_content))
 
+
 def _cipd_repository_impl(ctx):
-    _write_package_overrides_symlink(ctx)
-    override = _check_for_overrides(ctx)
-    if override:
-        # buildifier: disable=print
-        print("Found override for {} in {}. Fetching from CAS instead of CIPD".format(ctx.name, _PACKAGE_OVERRIDES_FILE_NAME))
-        _fetch_contents_from_cas(ctx, ctx.attr.cipd_bin, override, ctx.attr.content_root)
-    else:
-        fetch_cipd_contents(ctx, ctx.attr.cipd_bin, ctx.attr.ensure_file, ctx.attr.content_root)
+    print("before fetch for %s" % ctx.name)
+    _fetch_contents(ctx)
+    print("after fetch for %s" % ctx.name)
     workspace_and_buildfile(ctx)
     if ctx.attr.exports_files:
         add_exports_files_build_footer(ctx)
