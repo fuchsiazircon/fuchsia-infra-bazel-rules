@@ -23,6 +23,7 @@ load(
     "collect_release_tags",
     "get_project_execroot",
 )
+load(":fuchsia_cipd_local_release.bzl", "fuchsia_cipd_local_release")
 
 def _fuchsia_file_cipd_release_impl(ctx):
     file_configs = []
@@ -62,5 +63,11 @@ _fuchsia_file_cipd_release = rule(
     } | RELEASE_ATTRS,
 )
 
-def fuchsia_file_cipd_release(*, tags = ["manual"], **kwargs):
-    _fuchsia_file_cipd_release(tags = tags, **kwargs)
+def fuchsia_file_cipd_release(*, name, tags = ["manual"], **kwargs):
+    _fuchsia_file_cipd_release(name = name, tags = tags, **kwargs)
+    local_release_name = name + ".local_release"
+    fuchsia_cipd_local_release(
+        name = local_release_name,
+        release_manifest = name,
+    )
+
