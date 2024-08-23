@@ -29,6 +29,7 @@ load(
     "collect_release_tags",
     "get_project_execroot",
 )
+load(":fuchsia_cipd_local_release.bzl", "fuchsia_cipd_local_release")
 
 def _fuchsia_debug_symbol_cipd_release_impl(ctx):
     # Validate consistent CPUs across deps.
@@ -115,5 +116,10 @@ _fuchsia_debug_symbol_cipd_release = rule(
     } | ASAN_ATTRS | RELEASE_ATTRS,
 )
 
-def fuchsia_debug_symbol_cipd_release(*, tags = ["manual"], **kwargs):
-    _fuchsia_debug_symbol_cipd_release(tags = tags, **kwargs)
+def fuchsia_debug_symbol_cipd_release(*, name, tags = ["manual"], **kwargs):
+    _fuchsia_debug_symbol_cipd_release(name = name, tags = tags, **kwargs)
+    local_release_name = name + ".local_release"
+    fuchsia_cipd_local_release(
+        name = local_release_name,
+        release_manifest = name,
+    )
