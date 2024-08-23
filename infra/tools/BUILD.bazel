@@ -50,3 +50,9 @@ py_binary(
     srcs = ["run_test_group.py"],
     python_version = "PY3",
 )
+
+py_binary(
+    name = "local_release",
+    srcs = ["local_release.py"],
+    python_version = "PY3",
+)
