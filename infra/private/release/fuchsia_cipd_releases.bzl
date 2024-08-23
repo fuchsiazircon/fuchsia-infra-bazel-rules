@@ -4,9 +4,9 @@
 
 """Defines the fuchsia_cipd_releases rule."""
 
+load("//infra/private:providers.bzl", "FuchsiaCIPDManifestInfo", "FuchsiaCIPDReleaseInfo")
 load(":fuchsia_artifact_cipd_release.bzl", "fuchsia_artifact_cipd_release")
 load(":fuchsia_debug_symbol_cipd_release.bzl", "fuchsia_debug_symbol_cipd_release")
-load("//infra/private:providers.bzl", "FuchsiaCIPDManifestInfo", "FuchsiaCIPDReleaseInfo")
 
 def fuchsia_cipd_releases(
         *,
