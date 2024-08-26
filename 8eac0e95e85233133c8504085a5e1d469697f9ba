@@ -257,6 +257,30 @@
       },
       "revId": "8eac0e95e85233133c8504085a5e1d469697f9ba",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6529ec6_19d81f66",
+        "filename": "infra/tools/local_release.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 36873
+      },
+      "writtenOn": "2024-08-26T21:30:11Z",
+      "side": 1,
+      "message": "Sure. Added the comments here.",
+      "parentUuid": "d658a1c8_f251ff50",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 37
+      },
+      "revId": "8eac0e95e85233133c8504085a5e1d469697f9ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
