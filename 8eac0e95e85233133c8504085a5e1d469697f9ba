@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f508c6a_946a3069",
+        "filename": "cipd/private/cipd_repository.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-08-26T20:28:07Z",
+      "side": 1,
+      "message": "I\u0027m not sure we need to add this here. My thoughts for this are 1) not all of our repos are using 7.3 so we will likely break them and 2) I think the general workflow would be `bazel run //foo.local_publish \u0026\u0026 cd ~/bar \u0026\u0026 bazel build --repo_env\u003dFOO\u003d\u003csom_path\u003e //my_target`. If you do that workflow you will alway have a new source tree and you avoid getting in a state where you are are using a local repo when you don\u0027t expect.",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "8eac0e95e85233133c8504085a5e1d469697f9ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cee5720_392ba485",
+        "filename": "infra/private/release/fuchsia_debug_symbol_cipd_release.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-08-26T20:28:07Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think you need the `build` here. Can we just call this `_fuchsia_debug_symbol_cipd_release`?",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 40
+      },
+      "revId": "8eac0e95e85233133c8504085a5e1d469697f9ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00777ce9_73de8d75",
+        "filename": "infra/tools/local_release.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-08-26T20:28:07Z",
+      "side": 1,
+      "message": "nit: Can you used named substituation variables here to use with format to make it less likely to break if someone changes the message?\n\n```\n\"my string: {name}\".format(name \u003d \"something\")\n```",
+      "range": {
+        "startLine": 26,
+        "startChar": 44,
+        "endLine": 26,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f68e4c2c_fab2cee1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "infra/tools/local_release.py",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "    bazel build --repo_env\u003d{repo_name}\u003d{dest_base} \u003cyour_build_target\u003e\n"
+            },
+            {
+              "path": "infra/tools/local_release.py",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "    print(_USAGE_MESSAGE.format(repo_name\u003drelease_info[\"pkg_name\"], dest_base\u003ddest_base))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8eac0e95e85233133c8504085a5e1d469697f9ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42213d76_8c455ba8",
+        "filename": "infra/tools/local_release.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-08-26T20:28:07Z",
+      "side": 1,
+      "message": "Are we doing this just as a workaround for now? I don\u0027t really like how the local release artifacts are different from the non-local release artifacts.",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "39867e1e_f3c686a3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "infra/tools/local_release.py",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "    # Write BUILD.bazel file.\n    # TODO(fxb/120111): Remove this once we have a better solution.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8eac0e95e85233133c8504085a5e1d469697f9ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
