@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fece34d8_788c0fc5",
+        "filename": "cipd/private/cipd_repository.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 36873
+      },
+      "writtenOn": "2024-08-26T21:23:46Z",
+      "side": 1,
+      "message": "Yeah I can remove the the watch_tree here. But FWIW  we have to at least use 7.1 to use `getenv`",
+      "parentUuid": "9f508c6a_946a3069",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "8eac0e95e85233133c8504085a5e1d469697f9ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cee5720_392ba485",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-26T20:28:07Z",
       "side": 1,
       "message": "nit: I don\u0027t think you need the `build` here. Can we just call this `_fuchsia_debug_symbol_cipd_release`?",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 40
+      },
+      "revId": "8eac0e95e85233133c8504085a5e1d469697f9ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb0c34f8_a44a67b8",
+        "filename": "infra/private/release/fuchsia_debug_symbol_cipd_release.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 36873
+      },
+      "writtenOn": "2024-08-26T21:23:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cee5720_392ba485",
       "range": {
         "startLine": 94,
         "startChar": 0,
@@ -98,6 +146,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "722ae2fb_3e22d4d0",
+        "filename": "infra/tools/local_release.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 36873
+      },
+      "writtenOn": "2024-08-26T21:23:46Z",
+      "side": 1,
+      "message": "Yeah I changed the dest_base, but for the repo_name that cannot be known before we use it in the repo so I kept the place holder there.",
+      "parentUuid": "00777ce9_73de8d75",
+      "range": {
+        "startLine": 26,
+        "startChar": 44,
+        "endLine": 26,
+        "endChar": 46
+      },
+      "revId": "8eac0e95e85233133c8504085a5e1d469697f9ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42213d76_8c455ba8",
@@ -135,6 +207,30 @@
           ]
         }
       ],
+      "revId": "8eac0e95e85233133c8504085a5e1d469697f9ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da452200_12531ecf",
+        "filename": "infra/tools/local_release.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 36873
+      },
+      "writtenOn": "2024-08-26T21:23:46Z",
+      "side": 1,
+      "message": "Actually, should we populate the BUILD.bazel for the CIPD package as well instead?",
+      "parentUuid": "42213d76_8c455ba8",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 37
+      },
       "revId": "8eac0e95e85233133c8504085a5e1d469697f9ba",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
