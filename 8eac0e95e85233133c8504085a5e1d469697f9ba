@@ -233,6 +233,30 @@
       },
       "revId": "8eac0e95e85233133c8504085a5e1d469697f9ba",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d658a1c8_f251ff50",
+        "filename": "infra/tools/local_release.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-08-26T21:27:09Z",
+      "side": 1,
+      "message": "Potentially? I am not sure if we want the bazel build files in there or content that can be used for the creation of bazel build files. I\u0027d say lets not fix it now but just leave a TODO and a bug.",
+      "parentUuid": "da452200_12531ecf",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 37
+      },
+      "revId": "8eac0e95e85233133c8504085a5e1d469697f9ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
