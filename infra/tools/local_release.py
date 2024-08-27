@@ -6,24 +6,23 @@
 """Release artifacts to local CIPD directory, based on cipd_manifest.json"""
 
 import argparse
+import json
 import os
 import shutil
 import sys
-import json
-
-from typing import Tuple, List
+from typing import List, Tuple
 
 _CIPD_LOCAL_BASE = "/tmp/CIPD_LOCAL"
 
 _USAGE_MESSAGE = """
 Artifacts are published to local CIPD instance:
 
-    {dest_base}
+    {dest_bases}
 
 If you want to use this in other repository, use `--repo_env` to point to this local CIPD instance.
 
 Sample usage:
-    bazel build --repo_env=<your_repo_name>={dest_base} <your_build_target>
+    bazel build --repo_env=<your_repo_name>={common_dest_base} <your_build_target>
 
 """
 
@@ -54,42 +53,50 @@ filegroup(
 )
 """
 
+
 def parse_args() -> Tuple[argparse.Namespace, List[str]]:
     """Parses arguments."""
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--manifest",
-        help="path to manifest file"
-    )
-    parser.add_argument(
-        "--execroot",
-        help="path to execroot"
-    )
+    parser.add_argument("--manifest", help="path to manifest file", nargs="+")
+    parser.add_argument("--execroot", help="path to execroot")
     parser.add_argument(
         "--paths-mapping",
-        help="paths mapping which helps us locate files inside runfiles"
+        help="paths mapping which helps us locate files inside runfiles",
     )
     return parser.parse_args()
 
 
-
 def main() -> int:
     args = parse_args()
-    with open(args.manifest) as f:
-        release_info = json.load(f)
-
     paths_mapping = json.loads(args.paths_mapping)
 
-    dest_base = os.path.join(_CIPD_LOCAL_BASE, release_info["pkg_name"])
-    print(_USAGE_MESSAGE.format(dest_base=dest_base))
-    for file in release_info["files"]:
-        src = file["source"].removeprefix(args.execroot).removeprefix("/")
-        short_path = paths_mapping[src]
+    dest_bases = []
+    for manifest in args.manifest:
+        with open(manifest) as f:
+            release_info = json.load(f)
 
-        dest = os.path.join(dest_base, file["dest"])
-        os.makedirs(os.path.dirname(dest), exist_ok=True)
-        shutil.copyfile(short_path, dest)
+        dest_base = os.path.join(_CIPD_LOCAL_BASE, release_info["pkg_name"])
+        dest_bases += [dest_base]
 
+        for file in release_info["files"]:
+            src = file["source"].removeprefix(args.execroot).removeprefix("/")
+            short_path = paths_mapping[src]
+
+            dest = os.path.normpath(os.path.join(dest_base, file["dest"]))
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            if file["dest"] == ".":
+                shutil.copytree(short_path, dest, dirs_exist_ok=True)
+            else:
+                shutil.copyfile(short_path, dest)
+
+    common_dest_base = os.path.commonpath(dest_bases)
+
+    print(
+        _USAGE_MESSAGE.format(
+            dest_bases="    \n".join(dest_bases),
+            common_dest_base=common_dest_base,
+        )
+    )
     # Write BUILD.bazel file
     # TODO(fb/362328147): Remove this once we have a better solution.
     with open(os.path.join(dest_base, "BUILD.bazel"), "w") as f:

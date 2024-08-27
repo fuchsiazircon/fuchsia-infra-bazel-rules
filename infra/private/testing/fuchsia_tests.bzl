@@ -4,8 +4,8 @@
 
 """Exposes a utility function for merging test groups to `fuchsia_builder_group`."""
 
-load("//infra/private:utils.bzl", "collect_runfiles", "sum")
 load("//infra/private:providers.bzl", "FuchsiaBuilderGroupInfo", "FuchsiaTestGroupInfo")
+load("//infra/private:utils.bzl", "collect_runfiles", "sum")
 load(":common.bzl", "BUILDDEF", "generate_FuchsiaTestGroupInfo", "local_test_orchestration_executable", "test_group_primary_key", "write_test_manifests")
 
 def merge_test_groups(ctx, test_group_targets):

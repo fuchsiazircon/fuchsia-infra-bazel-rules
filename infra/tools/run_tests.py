@@ -6,12 +6,12 @@
 import argparse
 import json
 import os
+from pathlib import Path
 import shutil
 import subprocess
-from pathlib import Path
 from sys import stderr
 from tempfile import mkdtemp
-from typing import Iterable, Set, List
+from typing import Iterable, List, Set
 
 
 # `bazel test` incorrectly handles stdout, so printing to stderr will keep our
@@ -48,7 +48,9 @@ def _is_valid_symlink(file: Path) -> bool:
 
 def _expand_symlinks(files: Iterable[Path]) -> List[Path]:
     return (
-        _expand_symlinks([file.readlink() for file in files if _is_valid_symlink(file)])
+        _expand_symlinks(
+            [file.readlink() for file in files if _is_valid_symlink(file)]
+        )
         + list(files)
         if files
         else []
@@ -56,26 +58,22 @@ def _expand_symlinks(files: Iterable[Path]) -> List[Path]:
 
 
 def _expand(files: Iterable[Path]) -> Set[Path]:
-    return set(
-        [
-            nested
-            for file in files
-            for nested in _expand_symlinks(
-                _expand(file.glob("*")) if file.is_dir() else [file]
-            )
-        ]
-    )
+    return set([
+        nested
+        for file in files
+        for nested in _expand_symlinks(
+            _expand(file.glob("*")) if file.is_dir() else [file]
+        )
+    ])
 
 
 def expand_paths(base: Path, files: Iterable[str]) -> List[Path]:
     # Expand effective fileset for `files`.
-    return set(
-        [
-            expanded.relative_to(base)
-            for expanded in _expand(base / file for file in files)
-            if expanded.is_relative_to(base)
-        ]
-    )
+    return set([
+        expanded.relative_to(base)
+        for expanded in _expand(base / file for file in files)
+        if expanded.is_relative_to(base)
+    ])
 
 
 def make_sandbox(base_dir, paths, strategy):
@@ -107,7 +105,9 @@ def make_sandbox(base_dir, paths, strategy):
                 # sandbox, even for the copy sandbox strategy. This is because
                 # python tools dependencies need to follow symlinks to locate
                 # its correct runfiles.
-                relsrc = src.is_relative_to(base_dir) and src.relative_to(base_dir)
+                relsrc = src.is_relative_to(base_dir) and src.relative_to(
+                    base_dir
+                )
                 if relsrc and relsrc in paths:
                     dest.symlink_to(sandbox_dir / relsrc)
                     continue
@@ -122,7 +122,8 @@ def run_test_group(test_group, root_dir, sandbox):
 
     execroot = root_dir / test_group["exec_dir"]
     log(
-        f'Running test group {test_group["name"]} under {execroot}: {test_group["command"]}'
+        f'Running test group {test_group["name"]} under {execroot}:'
+        f' {test_group["command"]}'
     )
     os.chdir(execroot)
     prepend_args = []
