@@ -23,6 +23,9 @@ aquery --experimental_retain_test_configuration_across_testonly
 # We are not ready to turn on bzlmod yet
 common --noenable_bzlmod
 
+# We make the output writable by default
+common --experimental_writable_outputs
+
 # Fuchsia Platform Definitions
 build:fuchsia_x64 --crosstool_top=@fuchsia_clang//:toolchain
 build:fuchsia_x64 --cpu=x86_64
