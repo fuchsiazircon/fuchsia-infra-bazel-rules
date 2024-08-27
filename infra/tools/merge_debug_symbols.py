@@ -8,11 +8,10 @@
 import argparse
 import filecmp
 import os
+from pathlib import Path
 import shutil
 import sys
-
-from pathlib import Path
-from typing import Tuple, Iterable, List
+from typing import Iterable, List, Tuple
 
 
 def parse_args() -> Tuple[argparse.Namespace, List[str]]:
@@ -62,7 +61,8 @@ def merge_build_id_dirs(input: Iterable[Path], output: Path) -> None:
             # Validate that each .build-id's content is consistent.
             if not filecmp.cmp(dest, src):
                 print(
-                    f"Warning: {dest} already exists but differes in content from {src}."
+                    f"Warning: {dest} already exists but differes in content"
+                    f" from {src}."
                 )
 
             continue

@@ -46,7 +46,7 @@ def _fuchsia_file_cipd_release_impl(ctx):
     )
 
     return [
-        DefaultInfo(files = depset(direct = [cipd_manifest])),
+        DefaultInfo(files = depset(direct = [cipd_manifest] + ctx.files.files)),
         FuchsiaCIPDManifestInfo(manifest = cipd_manifest),
     ]
 
@@ -73,6 +73,10 @@ def fuchsia_file_cipd_release(*, name, tags = ["manual"], **kwargs):
     local_release_name = name + ".local_release"
     fuchsia_cipd_local_release(
         name = local_release_name,
+<<<<<<< PATCH SET (2583ca [release] Support local release for directory like board con)
+        release_manifests = [name],
+=======
         release_manifest = name,
         tags = tags,
+>>>>>>> BASE      (0cdd6d [test][release] Fix builddefs for pigweed.)
     )

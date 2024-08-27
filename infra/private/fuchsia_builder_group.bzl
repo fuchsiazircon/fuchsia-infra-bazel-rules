@@ -4,6 +4,8 @@
 
 """Defines the fuchsia_builder_group builddef."""
 
+load("//infra/private/testing:common.bzl", "BUILDDEF")
+load("//infra/private/testing:fuchsia_tests.bzl", "fuchsia_all_test", "merge_test_groups")
 load(
     ":providers.bzl",
     "FuchsiaBuilderGroupInfo",
@@ -12,8 +14,6 @@ load(
     "FuchsiaTestGroupInfo",
 )
 load(":utils.bzl", "collect_runfiles")
-load("//infra/private/testing:fuchsia_tests.bzl", "fuchsia_all_test", "merge_test_groups")
-load("//infra/private/testing:common.bzl", "BUILDDEF")
 
 def _compilation_mode_transition_impl(settings, attr):
     # This transition sets the compilation mode for all targets in the builder.
