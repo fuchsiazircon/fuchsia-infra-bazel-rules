@@ -6,10 +6,10 @@
 import argparse
 import json
 import os
-import subprocess
-import urllib.request
 from pathlib import Path
+import subprocess
 from sys import stderr
+import urllib.request
 
 # This environment variable will be set when running in infra. Its value will be
 # a path to a file that contains information such as the local address of a
@@ -72,7 +72,8 @@ def run_test_group(
 
     else:
         log(
-            "{LUCI_CONTEXT_ENV_VAR!r} is not defined, or local swarming emulation is enabled."
+            "{LUCI_CONTEXT_ENV_VAR!r} is not defined, or local swarming"
+            " emulation is enabled."
         )
         log("Skipping test result uploads.")
 
@@ -118,13 +119,11 @@ def run_test_group(
 
         log("%s: %s" % (test["name"], status))
 
-        upload(
-            {
-                "testId": test["name"],
-                "expected": not proc.returncode,
-                "status": status,
-            }
-        )
+        upload({
+            "testId": test["name"],
+            "expected": not proc.returncode,
+            "status": status,
+        })
 
     if failed_tests:
         raise Exception("%d test(s) failed" % len(failed_tests))

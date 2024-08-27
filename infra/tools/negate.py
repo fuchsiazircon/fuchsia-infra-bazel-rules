@@ -17,7 +17,8 @@ def main() -> int:
     subcommand_returncode = subprocess.run(args.command).returncode
     final_returncode = int(not subcommand_returncode)
     print(
-        f"Negate: Flipping return code {subcommand_returncode} to {final_returncode}."
+        f"Negate: Flipping return code {subcommand_returncode} to"
+        f" {final_returncode}."
     )
     return final_returncode
 

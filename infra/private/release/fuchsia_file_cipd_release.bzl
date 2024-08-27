@@ -46,7 +46,7 @@ def _fuchsia_file_cipd_release_impl(ctx):
     )
 
     return [
-        DefaultInfo(files = depset(direct = [cipd_manifest])),
+        DefaultInfo(files = depset(direct = [cipd_manifest] + ctx.files.files)),
         FuchsiaCIPDManifestInfo(manifest = cipd_manifest),
     ]
 
@@ -73,6 +73,6 @@ def fuchsia_file_cipd_release(*, name, tags = ["manual"], **kwargs):
     local_release_name = name + ".local_release"
     fuchsia_cipd_local_release(
         name = local_release_name,
-        release_manifest = name,
+        release_manifests = [name],
         tags = tags,
     )
