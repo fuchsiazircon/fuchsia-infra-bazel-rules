@@ -22,6 +22,30 @@
       },
       "revId": "843a50cd14d4fd0b6940149a37b18172d13ec850",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2a51d24_dd628c0d",
+        "filename": "infra/private/release/fuchsia_cipd_local_release.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 36873
+      },
+      "writtenOn": "2024-08-28T21:27:40Z",
+      "side": 1,
+      "message": "Yeah unfortunately I cannot find a better way to translate a path to short path so this hack 😄",
+      "parentUuid": "7e0bd433_3394ad1f",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "revId": "843a50cd14d4fd0b6940149a37b18172d13ec850",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
