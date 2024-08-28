@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e0bd433_3394ad1f",
+        "filename": "infra/private/release/fuchsia_cipd_local_release.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-08-28T21:25:39Z",
+      "side": 1,
+      "message": "I\u0027m surprised this works! 🙂",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "revId": "843a50cd14d4fd0b6940149a37b18172d13ec850",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
