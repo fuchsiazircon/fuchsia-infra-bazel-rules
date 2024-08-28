@@ -117,9 +117,15 @@ _fuchsia_debug_symbol_cipd_release = rule(
 )
 
 def fuchsia_debug_symbol_cipd_release(*, name, tags = ["manual"], **kwargs):
-    _fuchsia_debug_symbol_cipd_release(name = name, tags = tags, **kwargs)
+    _fuchsia_debug_symbol_cipd_release(
+        name = name,
+        tags = tags,
+        **kwargs
+    )
+
     local_release_name = name + ".local_release"
     fuchsia_cipd_local_release(
         name = local_release_name,
         release_manifest = name,
+        tags = tags,
     )
