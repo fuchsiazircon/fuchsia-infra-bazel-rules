@@ -97,6 +97,8 @@ def fuchsia_builder_group(
         cipd_uploads = [],
         compilation_mode = "opt",
         tags = None,
+        testing_size = "large",
+        testing_timeout = None,
         **kwargs):
     _fuchsia_builder_group(
         name = name,
@@ -113,5 +115,7 @@ def fuchsia_builder_group(
         name = "%s.test_all" % name,
         builder_group = name,
         tags = ["manual"] if (tags == None) else tags,
+        size = testing_size,
+        timeout = testing_timeout,
         **kwargs
     )

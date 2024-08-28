@@ -105,9 +105,15 @@ _fuchsia_artifact_cipd_release_manifest = rule(
 )
 
 def fuchsia_artifact_cipd_release(*, name, tags = ["manual"], **kwargs):
-    _fuchsia_artifact_cipd_release_manifest(name = name, tags = tags, **kwargs)
+    _fuchsia_artifact_cipd_release_manifest(
+        name = name,
+        tags = tags,
+        **kwargs
+    )
+
     local_release_name = name + ".local_release"
     fuchsia_cipd_local_release(
         name = local_release_name,
         release_manifest = name,
+        tags = tags,
     )
