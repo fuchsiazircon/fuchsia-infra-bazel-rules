@@ -134,7 +134,19 @@ def run_test_group(test_group, root_dir, sandbox):
             "-expose-system-account",
             "--",
         ]
-    subprocess.run(prepend_args + test_group["command"], check=True)
+    subprocess.run(
+        prepend_args + test_group["command"],
+        # A workaround since pigweed infrastructure environments don't have
+        # `zip` available in PATH. See https://pwbug.dev/362990622.
+        env=dict(
+            os.environ,
+            TEST_UNDECLARED_OUTPUTS_DIR=os.environ[
+                "TEST_UNDECLARED_OUTPUTS_DIR_OVERRIDE"
+            ]
+            or os.environ["TEST_UNDECLARED_OUTPUTS_DIR"],
+        ),
+        check=True,
+    )
 
     if sandbox != "disable":
         shutil.rmtree(root_dir)
