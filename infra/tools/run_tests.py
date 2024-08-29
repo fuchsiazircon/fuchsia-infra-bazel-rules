@@ -48,9 +48,7 @@ def _is_valid_symlink(file: Path) -> bool:
 
 def _expand_symlinks(files: Iterable[Path]) -> List[Path]:
     return (
-        _expand_symlinks(
-            [file.readlink() for file in files if _is_valid_symlink(file)]
-        )
+        _expand_symlinks([file.readlink() for file in files if _is_valid_symlink(file)])
         + list(files)
         if files
         else []
@@ -58,22 +56,40 @@ def _expand_symlinks(files: Iterable[Path]) -> List[Path]:
 
 
 def _expand(files: Iterable[Path]) -> Set[Path]:
-    return set([
-        nested
-        for file in files
-        for nested in _expand_symlinks(
-            _expand(file.glob("*")) if file.is_dir() else [file]
-        )
-    ])
+    return set(
+        [
+            nested
+            for file in files
+            for nested in _expand_symlinks(
+                _expand(file.glob("*")) if file.is_dir() else [file]
+            )
+        ]
+    )
 
 
 def expand_paths(base: Path, files: Iterable[str]) -> List[Path]:
     # Expand effective fileset for `files`.
-    return set([
-        expanded.relative_to(base)
-        for expanded in _expand(base / file for file in files)
-        if expanded.is_relative_to(base)
-    ])
+    return set(
+        [
+            expanded.relative_to(base)
+            for expanded in _expand(base / file for file in files)
+            if expanded.is_relative_to(base)
+        ]
+    )
+
+
+def get_test_out_dir(test_group):
+    test_out_base_dir = Path(
+        # A workaround since pigweed infrastructure environments don't have
+        # `zip` available in PATH. See https://pwbug.dev/362990622.
+        os.environ.get("TEST_UNDECLARED_OUTPUTS_DIR_OVERRIDE")
+        or os.environ.get("TEST_UNDECLARED_OUTPUTS_DIR")
+        or "."
+    )
+    # Turn a string like "@//tests/foo/bar:tests_foo,@//tests/baz:bar"
+    # to "tests.foo.bar:test_foo,tests.baz:bar".
+    subdir = test_group["name"].replace("@//", "").replace("/", ".")
+    return test_out_base_dir / subdir
 
 
 def make_sandbox(base_dir, paths, strategy):
@@ -105,9 +121,7 @@ def make_sandbox(base_dir, paths, strategy):
                 # sandbox, even for the copy sandbox strategy. This is because
                 # python tools dependencies need to follow symlinks to locate
                 # its correct runfiles.
-                relsrc = src.is_relative_to(base_dir) and src.relative_to(
-                    base_dir
-                )
+                relsrc = src.is_relative_to(base_dir) and src.relative_to(base_dir)
                 if relsrc and relsrc in paths:
                     dest.symlink_to(sandbox_dir / relsrc)
                     continue
@@ -137,14 +151,9 @@ def run_test_group(test_group, root_dir, sandbox):
         ]
     subprocess.run(
         prepend_args + test_group["command"],
-        # A workaround since pigweed infrastructure environments don't have
-        # `zip` available in PATH. See https://pwbug.dev/362990622.
         env=dict(
             os.environ,
-            TEST_UNDECLARED_OUTPUTS_DIR=os.environ[
-                "TEST_UNDECLARED_OUTPUTS_DIR_OVERRIDE"
-            ]
-            or os.environ["TEST_UNDECLARED_OUTPUTS_DIR"],
+            TEST_UNDECLARED_OUTPUTS_DIR=get_test_out_dir(test_group),
         ),
         check=True,
     )
