@@ -47,7 +47,7 @@ def _fetch_contents(ctx):
     override = _check_for_local_releases(ctx)
     if override:
         # buildifier: disable=print
-        print("Useing local CIPD for {} at {}".format(ctx.name, override))
+        print("Using local CIPD for {} at {}".format(ctx.name, override))
         ctx.symlink(override, ctx.attr.content_root)
         return
 
