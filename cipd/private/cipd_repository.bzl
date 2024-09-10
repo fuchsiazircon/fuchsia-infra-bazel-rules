@@ -183,15 +183,14 @@ cipd_repository = repository_rule(
     contents of the cipd bucket available as a repository.
 
     ```
-    load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+    load("@fuchsia_infra//:workspace.bzl", "fuchsia_infra_workspace")
 
-    cipd_tool_repository(
-        name = "cipd_tool",
-    )
+    fuchsia_infra_workspace()
+
+    load("@fuchsia_infra//cipd:defs.bzl", "cipd_repository")
 
     cipd_repository(
         name = "fuchsia_sdk",
-        cipd_bin = "@cipd_tool//:cipd",
         ensure_file = "//manifests:bazel_sdk.ensure",
     )
     ```
@@ -227,7 +226,7 @@ cipd_repository = repository_rule(
     """,
     attrs = {
         "ensure_file": attr.label(allow_files = True, mandatory = True),
-        "cipd_bin": attr.label(mandatory = True),
+        "cipd_bin": attr.label(default = "@cipd_tool//:cipd"),
         "workspace_file": attr.label(),
         "workspace_file_content": attr.string(),
         "build_file": attr.label(),

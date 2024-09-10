@@ -21,9 +21,9 @@ def _fuchsia_infra_workspace_impl(ctx):
 
 _fuchsia_infra_workspace = repository_rule(
     doc = """
-Adds @fuchsia_infra_workspace//:workspace_info.bzl.
-
-This is required to use the build rules in @fuchsia_infra.
+Adds `@fuchsia_infra_workspace//:workspace_info.bzl` containing non-heremetic
+information about this workspace's output base, which is required for generated
+builder manifests and the infra local test reproduction workflow.
 """,
     implementation = _fuchsia_infra_workspace_impl,
 )
