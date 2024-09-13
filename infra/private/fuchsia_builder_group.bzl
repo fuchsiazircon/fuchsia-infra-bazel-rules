@@ -23,7 +23,11 @@ def _compilation_mode_transition_impl(settings, attr):
 
     # Don't modify the build configuration when inheriting `compilation_mode`
     # (eg: `bazel build //:infra -c dbg`).
-    if settings[key_comp_mode]:
+    # Note, compilation mode will always be set so we check if the default value
+    # provided and ignore it. This has the downside that you cannot run a command
+    # like bazel build //:infra -c fastbuild but this is not a use case that we
+    # need to support since our releases should either be dbg or opt.
+    if str(settings[key_comp_mode]) != "fastbuild":
         return {}
 
     # Use the target-specified or default (`opt`) `complication_mode` value.
