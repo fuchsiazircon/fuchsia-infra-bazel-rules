@@ -49,12 +49,20 @@ local_repository(
     path = "third_party/googletest",
 )
 
-load(
-    "@fuchsia_sdk//fuchsia:deps.bzl",
-    "rules_fuchsia_deps",
+local_repository(
+    name = "platforms",
+    path = "third_party/bazelbuild/platforms",
 )
 
-rules_fuchsia_deps()
+local_repository(
+    name = "rules_license",
+    path = "third_party/bazelbuild/rules_license",
+)
+
+local_repository(
+    name = "rules_python",
+    path = "third_party/bazelbuild/rules_python",
+)
 
 register_toolchains("@fuchsia_sdk//:fuchsia_toolchain_sdk")
 
