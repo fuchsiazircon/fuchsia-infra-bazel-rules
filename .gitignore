@@ -17,3 +17,6 @@ tools/bazel
 
 # Shac Tools
 shac/tools/vendor/
+
+# 3P Bazel Dependencies
+third_party/bazelbuild/
