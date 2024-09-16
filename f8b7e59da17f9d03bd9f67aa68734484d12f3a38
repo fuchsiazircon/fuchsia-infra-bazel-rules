@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d13d41c9_a5ba29f5",
+        "filename": ".gitignore",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2024-09-16T22:49:29Z",
+      "side": 1,
+      "message": "We don\u0027t want to gitignore these since they are special files that git knows about.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "f8b7e59da17f9d03bd9f67aa68734484d12f3a38",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
