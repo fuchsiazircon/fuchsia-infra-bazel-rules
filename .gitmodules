@@ -2,3 +2,11 @@
 	path = third_party/googletest
 	url = https://fuchsia.googlesource.com/third_party/github.com/google/googletest/
 	branch = sandbox/fuchsia_bazel_sdk
+[submodule "third_party/bazelbuild/rules_license"]
+	path = third_party/bazelbuild/rules_license
+	url = https://fuchsia.googlesource.com/third_party/github.com/bazelbuild/rules_license/
+	branch = main
+[submodule "third_party/bazelbuild/rules_python"]
+	path = third_party/bazelbuild/rules_python
+	url = https://fuchsia.googlesource.com/third_party/github.com/bazelbuild/rules_python/
+	branch = main
