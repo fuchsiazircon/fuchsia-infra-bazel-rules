@@ -22,6 +22,17 @@ load("@bazel_skylib//:workspace.bzl", "bazel_skylib_workspace")
 
 bazel_skylib_workspace()
 
+local_repository(
+    name = "platforms",
+    path = "third_party/platforms",
+)
+
+load("@platforms//host:extension.bzl", "host_platform_repo")
+
+host_platform_repo(
+    name = "host_platforms",
+)
+
 cipd_repository(
     name = "fuchsia_sdk",
     cipd_bin = "@cipd_tool//:cipd",
