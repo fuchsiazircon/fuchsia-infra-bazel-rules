@@ -11,6 +11,18 @@ rollers: [
     }
     notify_emails: ["fuchsia-sdk-experiences+notify@google.com"]
   },
+  {
+    submodule: {
+      path: "third_party/rules_license"
+    }
+    notify_emails: ["fuchsia-sdk-experiences+notify@google.com"]
+  },
+  {
+    submodule: {
+      path: "third_party/rules_python"
+    }
+    notify_emails: ["fuchsia-sdk-experiences+notify@google.com"]
+  },
   # TODO(https://fxbug.dev/367743901): Enable once we can track `upstream/main`
   # instead of `main`, which is significantly outdated.
   # {
