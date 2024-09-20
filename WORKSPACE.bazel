@@ -49,6 +49,16 @@ local_repository(
     path = "third_party/googletest",
 )
 
+local_repository(
+    name = "rules_license",
+    path = "third_party/rules_license",
+)
+
+local_repository(
+    name = "rules_python",
+    path = "third_party/rules_python",
+)
+
 load(
     "@fuchsia_sdk//fuchsia:deps.bzl",
     "rules_fuchsia_deps",
