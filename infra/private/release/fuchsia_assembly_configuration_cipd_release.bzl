@@ -33,9 +33,10 @@ def _fuchsia_assembly_configuration_cipd_release_impl(ctx):
     if FuchsiaBoardInputBundleInfo in ctx.attr.dir:
         upload_directory = ctx.attr.dir[FuchsiaBoardInputBundleInfo].config.path
 
+    source = paths.join(get_project_execroot(ctx), upload_directory)
     file_configs = [{
-        "source": paths.join(get_project_execroot(ctx), upload_directory),
-        "dest": ".",
+        "source": source,
+        "dest": paths.basename(source),
     }]
 
     for src, dest in ctx.attr.extra_content.items():
