@@ -25,6 +25,7 @@ load(
 )
 
 def _fuchsia_assembly_configuration_cipd_release_impl(ctx):
+    outfiles = []
     upload_directory = ""
     if FuchsiaBoardConfigInfo in ctx.attr.dir:
         upload_directory = paths.dirname(ctx.attr.dir[FuchsiaBoardConfigInfo].config)
@@ -32,16 +33,37 @@ def _fuchsia_assembly_configuration_cipd_release_impl(ctx):
     if FuchsiaBoardInputBundleInfo in ctx.attr.dir:
         upload_directory = ctx.attr.dir[FuchsiaBoardInputBundleInfo].config.path
 
+    file_configs = [{
+        "source": paths.join(get_project_execroot(ctx), upload_directory),
+        "dest": ".",
+    }]
+
+    for src, dest in ctx.attr.extra_content.items():
+        files_list = src[DefaultInfo].files.to_list()
+        if not dest.endswith("/") and len(files_list) > 1:
+            fail("To map multiple files in %s, the content mapping %s should end with a slash to indicate a directory." % (ctx.label.name, dest))
+
+        if dest.startswith("/"):
+            dest = dest[1:]
+
+        for f in files_list:
+            d = dest
+            if dest.endswith("/"):
+                d = d + f.basename
+
+            outfiles.append(f)
+            file_configs.append({
+                "source": paths.join(get_project_execroot(ctx), f.path),
+                "dest": d,
+            })
+
     # Write cipd upload manifest.
     cipd_manifest = ctx.actions.declare_file("%s_cipd_upload_manifest.json" % ctx.attr.name)
     ctx.actions.write(
         output = cipd_manifest,
         content = json.encode_indent({
             "pkg_name": ctx.attr.pkg_name,
-            "files": [{
-                "source": paths.join(get_project_execroot(ctx), upload_directory),
-                "dest": ".",
-            }],
+            "files": file_configs,
             "tags": collect_release_tags(ctx),
         }),
         is_executable = False,
@@ -51,7 +73,7 @@ def _fuchsia_assembly_configuration_cipd_release_impl(ctx):
         DefaultInfo(
             files = depset([
                 cipd_manifest,
-            ] + ctx.files.dir),
+            ] + ctx.files.dir + outfiles),
         ),
         FuchsiaCIPDManifestInfo(manifest = cipd_manifest),
     ]
@@ -65,6 +87,12 @@ _fuchsia_assembly_configuration_cipd_release = rule(
             mandatory = True,
             doc = "Directory to upload.",
             providers = [[FuchsiaBoardConfigInfo], [FuchsiaBoardInputBundleInfo]],
+        ),
+        "extra_content": attr.label_keyed_string_dict(
+            doc = """A map of dependencies and their destination in the CIPD package.
+                     If a destination ends with a slash, it is assumed to be a directory""",
+            mandatory = False,
+            allow_files = True,
         ),
     } | RELEASE_ATTRS,
 )
