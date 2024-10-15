@@ -1,0 +1,23 @@
+{
+  "fuchsia/assembly/boards/arm64": "ec1116cfeedd308ff1d4f8d9c18a06e348629ea7c54c3bf66bb74b63faa998f3/268",
+  "fuchsia/assembly/boards/pkvm-arm64": "1f358a4c1909e103b59561faec65f0facc4f7e2aad364dff3144f3ebf82ceaef/186",
+  "fuchsia/assembly/boards/qemu-arm64": "20fc66fb1387c64bf97619984c87119c5e9ed39be277c513458bdef63990da3b/187",
+  "fuchsia/assembly/boards/vim3": "77a893411535a7ed94a9db90fea83d656804f49636cd27eab7d5a449bbb63810/352",
+  "fuchsia/assembly/inputs/minimal.arm64": "a4e4d5027210ab7e32c9261c8edad655fb5e0ef8b343e3cc8ef99db71c24f2ec/79",
+  "fuchsia/assembly/partitions/arm64": "f155c99c1531876c960990d6b1a95404ef55206b1ce5c5b5b6caf63d14874d6f/182",
+  "fuchsia/assembly/partitions/vim3": "ad06b3aac4c77c8efce6c3643f7985a6c5d1b7874a07b2baea54fc5d7f194936/182",
+  "fuchsia/assembly/platform/arm64": "5971c0f6dace95b6bdd4e9d204f40c4ba406e866e64366976023d7a2805b798f/19110",
+  "fuchsia/development/product_bundles/v2": "772bd8a31abdfc08494dcecae789e1c58593fece6c2bcca162b11604b977fcfc/95",
+  "fuchsia/sdk/core/fuchsia-bazel-rules/linux-amd64": "32f453324bc2f11fc7437f86c9d87493bace67280cf2b155e9b7591c64f221ca/1403",
+  "fuchsia/tools/orchestrate/linux-amd64": "fab69ae31044346387e9b85fe076f571619c57df138602a44c70822a21a36c86/90",
+  "fuchsia_internal/assembly/boards/astro": "ae1c46bc7b8a4ccd1a252fafc2f5eb1027c32e498d276c42745b7ca70be23bb2/268",
+  "fuchsia_internal/assembly/boards/nelson": "310c779feb522b37a585f25c45c64658d9fde495cdf6cdc6468e027106e795c8/268",
+  "fuchsia_internal/assembly/boards/sherlock": "3fac22d794d2c6cb17a2fa7e36de9076ca28d6a4853ced8c186293c7ec865ee5/268",
+  "fuchsia_internal/assembly/boards/vim3": "92c4d7c277c6c5dccd1caaaf597f6824db40d8dd473d3325a4559041b2279920/352",
+  "fuchsia_internal/assembly/inputs/hsp.arm64": "3486e81fc0c8c4788fdae5299a9cfb88774c25af95e8798a8e252dc46b644dc2/289",
+  "fuchsia_internal/assembly/inputs/minimal.nelson": "a4e4d5027210ab7e32c9261c8edad655fb5e0ef8b343e3cc8ef99db71c24f2ec/79",
+  "fuchsia_internal/assembly/inputs/minimal.sherlock": "a4e4d5027210ab7e32c9261c8edad655fb5e0ef8b343e3cc8ef99db71c24f2ec/79",
+  "fuchsia_internal/assembly/partitions/astro": "d2677e15ede952f64c112608153a271c3013f8bc0efad34cea9aa6f7e63ef7a7/268",
+  "fuchsia_internal/assembly/partitions/nelson": "f67e784f43340b31360f5d82ba07b81e8a23b36228f412972d79ccedf4cee5be/352",
+  "fuchsia_internal/assembly/partitions/sherlock": "100f7c78ce5299fc04291e34ddaaedf55927ab8932c0321264cc644bf633c0a1/351"
+}
