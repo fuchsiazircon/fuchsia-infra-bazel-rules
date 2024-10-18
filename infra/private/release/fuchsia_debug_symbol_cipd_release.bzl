@@ -116,10 +116,11 @@ _fuchsia_debug_symbol_cipd_release = rule(
     } | ASAN_ATTRS | RELEASE_ATTRS,
 )
 
-def fuchsia_debug_symbol_cipd_release(*, name, tags = ["manual"], **kwargs):
+def fuchsia_debug_symbol_cipd_release(*, name, tags = ["manual"], testonly = False, **kwargs):
     _fuchsia_debug_symbol_cipd_release(
         name = name,
         tags = tags,
+        testonly = testonly,
         **kwargs
     )
 
@@ -128,4 +129,5 @@ def fuchsia_debug_symbol_cipd_release(*, name, tags = ["manual"], **kwargs):
         name = local_release_name,
         release_manifests = [name],
         tags = tags,
+        testonly = testonly,
     )

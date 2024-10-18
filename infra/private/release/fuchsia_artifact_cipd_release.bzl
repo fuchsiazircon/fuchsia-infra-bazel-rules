@@ -104,10 +104,11 @@ _fuchsia_artifact_cipd_release_manifest = rule(
     } | ASAN_ATTRS | RELEASE_ATTRS,
 )
 
-def fuchsia_artifact_cipd_release(*, name, tags = ["manual"], **kwargs):
+def fuchsia_artifact_cipd_release(*, name, tags = ["manual"], testonly = False, **kwargs):
     _fuchsia_artifact_cipd_release_manifest(
         name = name,
         tags = tags,
+        testonly = testonly,
         **kwargs
     )
 
@@ -116,4 +117,5 @@ def fuchsia_artifact_cipd_release(*, name, tags = ["manual"], **kwargs):
         name = local_release_name,
         release_manifests = [name],
         tags = tags,
+        testonly = testonly,
     )
