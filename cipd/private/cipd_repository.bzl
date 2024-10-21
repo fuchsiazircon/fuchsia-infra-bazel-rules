@@ -114,6 +114,14 @@ def _fetch_contents_from_cas(ctx, cipd_bin, override, output_dir = "."):
         output_dir,
     ])
     if result.return_code != 0:
+        if "interactive login is required" in result.stderr:
+            fail(
+                "Authentication required.\n" +
+                "Please run this command and try again: " +
+                # TODO(chandarren): Simplify this command once @fuchsia_sdk
+                # doesn't need to be unconditionally fetched.
+                "mv package_overrides.json _package_overrides.json; bazel run @fuchsia_infra//:cas_login; mv _package_overrides.json package_overrides.json",
+            )
         fail("failed to download with cas: {}".format(result.stderr))
 
 def _check_for_local_releases(ctx):
