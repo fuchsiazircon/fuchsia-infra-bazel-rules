@@ -22,6 +22,30 @@
       },
       "revId": "2f2e9943e410bd6d4e5e32e8b3cc52fd256db3c3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64873871_905a4b12",
+        "filename": "cipd/private/cipd_repository.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2024-10-21T20:38:23Z",
+      "side": 1,
+      "message": "It\u0027s because getting through the workspace phase requires us to fetch `@fuchsia_sdk` (this is the same problem-instance we were trying to fix in pigweed.git) and that will throw an error if `package_overrides.json` tries to override `@fuchsia_sdk` since the user is not logged into cas.\n\nSo unfortunately we need to disable this override (not attempt any cas logins) to get through the workspace phase to be able to run the cas target with `bazel run`.",
+      "parentUuid": "8e9c164a_8edfc942",
+      "range": {
+        "startLine": 123,
+        "startChar": 16,
+        "endLine": 123,
+        "endChar": 156
+      },
+      "revId": "2f2e9943e410bd6d4e5e32e8b3cc52fd256db3c3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
