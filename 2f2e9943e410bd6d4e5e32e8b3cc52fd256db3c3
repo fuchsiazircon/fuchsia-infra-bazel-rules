@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e9c164a_8edfc942",
+        "filename": "cipd/private/cipd_repository.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 36873
+      },
+      "writtenOn": "2024-10-21T20:17:49Z",
+      "side": 1,
+      "message": "Sorry can you explain why we need to remove package_overrides.json before we run cas_login?",
+      "range": {
+        "startLine": 123,
+        "startChar": 16,
+        "endLine": 123,
+        "endChar": 156
+      },
+      "revId": "2f2e9943e410bd6d4e5e32e8b3cc52fd256db3c3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
