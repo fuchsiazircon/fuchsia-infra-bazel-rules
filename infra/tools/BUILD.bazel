@@ -7,6 +7,11 @@ load("@rules_python//python:defs.bzl", "py_binary")
 package(default_visibility = ["//visibility:public"])
 
 alias(
+    name = "cas",
+    actual = "@cas//:cas",
+)
+
+alias(
     name = "ffxluciauth",
     actual = "@ffxluciauth//:ffxluciauth",
 )

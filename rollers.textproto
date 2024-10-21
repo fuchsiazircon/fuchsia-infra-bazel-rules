@@ -97,6 +97,21 @@ rollers: [
   },
   {
     cipd_packages: {
+      dep_name: "cas"
+      ensure_files: [
+        {
+          path: "manifests/cas.ensure"
+          packages: ["infra/tools/luci/cas/${platform}"]
+        }
+      ]
+      tag: "version"
+      ref: "latest"
+    }
+    schedule: "with 2h interval"
+    notify_emails: ["fuchsia-sdk-experiences+notify@google.com"]
+  },
+  {
+    cipd_packages: {
       dep_name: "ffxluciauth"
       ensure_files: [
         {
