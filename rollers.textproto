@@ -52,21 +52,6 @@ rollers: [
   },
   {
     cipd_packages: {
-      dep_name: "shac"
-      ensure_files: [
-        {
-          path: "manifests/shac.ensure"
-          packages: ["fuchsia/shac/${platform}"]
-        }
-      ]
-      tag: "git_revision"
-      ref: "latest"
-    }
-    schedule: "with 2h interval"
-    notify_emails: ["fuchsia-sdk-experiences+notify@google.com"]
-  },
-  {
-    cipd_packages: {
       dep_name: "buildifier"
       ensure_files: [
         {
@@ -112,6 +97,20 @@ rollers: [
   },
   {
     cipd_packages: {
+      dep_name: "clang"
+      ensure_files: [
+        {
+          path: "manifests/clang.ensure"
+          packages: ["fuchsia/third_party/clang/${os=linux}-${arch}"]
+        }
+      ]
+      tag: "git_revision"
+      ref: "integration"
+    }
+    schedule: "with 2h interval"
+  },
+  {
+    cipd_packages: {
       dep_name: "ffxluciauth"
       ensure_files: [
         {
@@ -147,6 +146,21 @@ rollers: [
         {
           path: "manifests/orchestrate.ensure"
           packages: ["fuchsia/tools/orchestrate/${platform}"]
+        }
+      ]
+      tag: "git_revision"
+      ref: "latest"
+    }
+    schedule: "with 2h interval"
+    notify_emails: ["fuchsia-sdk-experiences+notify@google.com"]
+  },
+  {
+    cipd_packages: {
+      dep_name: "shac"
+      ensure_files: [
+        {
+          path: "manifests/shac.ensure"
+          packages: ["fuchsia/shac/${platform}"]
         }
       ]
       tag: "git_revision"
