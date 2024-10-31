@@ -86,7 +86,7 @@ rollers: [
       ensure_files: [
         {
           path: "manifests/cas.ensure"
-          packages: ["infra/tools/luci/cas/${platform}"]
+          packages: ["infra/tools/luci/cas/linux-amd64"]
         }
       ]
       tag: "version"
