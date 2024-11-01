@@ -89,7 +89,7 @@ rollers: [
           packages: ["infra/tools/luci/cas/linux-amd64"]
         }
       ]
-      tag: "version"
+      tag: "git_revision"
       ref: "latest"
     }
     schedule: "with 2h interval"
