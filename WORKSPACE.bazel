@@ -39,6 +39,12 @@ cipd_repository(
     ensure_file = "//manifests:bazel_sdk.ensure",
 )
 
+cipd_repository(
+    name = "rules_fuchsia",
+    cipd_bin = "@cipd_tool//:cipd",
+    ensure_file = "//manifests:rules_fuchsia.ensure",
+)
+
 local_repository(
     name = "fuchsia_infra",
     path = ".",
