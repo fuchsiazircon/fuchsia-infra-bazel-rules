@@ -56,7 +56,7 @@ def TestTarget(ctx, test_target):
             for TEST_TARGET in VALID_FUCHSIA_TEST_TARGETS
         ]))
 
-    sdk = ctx and ctx.toolchains["@fuchsia_sdk//fuchsia:toolchain"]
+    sdk = ctx and ctx.toolchains["@rules_fuchsia//fuchsia:toolchain"]
     exec_cpu = sdk.exec_cpu if sdk else "unknown"
 
     key = "FUCHSIA_TEST_TARGET." + test_target
