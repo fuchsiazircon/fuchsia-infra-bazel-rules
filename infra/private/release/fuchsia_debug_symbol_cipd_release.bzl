@@ -94,7 +94,7 @@ def _fuchsia_debug_symbol_cipd_release_impl(ctx):
 _fuchsia_debug_symbol_cipd_release = rule(
     doc = "Create a cipd_upload_manifest.json which will be used for CIPD uploading.",
     implementation = _fuchsia_debug_symbol_cipd_release_impl,
-    toolchains = ["@fuchsia_sdk//fuchsia:toolchain"],
+    toolchains = ["@rules_fuchsia//fuchsia:toolchain"],
     attrs = {
         "pkg_name": attr.string(
             mandatory = True,
