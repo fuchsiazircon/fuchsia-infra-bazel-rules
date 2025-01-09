@@ -18,7 +18,7 @@ fuchsia_artifact_cipd_release(
 load("@bazel_skylib//lib:paths.bzl", "paths")
 
 #TODO: make this provider public
-load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaPackageInfo")
+load("@rules_fuchsia//fuchsia/private:providers.bzl", "FuchsiaPackageInfo")
 load("//infra/private:providers.bzl", "FuchsiaCIPDManifestInfo")
 load(
     "//infra/private:utils.bzl",
