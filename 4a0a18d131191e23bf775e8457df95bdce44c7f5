@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f0aaed_f7413efe",
+        "filename": "infra/private/release/fuchsia_cipd_local_release.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2025-01-09T01:11:04Z",
+      "side": 1,
+      "message": "This isn\u0027t going to work yet. We need to flip the generation code to use rules_fuchsia instead of fuchsia_sdk or else the providers will differ. I think we can do that now though.",
+      "range": {
+        "startLine": 8,
+        "startChar": 6,
+        "endLine": 8,
+        "endChar": 19
+      },
+      "revId": "4a0a18d131191e23bf775e8457df95bdce44c7f5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
