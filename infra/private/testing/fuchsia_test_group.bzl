@@ -5,7 +5,7 @@
 """Defines the base fuchsia_test_group builddef."""
 
 #TODO: Make this not private
-load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaPackageInfo", "FuchsiaProductBundleInfo", "FuchsiaRunnableInfo")
+load("@rules_fuchsia//fuchsia/private:providers.bzl", "FuchsiaPackageInfo", "FuchsiaProductBundleInfo", "FuchsiaRunnableInfo")
 load("//infra/private:providers.bzl", "FuchsiaTestEnvironmentInfo")
 load("//infra/private:utils.bzl", "ASAN_ATTRS", "build_with_asan_transition", "get_target_execroot")
 load(":common.bzl", "BUILDDEF", "generate_FuchsiaTestGroupInfo", "local_test_orchestration_executable", "write_test_manifests")

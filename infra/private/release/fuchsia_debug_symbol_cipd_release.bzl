@@ -19,7 +19,7 @@ fuchsia_debug_symbol_cipd_release(
 load("@bazel_skylib//lib:paths.bzl", "paths")
 
 #TODO: make this provider public
-load("@fuchsia_sdk//fuchsia/private:providers.bzl", "FuchsiaDebugSymbolInfo", "FuchsiaPackageInfo")
+load("@rules_fuchsia//fuchsia/private:providers.bzl", "FuchsiaDebugSymbolInfo", "FuchsiaPackageInfo")
 load("//infra/private:providers.bzl", "FuchsiaCIPDManifestInfo")
 load(
     "//infra/private:utils.bzl",
