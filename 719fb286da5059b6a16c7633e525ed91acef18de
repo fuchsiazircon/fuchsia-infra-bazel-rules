@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcd0e990_28039bde",
+        "filename": "rollers.textproto",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 52399
+      },
+      "writtenOn": "2025-01-29T18:27:46Z",
+      "side": 1,
+      "message": "It\u0027s probably fine to have these roller failures email `fuchsia-sdk-experiences+notify@google.com` as well (sorry, we probably left it out on accident!)\n\n```suggestion\n    schedule: \"with 2h interval\"\n  },\n```",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 0
+      },
+      "revId": "719fb286da5059b6a16c7633e525ed91acef18de",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
