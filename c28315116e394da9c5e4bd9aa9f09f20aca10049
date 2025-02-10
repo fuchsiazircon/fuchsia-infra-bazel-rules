@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8439bc2_f87410f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2025-02-10T18:58:51Z",
+      "side": 1,
+      "message": "This needs an SDK roll containing fxr/1203384 before it can land.",
+      "revId": "c28315116e394da9c5e4bd9aa9f09f20aca10049",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
