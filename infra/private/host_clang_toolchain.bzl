@@ -23,7 +23,7 @@ def configure_fuchsia_clang_host_toolchain(name):
     Note: This only works for linux machines. For mac machines we will fall
     back to the local c++ toolchain.
     ```
-    load("@fuchsia_sdk//fuchsia:clang.bzl", "fuchsia_clang_repository")
+    load("@rules_fuchsia//fuchsia:clang.bzl", "fuchsia_clang_repository")
     fuchsia_clang_repository(
         name = "fuchsia_clang",
         ...

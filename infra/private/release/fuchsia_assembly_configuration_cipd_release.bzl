@@ -15,7 +15,7 @@ fuchsia_assembly_configuration_cipd_release(
 """
 
 load("@bazel_skylib//lib:paths.bzl", "paths")
-load("@fuchsia_sdk//fuchsia:private_defs.bzl", "FuchsiaBoardConfigInfo", "FuchsiaBoardInputBundleInfo")
+load("@rules_fuchsia//fuchsia:private_defs.bzl", "FuchsiaBoardConfigInfo", "FuchsiaBoardInputBundleInfo")
 load("//infra/private:providers.bzl", "FuchsiaCIPDManifestInfo")
 load(
     "//infra/private:utils.bzl",
