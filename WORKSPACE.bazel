@@ -77,7 +77,7 @@ fuchsia_products_repository(
     ensure_file = "//manifests:product_bundles.ensure",
 )
 
-load("@fuchsia_sdk//fuchsia:clang.bzl", "fuchsia_clang_repository")
+load("@rules_fuchsia//fuchsia:clang.bzl", "fuchsia_clang_repository")
 
 fuchsia_clang_repository(
     name = "fuchsia_clang",

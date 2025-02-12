@@ -5,7 +5,7 @@
 """Tool to release artifacts to local CIPD directory."""
 
 load(
-    "@fuchsia_sdk//fuchsia:private_defs.bzl",
+    "@rules_fuchsia//fuchsia:private_defs.bzl",
     "collect_runfiles",
     "wrap_executable",
 )
