@@ -28,7 +28,7 @@ def _fuchsia_assembly_configuration_cipd_release_impl(ctx):
     outfiles = []
     upload_directory = ""
     if FuchsiaBoardConfigInfo in ctx.attr.dir:
-        upload_directory = paths.dirname(ctx.attr.dir[FuchsiaBoardConfigInfo].config)
+        upload_directory = paths.dirname(ctx.attr.dir[FuchsiaBoardConfigInfo].directory)
 
     if FuchsiaBoardInputBundleInfo in ctx.attr.dir:
         upload_directory = ctx.attr.dir[FuchsiaBoardInputBundleInfo].directory
