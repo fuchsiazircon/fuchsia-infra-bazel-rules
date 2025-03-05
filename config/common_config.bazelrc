@@ -40,6 +40,6 @@ build:fuchsia_riscv64 --cpu=riscv64
 build:fuchsia_riscv64 --host_crosstool_top=@bazel_tools//tools/cpp:toolchain
 
 # TODO: Once we migrate completely to platforms use these configs instead
-# build:fuchsia_x64 --platforms=@fuchsia_sdk//fuchsia/constraints/platforms:fuchsia_x64
-# build:fuchsia_arm64 --platforms=@fuchsia_sdk//fuchsia/constraints/platforms:fuchsia_arm64
-# build:fuchsia_riscv64 --platforms=@fuchsia_sdk//fuchsia/constraints/platforms:fuchsia_riscv64
+# build:fuchsia_x64 --platforms=@rules_fuchsia//fuchsia/constraints/platforms:fuchsia_x64
+# build:fuchsia_arm64 --platforms=@rules_fuchsia//fuchsia/constraints/platforms:fuchsia_arm64
+# build:fuchsia_riscv64 --platforms=@rules_fuchsia//fuchsia/constraints/platforms:fuchsia_riscv64
