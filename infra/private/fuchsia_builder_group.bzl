@@ -70,7 +70,7 @@ def _fuchsia_builder_group_impl(ctx):
 
 _fuchsia_builder_group = rule(
     implementation = _fuchsia_builder_group_impl,
-    toolchains = ["@rules_fuchsia//fuchsia:toolchain"],
+    toolchains = ["@rules_fuchsia//fuchsia/toolchains:sdk"],
     cfg = _compilation_mode_transition,
     attrs = {
         "build_only": attr.label_list(

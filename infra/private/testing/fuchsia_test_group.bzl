@@ -109,7 +109,7 @@ def fuchsia_test_group(
     )
 
 def _fuchsia_test_group_impl(ctx):
-    sdk = ctx.toolchains["@rules_fuchsia//fuchsia:toolchain"]
+    sdk = ctx.toolchains["@rules_fuchsia//fuchsia/toolchains:sdk"]
     test_target = TestTarget(ctx, ctx.attr.test_target)
     _validate_direct_dependencies(test_target, ctx.attr.deps)
 
@@ -218,7 +218,7 @@ def _validate_direct_dependencies(test_target, deps):
 fuchsia_test_group_test = rule(
     implementation = _fuchsia_test_group_impl,
     doc = """Defines a collection of tests to be run together in a shared environment.""",
-    toolchains = ["@rules_fuchsia//fuchsia:toolchain"],
+    toolchains = ["@rules_fuchsia//fuchsia/toolchains:sdk"],
     attrs = {
         "test_target": attr.string(
             doc = "Specify a `FUCHSIA_TEST_TARGET` to run the tests on.",

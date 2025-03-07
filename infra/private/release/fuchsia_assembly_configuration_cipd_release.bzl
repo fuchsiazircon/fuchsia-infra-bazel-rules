@@ -82,7 +82,7 @@ def _fuchsia_assembly_configuration_cipd_release_impl(ctx):
 _fuchsia_assembly_configuration_cipd_release = rule(
     doc = "Create a cipd_upload_manifest.json which will be used for CIPD uploading.",
     implementation = _fuchsia_assembly_configuration_cipd_release_impl,
-    toolchains = ["@rules_fuchsia//fuchsia:toolchain"],
+    toolchains = ["@rules_fuchsia//fuchsia/toolchains:sdk"],
     attrs = {
         "dir": attr.label(
             mandatory = True,

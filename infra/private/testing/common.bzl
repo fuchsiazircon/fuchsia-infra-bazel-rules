@@ -177,7 +177,7 @@ def write_test_manifests(ctx, *test_groups):
         ) else None
 
     # Write each test group's manifests.
-    sdk = ctx.toolchains["@rules_fuchsia//fuchsia:toolchain"]
+    sdk = ctx.toolchains["@rules_fuchsia//fuchsia/toolchains:sdk"]
     for group in test_groups:
         # Generate orchestrate manifest.
         ctx.actions.write(group.orchestrate_manifest, json.encode_indent(filter({

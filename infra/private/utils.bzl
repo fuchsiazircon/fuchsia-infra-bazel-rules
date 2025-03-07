@@ -58,7 +58,7 @@ def collect_release_tags(ctx):
     # Collect release tags for the artifacts getting released
     tags = []
     if ctx.attr.attach_sdk_version:
-        toolchain = ctx.toolchains["@rules_fuchsia//fuchsia:toolchain"]
+        toolchain = ctx.toolchains["@rules_fuchsia//fuchsia/toolchains:sdk"]
         sdk_id = toolchain.sdk_id
         tags.append({
             "key": "version",
