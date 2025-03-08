@@ -80,7 +80,7 @@ def test_group_primary_key(ctx, environment):
     pb = environment.product_bundle
     return "%s%s_%s.%d" % (
         ctx.attr.name,
-        "_" + pb.product_name if pb else "",
+        "_" + pb.product_bundle_name if pb else "",
         environment.test_target.name,
         abs(hash(json.encode({
             "label": str(ctx.label),
