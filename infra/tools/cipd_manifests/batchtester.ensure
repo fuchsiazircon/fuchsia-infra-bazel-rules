@@ -1,3 +1,0 @@
-$ResolvedVersions batchtester.resolved
-$VerifiedPlatform linux-amd64 mac-amd64
-fuchsia/tools/batchtester/${platform} git_revision:64ebd22562e052b38c9a034722cba4d06ac635d4

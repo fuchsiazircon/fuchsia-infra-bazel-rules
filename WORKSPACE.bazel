@@ -93,22 +93,6 @@ load("@fuchsia_clang//:defs.bzl", "register_clang_toolchains")
 
 register_clang_toolchains()
 
-cipd_repository(
-    name = "batchtester",
-    build_file_content = """\
-load("@bazel_skylib//rules:native_binary.bzl", "native_binary")
-
-native_binary(
-    name = "batchtester_bin",
-    src = "batchtester",
-    out = "batchtester",
-    visibility = ["//visibility:public"],
-)
-""",
-    cipd_bin = "@cipd_tool//:cipd",
-    ensure_file = "//infra/tools:cipd_manifests/batchtester.ensure",
-)
-
 load("//shac:shac.bzl", "shac_deps")
 
 shac_deps()
