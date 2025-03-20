@@ -15,7 +15,7 @@ fuchsia_assembly_configuration_cipd_release(
 """
 
 load("@bazel_skylib//lib:paths.bzl", "paths")
-load("@rules_fuchsia//fuchsia:private_defs.bzl", "FuchsiaBoardConfigInfo", "FuchsiaBoardInputBundleInfo")
+load("@rules_fuchsia//fuchsia:private_defs.bzl", "FuchsiaBoardConfigInfo", "FuchsiaBoardInputBundleInfo", "FuchsiaBoardInputBundleSetInfo")
 load("//infra/private:providers.bzl", "FuchsiaCIPDManifestInfo")
 load(
     "//infra/private:utils.bzl",
@@ -32,6 +32,9 @@ def _fuchsia_assembly_configuration_cipd_release_impl(ctx):
 
     if FuchsiaBoardInputBundleInfo in ctx.attr.dir:
         upload_directory = ctx.attr.dir[FuchsiaBoardInputBundleInfo].directory
+
+    if FuchsiaBoardInputBundleSetInfo in ctx.attr.dir:
+        upload_directory = ctx.attr.dir[FuchsiaBoardInputBundleSetInfo].directory
 
     source = paths.join(get_project_execroot(ctx), upload_directory)
     file_configs = [{
@@ -87,7 +90,7 @@ _fuchsia_assembly_configuration_cipd_release = rule(
         "dir": attr.label(
             mandatory = True,
             doc = "Directory to upload.",
-            providers = [[FuchsiaBoardConfigInfo], [FuchsiaBoardInputBundleInfo]],
+            providers = [[FuchsiaBoardConfigInfo], [FuchsiaBoardInputBundleInfo], [FuchsiaBoardInputBundleSetInfo]],
         ),
         "extra_content": attr.label_keyed_string_dict(
             doc = """A map of dependencies and their destination in the CIPD package.
