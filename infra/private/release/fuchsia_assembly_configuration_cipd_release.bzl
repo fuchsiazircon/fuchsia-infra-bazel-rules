@@ -39,7 +39,7 @@ def _fuchsia_assembly_configuration_cipd_release_impl(ctx):
     source = paths.join(get_project_execroot(ctx), upload_directory)
     file_configs = [{
         "source": source,
-        "dest": ".",
+        "dest": paths.basename(source),
     }]
 
     for src, dest in ctx.attr.extra_content.items():
