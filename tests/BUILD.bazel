@@ -86,6 +86,8 @@ fuchsia_builder_group(
         ":tests_failing_host",
         ":tests_qemu",
         ":tests_qemu_asan",
-        ":tests_vim3",
+        # (b/404642501) This test has been flaky due to it is trying to connect to the physical
+        # devices. Disable it until the connection issue from ffx is resolved.
+   #     ":tests_vim3",
     ],
 )
