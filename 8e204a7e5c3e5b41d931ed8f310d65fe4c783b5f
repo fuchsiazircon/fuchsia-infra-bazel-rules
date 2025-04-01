@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ee06f8_7f4a8a7c",
+        "filename": "tests/BUILD.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 22568
+      },
+      "writtenOn": "2025-04-01T22:30:15Z",
+      "side": 1,
+      "message": "Can you add a bug and a reason why these are disabled?",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 5
+      },
+      "revId": "8e204a7e5c3e5b41d931ed8f310d65fe4c783b5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
