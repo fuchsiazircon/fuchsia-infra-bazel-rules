@@ -45,7 +45,7 @@ def _fuchsia_debug_symbol_cipd_release_impl(ctx):
     build_id_dirs = [
         build_id_dir
         for dep in ctx.attr.deps
-        for dep_build_id_dirs in dep[FuchsiaDebugSymbolInfo].build_id_dirs.values()
+        for dep_build_id_dirs in dep[FuchsiaDebugSymbolInfo].build_id_dirs_mapping.values()
         for build_id_dir in dep_build_id_dirs.to_list()
     ]
 
