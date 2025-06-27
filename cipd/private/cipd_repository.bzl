@@ -8,7 +8,7 @@ load("@bazel_tools//tools/build_defs/repo:utils.bzl", "workspace_and_buildfile")
 load(":utils.bzl", "ensure_file_contains_bucket", "workspace_path")
 
 _PACKAGE_OVERRIDES_FILE_NAME = "package_overrides.json"
-_DEFAULT_CAS_INSTANCE = "projects/chromium-swarm/instances/default_instance"
+_DEFAULT_CAS_INSTANCE = "projects/chrome-swarming/instances/default_instance"
 
 FAILURE_TEMPLATE_MSG = """
 --------- FAILED TO UPDATE cipd_repository {} ------
