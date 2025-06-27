@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dcb5639_559474c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 37018
+      },
+      "writtenOn": "2025-06-27T12:56:39Z",
+      "side": 1,
+      "message": "This currently fails with a permission error, see https://fxrev.dev/1310765",
+      "revId": "f8fd0875d387dc4dbf73aeb9b636512afcea98ff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
