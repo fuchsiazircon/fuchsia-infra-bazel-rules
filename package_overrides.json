@@ -1,0 +1,5 @@
+{
+  "fuchsia/development/rules_fuchsia": "3e853aaae184298bbd01d06f2a608cdb987c3377b17ee4d59ae0a5e70ddfa445/762",
+  "fuchsia/sdk/core/fuchsia-bazel-rules/linux-amd64": "13a3125a20013a789b3bd304f62764a37d68b25598a463b4c0ddef8c28c5c2e3/1403",
+  "fuchsia/tools/orchestrate/linux-amd64": "b0759dfb56ac66210416f53d5f7d5844fa65890e2d4fb82a120100b62f9f7ee8/90"
+}
