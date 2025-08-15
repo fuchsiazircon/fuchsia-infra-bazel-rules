@@ -1,3 +1,3 @@
 $ResolvedVersions cas.resolved
 $VerifiedPlatform linux-amd64
-infra/tools/luci/cas/linux-amd64 git_revision:8632ce442e14c7f3559e12452cd24caecc9eba6c
+infra/tools/luci/cas/linux-amd64 git_revision:230495e01666a7468ff6803179519a5c93317083
