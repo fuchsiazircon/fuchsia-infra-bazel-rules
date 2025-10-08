@@ -16,7 +16,7 @@ load(
 )
 
 # Target a stable API level for all fuchsia packages.
-TARGET_API_LEVEL = "26"
+TARGET_API_LEVEL = "28"
 
 #
 ## Example of a hello world package
